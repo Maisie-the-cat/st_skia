@@ -121,7 +121,20 @@
         '../src/pipe/SkGPipeRead.cpp',
         '../src/pipe/SkGPipeWrite.cpp',
         
-        # Debugger dependencies
+        # DrawingBoard
+        #'../experimental/DrawingBoard/SkColorPalette.h',
+        #'../experimental/DrawingBoard/SkColorPalette.cpp',
+        #'../experimental/DrawingBoard/SkNetPipeController.h',
+        #'../experimental/DrawingBoard/SkNetPipeController.cpp',
+        #'../experimental/DrawingBoard/SampleDrawingClient.cpp',
+        #'../experimental/DrawingBoard/SampleDrawingServer.cpp',
+    
+        # Networking
+        #'../experimental/Networking/SampleNetPipeReader.cpp',
+        #'../experimental/Networking/SkSockets.cpp',
+        #'../experimental/Networking/SkSockets.h',
+        
+        # Debugger
         '../experimental/Debugger/DebuggerViews.h',
         '../experimental/Debugger/DebuggerContentView.cpp',
         '../experimental/Debugger/DebuggerCommandsView.cpp',
@@ -167,12 +180,34 @@
             '../samplecode/SampleDecode.cpp',
           ],
           'sources': [
-            '../src/utils/mac/skia_mac.cpp',
-            '../src/utils/mac/SkOSWindow_Mac.cpp',
+            # Sample App specific files
+            '../src/utils/mac/SampleApp-Info.plist',
+            '../src/utils/mac/SampleAppDelegate.h',
+            '../src/utils/mac/SampleAppDelegate.mm',
+            '../src/utils/mac/SkSampleNSView.h',
+            '../src/utils/mac/SkSampleNSView.mm',
+            
+            # Mac files
+            '../src/utils/mac/SkEventNotifier.h',
+            '../src/utils/mac/SkEventNotifier.mm',
+            '../src/utils/mac/skia_mac.mm',
+            '../src/utils/mac/SkNSView.h',
+            '../src/utils/mac/SkNSView.mm',
+            '../src/utils/mac/SkOptionsTableView.h',
+            '../src/utils/mac/SkOptionsTableView.mm',
+            '../src/utils/mac/SkOSWindow_Mac.mm',
+            '../src/utils/mac/SkTextFieldCell.h',
+            '../src/utils/mac/SkTextFieldCell.m',
           ],
-          'dependencies': [
-            # Build Cocoa version of SampleApp
-            'CocoaSampleApp.gyp:CocoaSampleApp',
+          'libraries': [
+            '$(SDKROOT)/System/Library/Frameworks/QuartzCore.framework',
+            '$(SDKROOT)/System/Library/Frameworks/OpenGL.framework',
+          ],
+          'xcode_settings' : {
+            'INFOPLIST_FILE' : '../src/utils/mac/SampleApp-Info.plist',
+          },
+          'mac_bundle_resources' : [
+            '../src/utils/mac/SampleApp.xib',
           ],
         }],
         [ 'skia_os == "ios"', {

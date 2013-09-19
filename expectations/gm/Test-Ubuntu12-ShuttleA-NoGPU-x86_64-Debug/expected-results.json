@@ -4273,7 +4273,7 @@
       "allowed-digests": [
         [
           "bitmap-64bitMD5", 
-          1867646117025786901
+          14620110398650722440
         ]
       ], 
       "bugs": [
@@ -6279,7 +6279,7 @@
           "bitmap-64bitMD5", 
           3874425517424945040
         ]
-      ],
+      ], 
       "ignore-failure": true
     }, 
     "imagefilterscropped_8888.png": {
@@ -6288,7 +6288,7 @@
           "bitmap-64bitMD5", 
           6609487318995142418
         ]
-      ],
+      ], 
       "ignore-failure": true
     }, 
     "imagefilterscropped_gpu.png": {
@@ -6297,7 +6297,7 @@
           "bitmap-64bitMD5", 
           7695122859919470395
         ]
-      ],
+      ], 
       "ignore-failure": true
     }, 
     "imagefilterscropped_pdf-poppler.png": {
@@ -6310,8 +6310,8 @@
       "bugs": [
         1578
       ], 
-      "reviewed-by-human": false,
-      "ignore-failure": true
+      "ignore-failure": true, 
+      "reviewed-by-human": false
     }, 
     "imagefiltersgraph_565.png": {
       "allowed-digests": [
@@ -7521,7 +7521,7 @@
       "allowed-digests": [
         [
           "bitmap-64bitMD5", 
-          2939743304100115874
+          482433404568462611
         ]
       ], 
       "bugs": [
@@ -8271,7 +8271,7 @@
       "allowed-digests": [
         [
           "bitmap-64bitMD5", 
-          10693096135657988903
+          11288396487629357030
         ]
       ], 
       "bugs": [
@@ -9039,8 +9039,8 @@
       "bugs": [
         1578
       ], 
-      "reviewed-by-human": false,
-      "ignore-failure": true
+      "ignore-failure": true, 
+      "reviewed-by-human": false
     }, 
     "texdata_565.png": {
       "allowed-digests": [

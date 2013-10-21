@@ -1,14 +1,11 @@
 #ifndef DMReplayTask_DEFINED
 #define DMReplayTask_DEFINED
 
-#include "DMReporter.h"
 #include "DMTask.h"
-#include "DMTaskRunner.h"
 #include "SkBitmap.h"
 #include "SkString.h"
 #include "SkTemplates.h"
 #include "gm.h"
-#include "gm_expectations.h"
 
 // Records a GM through an SkPicture, draws it, and compares against the reference bitmap.
 
@@ -17,8 +14,7 @@ namespace DM {
 class ReplayTask : public Task {
 
 public:
-    ReplayTask(const char* name,
-               const Task& parent,
+    ReplayTask(const Task& parent,
                skiagm::GM*,
                SkBitmap reference);
 

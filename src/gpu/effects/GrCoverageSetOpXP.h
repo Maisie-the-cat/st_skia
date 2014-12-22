@@ -12,7 +12,6 @@
 #include "GrXferProcessor.h"
 #include "SkRegion.h"
 
-class GrInvariantOutput;
 class GrProcOptInfo;
 
 /**
@@ -28,7 +27,7 @@ public:
 
     ~GrCoverageSetOpXP() SK_OVERRIDE;
 
-    virtual const char* name() const SK_OVERRIDE { return "Coverage Set Op"; }
+    const char* name() const SK_OVERRIDE { return "Coverage Set Op"; }
 
     void getGLProcessorKey(const GrGLCaps& caps, GrProcessorKeyBuilder* b) const SK_OVERRIDE;
 
@@ -38,7 +37,6 @@ public:
 
     GrXferProcessor::OptFlags getOptimizations(const GrProcOptInfo& colorPOI,
                                                const GrProcOptInfo& coveragePOI,
-                                               bool colorWriteDisabled,
                                                bool doesStencilWrite,
                                                GrColor* color,
                                                const GrDrawTargetCaps& caps) SK_OVERRIDE;
@@ -75,16 +73,18 @@ public:
         return true;
     }
 
-    bool canApplyCoverage(const GrProcOptInfo& colorPOI, const GrProcOptInfo& coveragePOI,
-                          bool colorWriteDisabled) const SK_OVERRIDE {
+    bool canApplyCoverage(const GrProcOptInfo& colorPOI,
+                          const GrProcOptInfo& coveragePOI) const SK_OVERRIDE {
         return true;
     }
 
     bool canTweakAlphaForCoverage() const SK_OVERRIDE { return false; }
 
     void getInvariantOutput(const GrProcOptInfo& colorPOI, const GrProcOptInfo& coveragePOI,
-                            bool colorWriteDisabled,
                             GrXPFactory::InvariantOutput*) const SK_OVERRIDE;
+
+    bool willReadDst(const GrProcOptInfo& colorPOI,
+                     const GrProcOptInfo& coveragePOI) const SK_OVERRIDE;
 
 private:
     GrCoverageSetOpXPFactory(SkRegion::Op regionOp, bool invertCoverage);

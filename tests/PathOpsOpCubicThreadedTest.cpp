@@ -27,7 +27,7 @@ static void testOpCubicsMain(PathOpsThreadState* data) {
         SkPath pathA, pathB;
         if (progress) {
             char* str = pathStr;
-            const int loopNo = 129;
+            const int loopNo = 133;
             str += sprintf(str, "static void cubicOp%d(skiatest::Reporter* reporter,"
                     " const char* filename) {\n", loopNo);
             str += sprintf(str, "    SkPath path, pathB;\n");
@@ -89,5 +89,5 @@ DEF_TEST(PathOpsOpCubicsThreaded, reporter) {
     }
 finish:
     testRunner.render();
-    ShowTestArray();
+    ShowTestArray("cubicOp");
 }

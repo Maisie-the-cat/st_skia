@@ -29,6 +29,8 @@ public:
 
     void draw(SkCanvas* canvas) override;
 
+    bool onHandleChar(SkUnichar c) override;
+
 private:
     /*
      * The heart of visual bench is an event driven timing loop.

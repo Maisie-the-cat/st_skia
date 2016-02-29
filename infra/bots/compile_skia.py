@@ -6,17 +6,19 @@
 # found in the LICENSE file.
 
 
+import argparse
 import common
+import os
 import sys
 
 
 def main():
-  if len(sys.argv) != 3:
-    print >> sys.stderr, 'Usage: compile_skia.py <builder name> <out-dir>'
-    sys.exit(1)
-  bot = common.BotInfo(sys.argv[1], 'fake-slave', sys.argv[2])
-  for t in bot.build_targets:
-    bot.flavor.compile(t)
+  parser = argparse.ArgumentParser()
+  parser.add_argument('--builder_name', required=True)
+  parser.add_argument('--swarm_out_dir', required=True)
+  args = parser.parse_args()
+  bot = common.BotInfo(args.builder_name, os.path.abspath(args.swarm_out_dir))
+  bot.compile_steps()
 
 
 if __name__ == '__main__':

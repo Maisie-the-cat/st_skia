@@ -105,7 +105,6 @@
   },
   {
     "cmd": [
-      "catchsegv",
       "[SLAVE_BUILD]/out/Release/nanobench",
       "--undefok",
       "-i",
@@ -179,11 +178,7 @@
       "os",
       "Mac"
     ],
-    "env": {
-      "BUILDTYPE": "Release",
-      "CHROME_HEADLESS": "1",
-      "SKIA_OUT": "[SLAVE_BUILD]/out"
-    },
+    "cwd": "[SLAVE_BUILD]/skia",
     "name": "nanobench"
   },
   {

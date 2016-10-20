@@ -129,7 +129,7 @@
     "env": {
       "GOPATH": "[CUSTOM_/_B_WORK]/gopath"
     },
-    "name": "update_go_pkgs"
+    "name": "update go pkgs"
   },
   {
     "cmd": [

@@ -28,10 +28,11 @@ HIDDEN _sk_start_pipeline_aarch64
 .globl _sk_start_pipeline_aarch64
 FUNCTION(_sk_start_pipeline_aarch64)
 _sk_start_pipeline_aarch64:
-  .long  0xf81c0ff7                          // str           x23, [sp, #-64]!
-  .long  0xa90157f6                          // stp           x22, x21, [sp, #16]
-  .long  0xa9024ff4                          // stp           x20, x19, [sp, #32]
-  .long  0xa9037bfd                          // stp           x29, x30, [sp, #48]
+  .long  0xd10143ff                          // sub           sp, sp, #0x50
+  .long  0xa9015ff8                          // stp           x24, x23, [sp, #16]
+  .long  0xa90257f6                          // stp           x22, x21, [sp, #32]
+  .long  0xa9034ff4                          // stp           x20, x19, [sp, #48]
+  .long  0xa9047bfd                          // stp           x29, x30, [sp, #64]
   .long  0xaa0303f4                          // mov           x20, x3
   .long  0xf8408685                          // ldr           x5, [x20], #8
   .long  0xaa0003f7                          // mov           x23, x0
@@ -40,10 +41,10 @@ _sk_start_pipeline_aarch64:
   .long  0xaa0403f3                          // mov           x19, x4
   .long  0xeb15011f                          // cmp           x8, x21
   .long  0xaa0103f6                          // mov           x22, x1
-  .long  0x9100c3fd                          // add           x29, sp, #0x30
-  .long  0x54000069                          // b.ls          40 <sk_start_pipeline_aarch64+0x40>  // b.plast
+  .long  0x910103fd                          // add           x29, sp, #0x40
+  .long  0x54000069                          // b.ls          44 <_sk_start_pipeline_aarch64+0x44>  // b.plast
   .long  0xaa1703e2                          // mov           x2, x23
-  .long  0x1400000f                          // b             78 <sk_start_pipeline_aarch64+0x78>
+  .long  0x1400000f                          // b             7c <_sk_start_pipeline_aarch64+0x7c>
   .long  0xf90007e5                          // str           x5, [sp, #8]
   .long  0xf94007e5                          // ldr           x5, [sp, #8]
   .long  0xaa1303e0                          // mov           x0, x19
@@ -57,21 +58,23 @@ _sk_start_pipeline_aarch64:
   .long  0x910022e8                          // add           x8, x23, #0x8
   .long  0xeb15011f                          // cmp           x8, x21
   .long  0xaa0203f7                          // mov           x23, x2
-  .long  0x54fffe89                          // b.ls          44 <sk_start_pipeline_aarch64+0x44>  // b.plast
+  .long  0x54fffe89                          // b.ls          48 <_sk_start_pipeline_aarch64+0x48>  // b.plast
   .long  0xcb0202a4                          // sub           x4, x21, x2
-  .long  0xb4000124                          // cbz           x4, a0 <sk_start_pipeline_aarch64+0xa0>
+  .long  0xb4000144                          // cbz           x4, a8 <_sk_start_pipeline_aarch64+0xa8>
   .long  0xaa1303e0                          // mov           x0, x19
   .long  0xaa1403e1                          // mov           x1, x20
   .long  0xaa1603e3                          // mov           x3, x22
-  .long  0xa9437bfd                          // ldp           x29, x30, [sp, #48]
-  .long  0xa9424ff4                          // ldp           x20, x19, [sp, #32]
-  .long  0xa94157f6                          // ldp           x22, x21, [sp, #16]
-  .long  0xf84407f7                          // ldr           x23, [sp], #64
+  .long  0xa9447bfd                          // ldp           x29, x30, [sp, #64]
+  .long  0xa9434ff4                          // ldp           x20, x19, [sp, #48]
+  .long  0xa94257f6                          // ldp           x22, x21, [sp, #32]
+  .long  0xa9415ff8                          // ldp           x24, x23, [sp, #16]
+  .long  0x910143ff                          // add           sp, sp, #0x50
   .long  0xd61f00a0                          // br            x5
-  .long  0xa9437bfd                          // ldp           x29, x30, [sp, #48]
-  .long  0xa9424ff4                          // ldp           x20, x19, [sp, #32]
-  .long  0xa94157f6                          // ldp           x22, x21, [sp, #16]
-  .long  0xf84407f7                          // ldr           x23, [sp], #64
+  .long  0xa9447bfd                          // ldp           x29, x30, [sp, #64]
+  .long  0xa9434ff4                          // ldp           x20, x19, [sp, #48]
+  .long  0xa94257f6                          // ldp           x22, x21, [sp, #32]
+  .long  0xa9415ff8                          // ldp           x24, x23, [sp, #16]
+  .long  0x910143ff                          // add           sp, sp, #0x50
   .long  0xd65f03c0                          // ret
 
 HIDDEN _sk_start_pipeline_2d_aarch64
@@ -92,13 +95,13 @@ _sk_start_pipeline_2d_aarch64:
   .long  0xa90167fa                          // stp           x26, x25, [sp, #16]
   .long  0xa9057bfd                          // stp           x29, x30, [sp, #80]
   .long  0x910143fd                          // add           x29, sp, #0x50
-  .long  0x54000382                          // b.cs          15c <sk_start_pipeline_2d_aarch64+0xa8>  // b.hs, b.nlast
+  .long  0x54000382                          // b.cs          168 <_sk_start_pipeline_2d_aarch64+0xa8>  // b.hs, b.nlast
   .long  0x91002299                          // add           x25, x20, #0x8
   .long  0x9100131b                          // add           x27, x24, #0x4
   .long  0xf940029c                          // ldr           x28, [x20]
   .long  0xeb16037f                          // cmp           x27, x22
   .long  0xaa1803e2                          // mov           x2, x24
-  .long  0x540001a8                          // b.hi          138 <sk_start_pipeline_2d_aarch64+0x84>  // b.pmore
+  .long  0x540001a8                          // b.hi          144 <_sk_start_pipeline_2d_aarch64+0x84>  // b.pmore
   .long  0xaa1803fa                          // mov           x26, x24
   .long  0xaa1303e0                          // mov           x0, x19
   .long  0xaa1903e1                          // mov           x1, x25
@@ -110,16 +113,16 @@ _sk_start_pipeline_2d_aarch64:
   .long  0x91002348                          // add           x8, x26, #0x8
   .long  0xeb16011f                          // cmp           x8, x22
   .long  0xaa0203fa                          // mov           x26, x2
-  .long  0x54fffec9                          // b.ls          10c <sk_start_pipeline_2d_aarch64+0x58>  // b.plast
+  .long  0x54fffec9                          // b.ls          118 <_sk_start_pipeline_2d_aarch64+0x58>  // b.plast
   .long  0xcb0202c4                          // sub           x4, x22, x2
-  .long  0xb40000a4                          // cbz           x4, 150 <sk_start_pipeline_2d_aarch64+0x9c>
+  .long  0xb40000a4                          // cbz           x4, 15c <_sk_start_pipeline_2d_aarch64+0x9c>
   .long  0xaa1303e0                          // mov           x0, x19
   .long  0xaa1903e1                          // mov           x1, x25
   .long  0xaa1703e3                          // mov           x3, x23
   .long  0xd63f0380                          // blr           x28
   .long  0x910006f7                          // add           x23, x23, #0x1
   .long  0xeb1502ff                          // cmp           x23, x21
-  .long  0x54fffd01                          // b.ne          f8 <sk_start_pipeline_2d_aarch64+0x44>  // b.any
+  .long  0x54fffd01                          // b.ne          104 <_sk_start_pipeline_2d_aarch64+0x44>  // b.any
   .long  0xa9457bfd                          // ldp           x29, x30, [sp, #80]
   .long  0xa9444ff4                          // ldp           x20, x19, [sp, #64]
   .long  0xa94357f6                          // ldp           x22, x21, [sp, #48]
@@ -1329,7 +1332,7 @@ _sk_srcover_rgba_8888_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b020908                          // add           x8, x8, x2, lsl #2
-  .long  0xb5000504                          // cbnz          x4, 1210 <sk_srcover_rgba_8888_aarch64+0xac>
+  .long  0xb5000504                          // cbnz          x4, 121c <_sk_srcover_rgba_8888_aarch64+0xac>
   .long  0x3dc00104                          // ldr           q4, [x8]
   .long  0x6f00e625                          // movi          v5.2d, #0xff000000ff
   .long  0x6f380486                          // ushr          v6.4s, v4.4s, #8
@@ -1364,42 +1367,42 @@ _sk_srcover_rgba_8888_aarch64:
   .long  0x6e21a871                          // fcvtnu        v17.4s, v3.4s
   .long  0x4f385631                          // shl           v17.4s, v17.4s, #24
   .long  0x4eb11e10                          // orr           v16.16b, v16.16b, v17.16b
-  .long  0xb5000284                          // cbnz          x4, 124c <sk_srcover_rgba_8888_aarch64+0xe8>
+  .long  0xb5000284                          // cbnz          x4, 1258 <_sk_srcover_rgba_8888_aarch64+0xe8>
   .long  0x3d800110                          // str           q16, [x8]
   .long  0xf9400425                          // ldr           x5, [x1, #8]
   .long  0x91004021                          // add           x1, x1, #0x10
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x54000300                          // b.eq          1278 <sk_srcover_rgba_8888_aarch64+0x114>  // b.none
+  .long  0x54000300                          // b.eq          1284 <_sk_srcover_rgba_8888_aarch64+0x114>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
   .long  0x6f00e404                          // movi          v4.2d, #0x0
-  .long  0x540000c0                          // b.eq          123c <sk_srcover_rgba_8888_aarch64+0xd8>  // b.none
+  .long  0x540000c0                          // b.eq          1248 <_sk_srcover_rgba_8888_aarch64+0xd8>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffa61                          // b.ne          1178 <sk_srcover_rgba_8888_aarch64+0x14>  // b.any
+  .long  0x54fffa61                          // b.ne          1184 <_sk_srcover_rgba_8888_aarch64+0x14>  // b.any
   .long  0x91002109                          // add           x9, x8, #0x8
   .long  0x4e040fe4                          // dup           v4.4s, wzr
   .long  0x4d408124                          // ld1           {v4.s}[2], [x9]
   .long  0xfd400105                          // ldr           d5, [x8]
   .long  0x6e054084                          // ext           v4.16b, v4.16b, v5.16b, #8
   .long  0x6e044084                          // ext           v4.16b, v4.16b, v4.16b, #8
-  .long  0x17ffffcc                          // b             1178 <sk_srcover_rgba_8888_aarch64+0x14>
+  .long  0x17ffffcc                          // b             1184 <_sk_srcover_rgba_8888_aarch64+0x14>
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x54000180                          // b.eq          1284 <sk_srcover_rgba_8888_aarch64+0x120>  // b.none
+  .long  0x54000180                          // b.eq          1290 <_sk_srcover_rgba_8888_aarch64+0x120>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
-  .long  0x540000a0                          // b.eq          1270 <sk_srcover_rgba_8888_aarch64+0x10c>  // b.none
+  .long  0x540000a0                          // b.eq          127c <_sk_srcover_rgba_8888_aarch64+0x10c>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffd01                          // b.ne          1204 <sk_srcover_rgba_8888_aarch64+0xa0>  // b.any
+  .long  0x54fffd01                          // b.ne          1210 <_sk_srcover_rgba_8888_aarch64+0xa0>  // b.any
   .long  0x91002109                          // add           x9, x8, #0x8
   .long  0x4d008130                          // st1           {v16.s}[2], [x9]
   .long  0xfd000110                          // str           d16, [x8]
-  .long  0x17ffffe4                          // b             1204 <sk_srcover_rgba_8888_aarch64+0xa0>
+  .long  0x17ffffe4                          // b             1210 <_sk_srcover_rgba_8888_aarch64+0xa0>
   .long  0x4e040fe4                          // dup           v4.4s, wzr
   .long  0x0d408104                          // ld1           {v4.s}[0], [x8]
-  .long  0x17ffffbe                          // b             1178 <sk_srcover_rgba_8888_aarch64+0x14>
+  .long  0x17ffffbe                          // b             1184 <_sk_srcover_rgba_8888_aarch64+0x14>
   .long  0x0d008110                          // st1           {v16.s}[0], [x8]
-  .long  0x17ffffdf                          // b             1204 <sk_srcover_rgba_8888_aarch64+0xa0>
+  .long  0x17ffffdf                          // b             1210 <_sk_srcover_rgba_8888_aarch64+0xa0>
 
 HIDDEN _sk_clamp_0_aarch64
 .globl _sk_clamp_0_aarch64
@@ -1830,7 +1833,7 @@ _sk_scale_u8_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b020108                          // add           x8, x8, x2
-  .long  0xb50002e4                          // cbnz          x4, 1838 <sk_scale_u8_aarch64+0x68>
+  .long  0xb50002e4                          // cbnz          x4, 1844 <_sk_scale_u8_aarch64+0x68>
   .long  0x39400109                          // ldrb          w9, [x8]
   .long  0x3940050a                          // ldrb          w10, [x8, #1]
   .long  0x3940090b                          // ldrb          w11, [x8, #2]
@@ -1855,12 +1858,12 @@ _sk_scale_u8_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x54000220                          // b.eq          1884 <sk_scale_u8_aarch64+0xb4>  // b.none
+  .long  0x54000220                          // b.eq          1890 <_sk_scale_u8_aarch64+0xb4>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
   .long  0x2f00e410                          // movi          d16, #0x0
-  .long  0x540000c0                          // b.eq          1864 <sk_scale_u8_aarch64+0x94>  // b.none
+  .long  0x540000c0                          // b.eq          1870 <_sk_scale_u8_aarch64+0x94>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffd61                          // b.ne          1800 <sk_scale_u8_aarch64+0x30>  // b.any
+  .long  0x54fffd61                          // b.ne          180c <_sk_scale_u8_aarch64+0x30>  // b.any
   .long  0x39400909                          // ldrb          w9, [x8, #2]
   .long  0x0e020ff0                          // dup           v16.4h, wzr
   .long  0x4e0a1d30                          // mov           v16.h[2], w9
@@ -1871,11 +1874,11 @@ _sk_scale_u8_aarch64:
   .long  0x0e401a31                          // uzp1          v17.4h, v17.4h, v0.4h
   .long  0x2e112210                          // ext           v16.8b, v16.8b, v17.8b, #4
   .long  0x2e102210                          // ext           v16.8b, v16.8b, v16.8b, #4
-  .long  0x17ffffe0                          // b             1800 <sk_scale_u8_aarch64+0x30>
+  .long  0x17ffffe0                          // b             180c <_sk_scale_u8_aarch64+0x30>
   .long  0x39400108                          // ldrb          w8, [x8]
   .long  0x0e020ff0                          // dup           v16.4h, wzr
   .long  0x4e021d10                          // mov           v16.h[0], w8
-  .long  0x17ffffdc                          // b             1800 <sk_scale_u8_aarch64+0x30>
+  .long  0x17ffffdc                          // b             180c <_sk_scale_u8_aarch64+0x30>
 
 HIDDEN _sk_lerp_1_float_aarch64
 .globl _sk_lerp_1_float_aarch64
@@ -1904,7 +1907,7 @@ _sk_lerp_u8_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b020108                          // add           x8, x8, x2
-  .long  0xb50003e4                          // cbnz          x4, 1958 <sk_lerp_u8_aarch64+0x88>
+  .long  0xb50003e4                          // cbnz          x4, 1964 <_sk_lerp_u8_aarch64+0x88>
   .long  0x39400109                          // ldrb          w9, [x8]
   .long  0x3940050a                          // ldrb          w10, [x8, #1]
   .long  0x3940090b                          // ldrb          w11, [x8, #2]
@@ -1937,12 +1940,12 @@ _sk_lerp_u8_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x54000220                          // b.eq          19a4 <sk_lerp_u8_aarch64+0xd4>  // b.none
+  .long  0x54000220                          // b.eq          19b0 <_sk_lerp_u8_aarch64+0xd4>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
   .long  0x2f00e410                          // movi          d16, #0x0
-  .long  0x540000c0                          // b.eq          1984 <sk_lerp_u8_aarch64+0xb4>  // b.none
+  .long  0x540000c0                          // b.eq          1990 <_sk_lerp_u8_aarch64+0xb4>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffc61                          // b.ne          1900 <sk_lerp_u8_aarch64+0x30>  // b.any
+  .long  0x54fffc61                          // b.ne          190c <_sk_lerp_u8_aarch64+0x30>  // b.any
   .long  0x39400909                          // ldrb          w9, [x8, #2]
   .long  0x0e020ff0                          // dup           v16.4h, wzr
   .long  0x4e0a1d30                          // mov           v16.h[2], w9
@@ -1953,11 +1956,11 @@ _sk_lerp_u8_aarch64:
   .long  0x0e401a31                          // uzp1          v17.4h, v17.4h, v0.4h
   .long  0x2e112210                          // ext           v16.8b, v16.8b, v17.8b, #4
   .long  0x2e102210                          // ext           v16.8b, v16.8b, v16.8b, #4
-  .long  0x17ffffd8                          // b             1900 <sk_lerp_u8_aarch64+0x30>
+  .long  0x17ffffd8                          // b             190c <_sk_lerp_u8_aarch64+0x30>
   .long  0x39400108                          // ldrb          w8, [x8]
   .long  0x0e020ff0                          // dup           v16.4h, wzr
   .long  0x4e021d10                          // mov           v16.h[0], w8
-  .long  0x17ffffd4                          // b             1900 <sk_lerp_u8_aarch64+0x30>
+  .long  0x17ffffd4                          // b             190c <_sk_lerp_u8_aarch64+0x30>
 
 HIDDEN _sk_lerp_565_aarch64
 .globl _sk_lerp_565_aarch64
@@ -1966,7 +1969,7 @@ _sk_lerp_565_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b020508                          // add           x8, x8, x2, lsl #1
-  .long  0xb50005c4                          // cbnz          x4, 1a78 <sk_lerp_565_aarch64+0xc4>
+  .long  0xb50005c4                          // cbnz          x4, 1a84 <_sk_lerp_565_aarch64+0xc4>
   .long  0xfd400110                          // ldr           d16, [x8]
   .long  0x321b17e8                          // orr           w8, wzr, #0x7e0
   .long  0x4e040d12                          // dup           v18.4s, w8
@@ -2014,12 +2017,12 @@ _sk_lerp_565_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x54000220                          // b.eq          1ac4 <sk_lerp_565_aarch64+0x110>  // b.none
+  .long  0x54000220                          // b.eq          1ad0 <_sk_lerp_565_aarch64+0x110>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
   .long  0x2f00e410                          // movi          d16, #0x0
-  .long  0x540000c0                          // b.eq          1aa4 <sk_lerp_565_aarch64+0xf0>  // b.none
+  .long  0x540000c0                          // b.eq          1ab0 <_sk_lerp_565_aarch64+0xf0>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fff9a1                          // b.ne          19c8 <sk_lerp_565_aarch64+0x14>  // b.any
+  .long  0x54fff9a1                          // b.ne          19d4 <_sk_lerp_565_aarch64+0x14>  // b.any
   .long  0x91001109                          // add           x9, x8, #0x4
   .long  0x0e020ff0                          // dup           v16.4h, wzr
   .long  0x0d405130                          // ld1           {v16.h}[2], [x9]
@@ -2030,10 +2033,10 @@ _sk_lerp_565_aarch64:
   .long  0x0e401a31                          // uzp1          v17.4h, v17.4h, v0.4h
   .long  0x2e112210                          // ext           v16.8b, v16.8b, v17.8b, #4
   .long  0x2e102210                          // ext           v16.8b, v16.8b, v16.8b, #4
-  .long  0x17ffffc2                          // b             19c8 <sk_lerp_565_aarch64+0x14>
+  .long  0x17ffffc2                          // b             19d4 <_sk_lerp_565_aarch64+0x14>
   .long  0x0e020ff0                          // dup           v16.4h, wzr
   .long  0x0d404110                          // ld1           {v16.h}[0], [x8]
-  .long  0x17ffffbf                          // b             19c8 <sk_lerp_565_aarch64+0x14>
+  .long  0x17ffffbf                          // b             19d4 <_sk_lerp_565_aarch64+0x14>
 
 HIDDEN _sk_load_tables_aarch64
 .globl _sk_load_tables_aarch64
@@ -2042,7 +2045,7 @@ _sk_load_tables_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400109                          // ldr           x9, [x8]
   .long  0x8b020929                          // add           x9, x9, x2, lsl #2
-  .long  0xb50006e4                          // cbnz          x4, 1bb8 <sk_load_tables_aarch64+0xe8>
+  .long  0xb50006e4                          // cbnz          x4, 1bc4 <_sk_load_tables_aarch64+0xe8>
   .long  0x3dc00122                          // ldr           q2, [x9]
   .long  0xa940a909                          // ldp           x9, x10, [x8, #8]
   .long  0x6f00e620                          // movi          v0.2d, #0xff000000ff
@@ -2052,17 +2055,17 @@ _sk_load_tables_aarch64:
   .long  0x1e26020e                          // fmov          w14, s16
   .long  0xf9400d08                          // ldr           x8, [x8, #24]
   .long  0x6f300443                          // ushr          v3.4s, v2.4s, #16
-  .long  0x1e260032                          // fmov          w18, s1
+  .long  0x1e260025                          // fmov          w5, s1
   .long  0x8b2e492e                          // add           x14, x9, w14, uxtw #2
   .long  0x52a7700b                          // mov           w11, #0x3b800000
   .long  0x4e201c63                          // and           v3.16b, v3.16b, v0.16b
   .long  0x0d4081c0                          // ld1           {v0.s}[0], [x14]
-  .long  0x8b324952                          // add           x18, x10, w18, uxtw #2
+  .long  0x8b254945                          // add           x5, x10, w5, uxtw #2
   .long  0x7290102b                          // movk          w11, #0x8081
   .long  0x0e0c3c2f                          // mov           w15, v1.s[1]
   .long  0x0e143c30                          // mov           w16, v1.s[2]
   .long  0x0e1c3c31                          // mov           w17, v1.s[3]
-  .long  0x0d408241                          // ld1           {v1.s}[0], [x18]
+  .long  0x0d4080a1                          // ld1           {v1.s}[0], [x5]
   .long  0x4e040d71                          // dup           v17.4s, w11
   .long  0x0e0c3e0b                          // mov           w11, v16.s[1]
   .long  0x1e26006e                          // fmov          w14, s3
@@ -2099,22 +2102,22 @@ _sk_load_tables_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x1200048a                          // and           w10, w4, #0x3
   .long  0x7100055f                          // cmp           w10, #0x1
-  .long  0x540001a0                          // b.eq          1bf4 <sk_load_tables_aarch64+0x124>  // b.none
+  .long  0x540001a0                          // b.eq          1c00 <_sk_load_tables_aarch64+0x124>  // b.none
   .long  0x7100095f                          // cmp           w10, #0x2
   .long  0x6f00e402                          // movi          v2.2d, #0x0
-  .long  0x540000c0                          // b.eq          1be4 <sk_load_tables_aarch64+0x114>  // b.none
+  .long  0x540000c0                          // b.eq          1bf0 <_sk_load_tables_aarch64+0x114>  // b.none
   .long  0x71000d5f                          // cmp           w10, #0x3
-  .long  0x54fff881                          // b.ne          1ae4 <sk_load_tables_aarch64+0x14>  // b.any
+  .long  0x54fff881                          // b.ne          1af0 <_sk_load_tables_aarch64+0x14>  // b.any
   .long  0x9100212a                          // add           x10, x9, #0x8
   .long  0x4e040fe2                          // dup           v2.4s, wzr
   .long  0x4d408142                          // ld1           {v2.s}[2], [x10]
   .long  0xfd400120                          // ldr           d0, [x9]
   .long  0x6e004040                          // ext           v0.16b, v2.16b, v0.16b, #8
   .long  0x6e004002                          // ext           v2.16b, v0.16b, v0.16b, #8
-  .long  0x17ffffbd                          // b             1ae4 <sk_load_tables_aarch64+0x14>
+  .long  0x17ffffbd                          // b             1af0 <_sk_load_tables_aarch64+0x14>
   .long  0x4e040fe2                          // dup           v2.4s, wzr
   .long  0x0d408122                          // ld1           {v2.s}[0], [x9]
-  .long  0x17ffffba                          // b             1ae4 <sk_load_tables_aarch64+0x14>
+  .long  0x17ffffba                          // b             1af0 <_sk_load_tables_aarch64+0x14>
 
 HIDDEN _sk_load_tables_u16_be_aarch64
 .globl _sk_load_tables_u16_be_aarch64
@@ -2123,7 +2126,7 @@ _sk_load_tables_u16_be_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400109                          // ldr           x9, [x8]
   .long  0x8b020d29                          // add           x9, x9, x2, lsl #3
-  .long  0xb5000744                          // cbnz          x4, 1cf4 <sk_load_tables_u16_be_aarch64+0xf4>
+  .long  0xb5000744                          // cbnz          x4, 1d00 <_sk_load_tables_u16_be_aarch64+0xf4>
   .long  0x0c400520                          // ld4           {v0.4h-v3.4h}, [x9]
   .long  0xa940a909                          // ldp           x9, x10, [x8, #8]
   .long  0x2f07b7e0                          // bic           v0.4h, #0xff, lsl #8
@@ -2183,14 +2186,14 @@ _sk_load_tables_u16_be_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x0d606120                          // ld4           {v0.h-v3.h}[0], [x9]
   .long  0xf100049f                          // cmp           x4, #0x1
-  .long  0x54fff8c0                          // b.eq          1c14 <sk_load_tables_u16_be_aarch64+0x14>  // b.none
+  .long  0x54fff8c0                          // b.eq          1c20 <_sk_load_tables_u16_be_aarch64+0x14>  // b.none
   .long  0x9100212a                          // add           x10, x9, #0x8
   .long  0x0d606940                          // ld4           {v0.h-v3.h}[1], [x10]
   .long  0xf1000c9f                          // cmp           x4, #0x3
-  .long  0x54fff843                          // b.cc          1c14 <sk_load_tables_u16_be_aarch64+0x14>  // b.lo, b.ul, b.last
+  .long  0x54fff843                          // b.cc          1c20 <_sk_load_tables_u16_be_aarch64+0x14>  // b.lo, b.ul, b.last
   .long  0x91004129                          // add           x9, x9, #0x10
   .long  0x0d607120                          // ld4           {v0.h-v3.h}[2], [x9]
-  .long  0x17ffffbf                          // b             1c14 <sk_load_tables_u16_be_aarch64+0x14>
+  .long  0x17ffffbf                          // b             1c20 <_sk_load_tables_u16_be_aarch64+0x14>
 
 HIDDEN _sk_load_tables_rgb_u16_be_aarch64
 .globl _sk_load_tables_rgb_u16_be_aarch64
@@ -2200,7 +2203,7 @@ _sk_load_tables_rgb_u16_be_aarch64:
   .long  0x321f07ea                          // orr           w10, wzr, #0x6
   .long  0xf9400109                          // ldr           x9, [x8]
   .long  0x9b0a2449                          // madd          x9, x2, x10, x9
-  .long  0xb5000664                          // cbnz          x4, 1df8 <sk_load_tables_rgb_u16_be_aarch64+0xdc>
+  .long  0xb5000664                          // cbnz          x4, 1e04 <_sk_load_tables_rgb_u16_be_aarch64+0xdc>
   .long  0x0c404520                          // ld3           {v0.4h-v2.4h}, [x9]
   .long  0xa940a909                          // ldp           x9, x10, [x8, #8]
   .long  0x2f07b7e0                          // bic           v0.4h, #0xff, lsl #8
@@ -2253,30 +2256,31 @@ _sk_load_tables_rgb_u16_be_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x0d406120                          // ld3           {v0.h-v2.h}[0], [x9]
   .long  0xf100049f                          // cmp           x4, #0x1
-  .long  0x54fff9a0                          // b.eq          1d34 <sk_load_tables_rgb_u16_be_aarch64+0x18>  // b.none
+  .long  0x54fff9a0                          // b.eq          1d40 <_sk_load_tables_rgb_u16_be_aarch64+0x18>  // b.none
   .long  0x9100192a                          // add           x10, x9, #0x6
   .long  0x0d406940                          // ld3           {v0.h-v2.h}[1], [x10]
   .long  0xf1000c9f                          // cmp           x4, #0x3
-  .long  0x54fff923                          // b.cc          1d34 <sk_load_tables_rgb_u16_be_aarch64+0x18>  // b.lo, b.ul, b.last
+  .long  0x54fff923                          // b.cc          1d40 <_sk_load_tables_rgb_u16_be_aarch64+0x18>  // b.lo, b.ul, b.last
   .long  0x91003129                          // add           x9, x9, #0xc
   .long  0x0d407120                          // ld3           {v0.h-v2.h}[2], [x9]
-  .long  0x17ffffc6                          // b             1d34 <sk_load_tables_rgb_u16_be_aarch64+0x18>
+  .long  0x17ffffc6                          // b             1d40 <_sk_load_tables_rgb_u16_be_aarch64+0x18>
 
 HIDDEN _sk_byte_tables_aarch64
 .globl _sk_byte_tables_aarch64
 FUNCTION(_sk_byte_tables_aarch64)
 _sk_byte_tables_aarch64:
-  .long  0xd100c3ff                          // sub           sp, sp, #0x30
+  .long  0xd10103ff                          // sub           sp, sp, #0x40
   .long  0xaa0103e8                          // mov           x8, x1
   .long  0x91002109                          // add           x9, x8, #0x8
-  .long  0xa90157f6                          // stp           x22, x21, [sp, #16]
-  .long  0xa9024ff4                          // stp           x20, x19, [sp, #32]
+  .long  0xa9015ff8                          // stp           x24, x23, [sp, #16]
+  .long  0xa90257f6                          // stp           x22, x21, [sp, #32]
+  .long  0xa9034ff4                          // stp           x20, x19, [sp, #48]
   .long  0xf90007e9                          // str           x9, [sp, #8]
   .long  0xf8410429                          // ldr           x9, [x1], #16
   .long  0x52a86fea                          // mov           w10, #0x437f0000
   .long  0x4e040d51                          // dup           v17.4s, w10
   .long  0x52a7700b                          // mov           w11, #0x3b800000
-  .long  0xa9405933                          // ldp           x19, x22, [x9]
+  .long  0xa9405d34                          // ldp           x20, x23, [x9]
   .long  0x6e31dc00                          // fmul          v0.4s, v0.4s, v17.4s
   .long  0x7290102b                          // movk          w11, #0x8081
   .long  0x6e21a800                          // fcvtnu        v0.4s, v0.4s
@@ -2285,64 +2289,65 @@ _sk_byte_tables_aarch64:
   .long  0x0e143c0b                          // mov           w11, v0.s[2]
   .long  0x0e1c3c0c                          // mov           w12, v0.s[3]
   .long  0x1e26000d                          // fmov          w13, s0
-  .long  0x386d4a6d                          // ldrb          w13, [x19, w13, uxtw]
-  .long  0x386a4a6a                          // ldrb          w10, [x19, w10, uxtw]
-  .long  0x386b4a6b                          // ldrb          w11, [x19, w11, uxtw]
-  .long  0x386c4a6c                          // ldrb          w12, [x19, w12, uxtw]
-  .long  0xa9412533                          // ldp           x19, x9, [x9, #16]
+  .long  0x386d4a8d                          // ldrb          w13, [x20, w13, uxtw]
+  .long  0x386a4a8a                          // ldrb          w10, [x20, w10, uxtw]
+  .long  0x386b4a8b                          // ldrb          w11, [x20, w11, uxtw]
+  .long  0x386c4a8c                          // ldrb          w12, [x20, w12, uxtw]
+  .long  0xa9412534                          // ldp           x20, x9, [x9, #16]
   .long  0x6e31dc42                          // fmul          v2.4s, v2.4s, v17.4s
   .long  0x6e31dc21                          // fmul          v1.4s, v1.4s, v17.4s
   .long  0x6e31dc63                          // fmul          v3.4s, v3.4s, v17.4s
   .long  0x6e21a842                          // fcvtnu        v2.4s, v2.4s
   .long  0x6e21a821                          // fcvtnu        v1.4s, v1.4s
   .long  0x6e21a863                          // fcvtnu        v3.4s, v3.4s
-  .long  0x0e0c3c52                          // mov           w18, v2.s[1]
-  .long  0x0e143c45                          // mov           w5, v2.s[2]
-  .long  0x0e1c3c46                          // mov           w6, v2.s[3]
-  .long  0x1e260047                          // fmov          w7, s2
+  .long  0x0e0c3c45                          // mov           w5, v2.s[1]
+  .long  0x0e143c46                          // mov           w6, v2.s[2]
+  .long  0x0e1c3c47                          // mov           w7, v2.s[3]
+  .long  0x1e260053                          // fmov          w19, s2
   .long  0x1e260031                          // fmov          w17, s1
-  .long  0x38674a67                          // ldrb          w7, [x19, w7, uxtw]
-  .long  0x38724a72                          // ldrb          w18, [x19, w18, uxtw]
-  .long  0x38654a65                          // ldrb          w5, [x19, w5, uxtw]
-  .long  0x38664a66                          // ldrb          w6, [x19, w6, uxtw]
-  .long  0x1e260073                          // fmov          w19, s3
+  .long  0x38734a93                          // ldrb          w19, [x20, w19, uxtw]
+  .long  0x38654a85                          // ldrb          w5, [x20, w5, uxtw]
+  .long  0x38664a86                          // ldrb          w6, [x20, w6, uxtw]
+  .long  0x38674a87                          // ldrb          w7, [x20, w7, uxtw]
+  .long  0x1e260074                          // fmov          w20, s3
   .long  0x0e0c3c2e                          // mov           w14, v1.s[1]
-  .long  0x0e0c3c74                          // mov           w20, v3.s[1]
-  .long  0x38714ad1                          // ldrb          w17, [x22, w17, uxtw]
-  .long  0x38734933                          // ldrb          w19, [x9, w19, uxtw]
+  .long  0x0e0c3c75                          // mov           w21, v3.s[1]
+  .long  0x38714af1                          // ldrb          w17, [x23, w17, uxtw]
+  .long  0x38744934                          // ldrb          w20, [x9, w20, uxtw]
   .long  0x0e143c2f                          // mov           w15, v1.s[2]
   .long  0x0e1c3c30                          // mov           w16, v1.s[3]
-  .long  0x0e143c75                          // mov           w21, v3.s[2]
-  .long  0x386e4ace                          // ldrb          w14, [x22, w14, uxtw]
-  .long  0x38744934                          // ldrb          w20, [x9, w20, uxtw]
-  .long  0x386f4acf                          // ldrb          w15, [x22, w15, uxtw]
-  .long  0x38704ad0                          // ldrb          w16, [x22, w16, uxtw]
-  .long  0x0e1c3c76                          // mov           w22, v3.s[3]
+  .long  0x0e143c76                          // mov           w22, v3.s[2]
+  .long  0x386e4aee                          // ldrb          w14, [x23, w14, uxtw]
   .long  0x38754935                          // ldrb          w21, [x9, w21, uxtw]
-  .long  0x38764929                          // ldrb          w9, [x9, w22, uxtw]
+  .long  0x386f4aef                          // ldrb          w15, [x23, w15, uxtw]
+  .long  0x38704af0                          // ldrb          w16, [x23, w16, uxtw]
+  .long  0x0e1c3c77                          // mov           w23, v3.s[3]
+  .long  0x38764936                          // ldrb          w22, [x9, w22, uxtw]
+  .long  0x38774929                          // ldrb          w9, [x9, w23, uxtw]
   .long  0x4e021da0                          // mov           v0.h[0], w13
   .long  0x4e021e21                          // mov           v1.h[0], w17
-  .long  0x4e021ce2                          // mov           v2.h[0], w7
-  .long  0x4e021e63                          // mov           v3.h[0], w19
+  .long  0x4e021e62                          // mov           v2.h[0], w19
+  .long  0x4e021e83                          // mov           v3.h[0], w20
   .long  0x4e061d40                          // mov           v0.h[1], w10
   .long  0x4e061dc1                          // mov           v1.h[1], w14
-  .long  0x4e061e42                          // mov           v2.h[1], w18
-  .long  0x4e061e83                          // mov           v3.h[1], w20
+  .long  0x4e061ca2                          // mov           v2.h[1], w5
+  .long  0x4e061ea3                          // mov           v3.h[1], w21
   .long  0x4e0a1d60                          // mov           v0.h[2], w11
   .long  0x4e0a1de1                          // mov           v1.h[2], w15
-  .long  0x4e0a1ca2                          // mov           v2.h[2], w5
-  .long  0x4e0a1ea3                          // mov           v3.h[2], w21
+  .long  0x4e0a1cc2                          // mov           v2.h[2], w6
+  .long  0x4e0a1ec3                          // mov           v3.h[2], w22
   .long  0x4e0e1d80                          // mov           v0.h[3], w12
   .long  0x4e0e1e01                          // mov           v1.h[3], w16
-  .long  0x4e0e1cc2                          // mov           v2.h[3], w6
+  .long  0x4e0e1ce2                          // mov           v2.h[3], w7
   .long  0x4e0e1d23                          // mov           v3.h[3], w9
-  .long  0xf9400507                          // ldr           x7, [x8, #8]
+  .long  0xf9400505                          // ldr           x5, [x8, #8]
   .long  0x2f07b7e0                          // bic           v0.4h, #0xff, lsl #8
   .long  0x2f07b7e1                          // bic           v1.4h, #0xff, lsl #8
   .long  0x2f07b7e2                          // bic           v2.4h, #0xff, lsl #8
   .long  0x2f07b7e3                          // bic           v3.4h, #0xff, lsl #8
-  .long  0xa9424ff4                          // ldp           x20, x19, [sp, #32]
-  .long  0xa94157f6                          // ldp           x22, x21, [sp, #16]
+  .long  0xa9434ff4                          // ldp           x20, x19, [sp, #48]
+  .long  0xa94257f6                          // ldp           x22, x21, [sp, #32]
+  .long  0xa9415ff8                          // ldp           x24, x23, [sp, #16]
   .long  0x2f10a400                          // uxtl          v0.4s, v0.4h
   .long  0x2f10a421                          // uxtl          v1.4s, v1.4h
   .long  0x2f10a442                          // uxtl          v2.4s, v2.4h
@@ -2355,13 +2360,14 @@ _sk_byte_tables_aarch64:
   .long  0x6e30dc21                          // fmul          v1.4s, v1.4s, v16.4s
   .long  0x6e30dc42                          // fmul          v2.4s, v2.4s, v16.4s
   .long  0x6e30dc63                          // fmul          v3.4s, v3.4s, v16.4s
-  .long  0x9100c3ff                          // add           sp, sp, #0x30
-  .long  0xd61f00e0                          // br            x7
+  .long  0x910103ff                          // add           sp, sp, #0x40
+  .long  0xd61f00a0                          // br            x5
 
 HIDDEN _sk_byte_tables_rgb_aarch64
 .globl _sk_byte_tables_rgb_aarch64
 FUNCTION(_sk_byte_tables_rgb_aarch64)
 _sk_byte_tables_rgb_aarch64:
+  .long  0xa9bf4ff4                          // stp           x20, x19, [sp, #-16]!
   .long  0xa8c11428                          // ldp           x8, x5, [x1], #16
   .long  0x52a77009                          // mov           w9, #0x3b800000
   .long  0x72901029                          // movk          w9, #0x8081
@@ -2381,36 +2387,36 @@ _sk_byte_tables_rgb_aarch64:
   .long  0x0e0c3c2f                          // mov           w15, v1.s[1]
   .long  0x0e143c30                          // mov           w16, v1.s[2]
   .long  0x0e1c3c31                          // mov           w17, v1.s[3]
-  .long  0x1e260032                          // fmov          w18, s1
+  .long  0x1e260026                          // fmov          w6, s1
   .long  0x1e26000e                          // fmov          w14, s0
-  .long  0x38724972                          // ldrb          w18, [x11, w18, uxtw]
+  .long  0x38664966                          // ldrb          w6, [x11, w6, uxtw]
   .long  0x386f496f                          // ldrb          w15, [x11, w15, uxtw]
   .long  0x38704970                          // ldrb          w16, [x11, w16, uxtw]
   .long  0x3871496b                          // ldrb          w11, [x11, w17, uxtw]
   .long  0x1e260051                          // fmov          w17, s2
   .long  0x0e0c3c09                          // mov           w9, v0.s[1]
   .long  0x386e494e                          // ldrb          w14, [x10, w14, uxtw]
-  .long  0x0e0c3c46                          // mov           w6, v2.s[1]
+  .long  0x0e0c3c47                          // mov           w7, v2.s[1]
   .long  0x38714911                          // ldrb          w17, [x8, w17, uxtw]
   .long  0x0e143c0c                          // mov           w12, v0.s[2]
   .long  0x0e1c3c0d                          // mov           w13, v0.s[3]
-  .long  0x0e143c47                          // mov           w7, v2.s[2]
+  .long  0x0e143c53                          // mov           w19, v2.s[2]
   .long  0x38694949                          // ldrb          w9, [x10, w9, uxtw]
-  .long  0x38664906                          // ldrb          w6, [x8, w6, uxtw]
+  .long  0x38674907                          // ldrb          w7, [x8, w7, uxtw]
   .long  0x386c494c                          // ldrb          w12, [x10, w12, uxtw]
   .long  0x386d494a                          // ldrb          w10, [x10, w13, uxtw]
   .long  0x0e1c3c4d                          // mov           w13, v2.s[3]
-  .long  0x38674907                          // ldrb          w7, [x8, w7, uxtw]
+  .long  0x38734913                          // ldrb          w19, [x8, w19, uxtw]
   .long  0x386d4908                          // ldrb          w8, [x8, w13, uxtw]
   .long  0x4e021dc0                          // mov           v0.h[0], w14
-  .long  0x4e021e41                          // mov           v1.h[0], w18
+  .long  0x4e021cc1                          // mov           v1.h[0], w6
   .long  0x4e021e22                          // mov           v2.h[0], w17
   .long  0x4e061d20                          // mov           v0.h[1], w9
   .long  0x4e061de1                          // mov           v1.h[1], w15
-  .long  0x4e061cc2                          // mov           v2.h[1], w6
+  .long  0x4e061ce2                          // mov           v2.h[1], w7
   .long  0x4e0a1d80                          // mov           v0.h[2], w12
   .long  0x4e0a1e01                          // mov           v1.h[2], w16
-  .long  0x4e0a1ce2                          // mov           v2.h[2], w7
+  .long  0x4e0a1e62                          // mov           v2.h[2], w19
   .long  0x4e0e1d40                          // mov           v0.h[3], w10
   .long  0x4e0e1d61                          // mov           v1.h[3], w11
   .long  0x4e0e1d02                          // mov           v2.h[3], w8
@@ -2426,6 +2432,7 @@ _sk_byte_tables_rgb_aarch64:
   .long  0x6e30dc00                          // fmul          v0.4s, v0.4s, v16.4s
   .long  0x6e30dc21                          // fmul          v1.4s, v1.4s, v16.4s
   .long  0x6e30dc42                          // fmul          v2.4s, v2.4s, v16.4s
+  .long  0xa8c14ff4                          // ldp           x20, x19, [sp], #16
   .long  0xd61f00a0                          // br            x5
 
 HIDDEN _sk_table_r_aarch64
@@ -2905,7 +2912,7 @@ _sk_load_a8_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b020108                          // add           x8, x8, x2
-  .long  0xb50002e4                          // cbnz          x4, 279c <sk_load_a8_aarch64+0x68>
+  .long  0xb50002e4                          // cbnz          x4, 27b8 <_sk_load_a8_aarch64+0x68>
   .long  0x39400109                          // ldrb          w9, [x8]
   .long  0x3940050a                          // ldrb          w10, [x8, #1]
   .long  0x3940090b                          // ldrb          w11, [x8, #2]
@@ -2930,12 +2937,12 @@ _sk_load_a8_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x54000220                          // b.eq          27e8 <sk_load_a8_aarch64+0xb4>  // b.none
+  .long  0x54000220                          // b.eq          2804 <_sk_load_a8_aarch64+0xb4>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
   .long  0x2f00e402                          // movi          d2, #0x0
-  .long  0x540000c0                          // b.eq          27c8 <sk_load_a8_aarch64+0x94>  // b.none
+  .long  0x540000c0                          // b.eq          27e4 <_sk_load_a8_aarch64+0x94>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffd61                          // b.ne          2764 <sk_load_a8_aarch64+0x30>  // b.any
+  .long  0x54fffd61                          // b.ne          2780 <_sk_load_a8_aarch64+0x30>  // b.any
   .long  0x39400909                          // ldrb          w9, [x8, #2]
   .long  0x0e020fe2                          // dup           v2.4h, wzr
   .long  0x4e0a1d22                          // mov           v2.h[2], w9
@@ -2946,11 +2953,11 @@ _sk_load_a8_aarch64:
   .long  0x0e401800                          // uzp1          v0.4h, v0.4h, v0.4h
   .long  0x2e002040                          // ext           v0.8b, v2.8b, v0.8b, #4
   .long  0x2e002002                          // ext           v2.8b, v0.8b, v0.8b, #4
-  .long  0x17ffffe0                          // b             2764 <sk_load_a8_aarch64+0x30>
+  .long  0x17ffffe0                          // b             2780 <_sk_load_a8_aarch64+0x30>
   .long  0x39400108                          // ldrb          w8, [x8]
   .long  0x0e020fe2                          // dup           v2.4h, wzr
   .long  0x4e021d02                          // mov           v2.h[0], w8
-  .long  0x17ffffdc                          // b             2764 <sk_load_a8_aarch64+0x30>
+  .long  0x17ffffdc                          // b             2780 <_sk_load_a8_aarch64+0x30>
 
 HIDDEN _sk_load_a8_dst_aarch64
 .globl _sk_load_a8_dst_aarch64
@@ -2959,7 +2966,7 @@ _sk_load_a8_dst_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b020108                          // add           x8, x8, x2
-  .long  0xb50002e4                          // cbnz          x4, 2860 <sk_load_a8_dst_aarch64+0x68>
+  .long  0xb50002e4                          // cbnz          x4, 287c <_sk_load_a8_dst_aarch64+0x68>
   .long  0x39400109                          // ldrb          w9, [x8]
   .long  0x3940050a                          // ldrb          w10, [x8, #1]
   .long  0x3940090b                          // ldrb          w11, [x8, #2]
@@ -2984,12 +2991,12 @@ _sk_load_a8_dst_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x54000220                          // b.eq          28ac <sk_load_a8_dst_aarch64+0xb4>  // b.none
+  .long  0x54000220                          // b.eq          28c8 <_sk_load_a8_dst_aarch64+0xb4>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
   .long  0x2f00e406                          // movi          d6, #0x0
-  .long  0x540000c0                          // b.eq          288c <sk_load_a8_dst_aarch64+0x94>  // b.none
+  .long  0x540000c0                          // b.eq          28a8 <_sk_load_a8_dst_aarch64+0x94>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffd61                          // b.ne          2828 <sk_load_a8_dst_aarch64+0x30>  // b.any
+  .long  0x54fffd61                          // b.ne          2844 <_sk_load_a8_dst_aarch64+0x30>  // b.any
   .long  0x39400909                          // ldrb          w9, [x8, #2]
   .long  0x0e020fe6                          // dup           v6.4h, wzr
   .long  0x4e0a1d26                          // mov           v6.h[2], w9
@@ -3000,11 +3007,11 @@ _sk_load_a8_dst_aarch64:
   .long  0x0e401884                          // uzp1          v4.4h, v4.4h, v0.4h
   .long  0x2e0420c4                          // ext           v4.8b, v6.8b, v4.8b, #4
   .long  0x2e042086                          // ext           v6.8b, v4.8b, v4.8b, #4
-  .long  0x17ffffe0                          // b             2828 <sk_load_a8_dst_aarch64+0x30>
+  .long  0x17ffffe0                          // b             2844 <_sk_load_a8_dst_aarch64+0x30>
   .long  0x39400108                          // ldrb          w8, [x8]
   .long  0x0e020fe6                          // dup           v6.4h, wzr
   .long  0x4e021d06                          // mov           v6.h[0], w8
-  .long  0x17ffffdc                          // b             2828 <sk_load_a8_dst_aarch64+0x30>
+  .long  0x17ffffdc                          // b             2844 <_sk_load_a8_dst_aarch64+0x30>
 
 HIDDEN _sk_gather_a8_aarch64
 .globl _sk_gather_a8_aarch64
@@ -3053,7 +3060,7 @@ _sk_store_a8_aarch64:
   .long  0x6e21aa10                          // fcvtnu        v16.4s, v16.4s
   .long  0x0e612a10                          // xtn           v16.4h, v16.4s
   .long  0x8b020108                          // add           x8, x8, x2
-  .long  0xb5000184                          // cbnz          x4, 2984 <sk_store_a8_aarch64+0x50>
+  .long  0xb5000184                          // cbnz          x4, 29a0 <_sk_store_a8_aarch64+0x50>
   .long  0x0e0e3e09                          // umov          w9, v16.h[3]
   .long  0x0e0a3e0a                          // umov          w10, v16.h[2]
   .long  0x0e063e0b                          // umov          w11, v16.h[1]
@@ -3067,21 +3074,21 @@ _sk_store_a8_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x54000180                          // b.eq          29bc <sk_store_a8_aarch64+0x88>  // b.none
+  .long  0x54000180                          // b.eq          29d8 <_sk_store_a8_aarch64+0x88>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
-  .long  0x540000a0                          // b.eq          29a8 <sk_store_a8_aarch64+0x74>  // b.none
+  .long  0x540000a0                          // b.eq          29c4 <_sk_store_a8_aarch64+0x74>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffee1                          // b.ne          2978 <sk_store_a8_aarch64+0x44>  // b.any
+  .long  0x54fffee1                          // b.ne          2994 <_sk_store_a8_aarch64+0x44>  // b.any
   .long  0x0e0a3e09                          // umov          w9, v16.h[2]
   .long  0x39000909                          // strb          w9, [x8, #2]
   .long  0x0e023e09                          // umov          w9, v16.h[0]
   .long  0x0e063e0a                          // umov          w10, v16.h[1]
   .long  0x3900050a                          // strb          w10, [x8, #1]
   .long  0x39000109                          // strb          w9, [x8]
-  .long  0x17fffff0                          // b             2978 <sk_store_a8_aarch64+0x44>
+  .long  0x17fffff0                          // b             2994 <_sk_store_a8_aarch64+0x44>
   .long  0x0e023e09                          // umov          w9, v16.h[0]
   .long  0x39000109                          // strb          w9, [x8]
-  .long  0x17ffffed                          // b             2978 <sk_store_a8_aarch64+0x44>
+  .long  0x17ffffed                          // b             2994 <_sk_store_a8_aarch64+0x44>
 
 HIDDEN _sk_load_g8_aarch64
 .globl _sk_load_g8_aarch64
@@ -3090,7 +3097,7 @@ _sk_load_g8_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b020108                          // add           x8, x8, x2
-  .long  0xb50002e4                          // cbnz          x4, 2a30 <sk_load_g8_aarch64+0x68>
+  .long  0xb50002e4                          // cbnz          x4, 2a4c <_sk_load_g8_aarch64+0x68>
   .long  0x39400109                          // ldrb          w9, [x8]
   .long  0x3940050a                          // ldrb          w10, [x8, #1]
   .long  0x3940090b                          // ldrb          w11, [x8, #2]
@@ -3115,12 +3122,12 @@ _sk_load_g8_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x54000220                          // b.eq          2a7c <sk_load_g8_aarch64+0xb4>  // b.none
+  .long  0x54000220                          // b.eq          2a98 <_sk_load_g8_aarch64+0xb4>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
   .long  0x2f00e400                          // movi          d0, #0x0
-  .long  0x540000c0                          // b.eq          2a5c <sk_load_g8_aarch64+0x94>  // b.none
+  .long  0x540000c0                          // b.eq          2a78 <_sk_load_g8_aarch64+0x94>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffd61                          // b.ne          29f8 <sk_load_g8_aarch64+0x30>  // b.any
+  .long  0x54fffd61                          // b.ne          2a14 <_sk_load_g8_aarch64+0x30>  // b.any
   .long  0x39400909                          // ldrb          w9, [x8, #2]
   .long  0x0e020fe0                          // dup           v0.4h, wzr
   .long  0x4e0a1d20                          // mov           v0.h[2], w9
@@ -3131,11 +3138,11 @@ _sk_load_g8_aarch64:
   .long  0x0e401821                          // uzp1          v1.4h, v1.4h, v0.4h
   .long  0x2e012000                          // ext           v0.8b, v0.8b, v1.8b, #4
   .long  0x2e002000                          // ext           v0.8b, v0.8b, v0.8b, #4
-  .long  0x17ffffe0                          // b             29f8 <sk_load_g8_aarch64+0x30>
+  .long  0x17ffffe0                          // b             2a14 <_sk_load_g8_aarch64+0x30>
   .long  0x39400108                          // ldrb          w8, [x8]
   .long  0x0e020fe0                          // dup           v0.4h, wzr
   .long  0x4e021d00                          // mov           v0.h[0], w8
-  .long  0x17ffffdc                          // b             29f8 <sk_load_g8_aarch64+0x30>
+  .long  0x17ffffdc                          // b             2a14 <_sk_load_g8_aarch64+0x30>
 
 HIDDEN _sk_load_g8_dst_aarch64
 .globl _sk_load_g8_dst_aarch64
@@ -3144,7 +3151,7 @@ _sk_load_g8_dst_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b020108                          // add           x8, x8, x2
-  .long  0xb50002e4                          // cbnz          x4, 2af4 <sk_load_g8_dst_aarch64+0x68>
+  .long  0xb50002e4                          // cbnz          x4, 2b10 <_sk_load_g8_dst_aarch64+0x68>
   .long  0x39400109                          // ldrb          w9, [x8]
   .long  0x3940050a                          // ldrb          w10, [x8, #1]
   .long  0x3940090b                          // ldrb          w11, [x8, #2]
@@ -3169,12 +3176,12 @@ _sk_load_g8_dst_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x54000220                          // b.eq          2b40 <sk_load_g8_dst_aarch64+0xb4>  // b.none
+  .long  0x54000220                          // b.eq          2b5c <_sk_load_g8_dst_aarch64+0xb4>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
   .long  0x2f00e404                          // movi          d4, #0x0
-  .long  0x540000c0                          // b.eq          2b20 <sk_load_g8_dst_aarch64+0x94>  // b.none
+  .long  0x540000c0                          // b.eq          2b3c <_sk_load_g8_dst_aarch64+0x94>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffd61                          // b.ne          2abc <sk_load_g8_dst_aarch64+0x30>  // b.any
+  .long  0x54fffd61                          // b.ne          2ad8 <_sk_load_g8_dst_aarch64+0x30>  // b.any
   .long  0x39400909                          // ldrb          w9, [x8, #2]
   .long  0x0e020fe4                          // dup           v4.4h, wzr
   .long  0x4e0a1d24                          // mov           v4.h[2], w9
@@ -3185,11 +3192,11 @@ _sk_load_g8_dst_aarch64:
   .long  0x0e4018a5                          // uzp1          v5.4h, v5.4h, v0.4h
   .long  0x2e052084                          // ext           v4.8b, v4.8b, v5.8b, #4
   .long  0x2e042084                          // ext           v4.8b, v4.8b, v4.8b, #4
-  .long  0x17ffffe0                          // b             2abc <sk_load_g8_dst_aarch64+0x30>
+  .long  0x17ffffe0                          // b             2ad8 <_sk_load_g8_dst_aarch64+0x30>
   .long  0x39400108                          // ldrb          w8, [x8]
   .long  0x0e020fe4                          // dup           v4.4h, wzr
   .long  0x4e021d04                          // mov           v4.h[0], w8
-  .long  0x17ffffdc                          // b             2abc <sk_load_g8_dst_aarch64+0x30>
+  .long  0x17ffffdc                          // b             2ad8 <_sk_load_g8_dst_aarch64+0x30>
 
 HIDDEN _sk_gather_g8_aarch64
 .globl _sk_gather_g8_aarch64
@@ -3233,7 +3240,7 @@ _sk_load_565_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b020508                          // add           x8, x8, x2, lsl #1
-  .long  0xb50003c4                          // cbnz          x4, 2c4c <sk_load_565_aarch64+0x84>
+  .long  0xb50003c4                          // cbnz          x4, 2c68 <_sk_load_565_aarch64+0x84>
   .long  0xfd400100                          // ldr           d0, [x8]
   .long  0x321b17e8                          // orr           w8, wzr, #0x7e0
   .long  0x4e040d02                          // dup           v2.4s, w8
@@ -3265,12 +3272,12 @@ _sk_load_565_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x54000220                          // b.eq          2c98 <sk_load_565_aarch64+0xd0>  // b.none
+  .long  0x54000220                          // b.eq          2cb4 <_sk_load_565_aarch64+0xd0>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
   .long  0x2f00e400                          // movi          d0, #0x0
-  .long  0x540000c0                          // b.eq          2c78 <sk_load_565_aarch64+0xb0>  // b.none
+  .long  0x540000c0                          // b.eq          2c94 <_sk_load_565_aarch64+0xb0>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffba1                          // b.ne          2bdc <sk_load_565_aarch64+0x14>  // b.any
+  .long  0x54fffba1                          // b.ne          2bf8 <_sk_load_565_aarch64+0x14>  // b.any
   .long  0x91001109                          // add           x9, x8, #0x4
   .long  0x0e020fe0                          // dup           v0.4h, wzr
   .long  0x0d405120                          // ld1           {v0.h}[2], [x9]
@@ -3281,10 +3288,10 @@ _sk_load_565_aarch64:
   .long  0x0e401821                          // uzp1          v1.4h, v1.4h, v0.4h
   .long  0x2e012000                          // ext           v0.8b, v0.8b, v1.8b, #4
   .long  0x2e002000                          // ext           v0.8b, v0.8b, v0.8b, #4
-  .long  0x17ffffd2                          // b             2bdc <sk_load_565_aarch64+0x14>
+  .long  0x17ffffd2                          // b             2bf8 <_sk_load_565_aarch64+0x14>
   .long  0x0e020fe0                          // dup           v0.4h, wzr
   .long  0x0d404100                          // ld1           {v0.h}[0], [x8]
-  .long  0x17ffffcf                          // b             2bdc <sk_load_565_aarch64+0x14>
+  .long  0x17ffffcf                          // b             2bf8 <_sk_load_565_aarch64+0x14>
 
 HIDDEN _sk_load_565_dst_aarch64
 .globl _sk_load_565_dst_aarch64
@@ -3293,7 +3300,7 @@ _sk_load_565_dst_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b020508                          // add           x8, x8, x2, lsl #1
-  .long  0xb50003c4                          // cbnz          x4, 2d28 <sk_load_565_dst_aarch64+0x84>
+  .long  0xb50003c4                          // cbnz          x4, 2d44 <_sk_load_565_dst_aarch64+0x84>
   .long  0xfd400104                          // ldr           d4, [x8]
   .long  0x321b17e8                          // orr           w8, wzr, #0x7e0
   .long  0x4e040d06                          // dup           v6.4s, w8
@@ -3325,12 +3332,12 @@ _sk_load_565_dst_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x54000220                          // b.eq          2d74 <sk_load_565_dst_aarch64+0xd0>  // b.none
+  .long  0x54000220                          // b.eq          2d90 <_sk_load_565_dst_aarch64+0xd0>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
   .long  0x2f00e404                          // movi          d4, #0x0
-  .long  0x540000c0                          // b.eq          2d54 <sk_load_565_dst_aarch64+0xb0>  // b.none
+  .long  0x540000c0                          // b.eq          2d70 <_sk_load_565_dst_aarch64+0xb0>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffba1                          // b.ne          2cb8 <sk_load_565_dst_aarch64+0x14>  // b.any
+  .long  0x54fffba1                          // b.ne          2cd4 <_sk_load_565_dst_aarch64+0x14>  // b.any
   .long  0x91001109                          // add           x9, x8, #0x4
   .long  0x0e020fe4                          // dup           v4.4h, wzr
   .long  0x0d405124                          // ld1           {v4.h}[2], [x9]
@@ -3341,10 +3348,10 @@ _sk_load_565_dst_aarch64:
   .long  0x0e4018a5                          // uzp1          v5.4h, v5.4h, v0.4h
   .long  0x2e052084                          // ext           v4.8b, v4.8b, v5.8b, #4
   .long  0x2e042084                          // ext           v4.8b, v4.8b, v4.8b, #4
-  .long  0x17ffffd2                          // b             2cb8 <sk_load_565_dst_aarch64+0x14>
+  .long  0x17ffffd2                          // b             2cd4 <_sk_load_565_dst_aarch64+0x14>
   .long  0x0e020fe4                          // dup           v4.4h, wzr
   .long  0x0d404104                          // ld1           {v4.h}[0], [x8]
-  .long  0x17ffffcf                          // b             2cb8 <sk_load_565_dst_aarch64+0x14>
+  .long  0x17ffffcf                          // b             2cd4 <_sk_load_565_dst_aarch64+0x14>
 
 HIDDEN _sk_gather_565_aarch64
 .globl _sk_gather_565_aarch64
@@ -3416,24 +3423,24 @@ _sk_store_565_aarch64:
   .long  0x4eb01e30                          // orr           v16.16b, v17.16b, v16.16b
   .long  0x8b020508                          // add           x8, x8, x2, lsl #1
   .long  0x0e612a10                          // xtn           v16.4h, v16.4s
-  .long  0xb50000a4                          // cbnz          x4, 2e88 <sk_store_565_aarch64+0x58>
+  .long  0xb50000a4                          // cbnz          x4, 2ea4 <_sk_store_565_aarch64+0x58>
   .long  0xfd000110                          // str           d16, [x8]
   .long  0xf9400425                          // ldr           x5, [x1, #8]
   .long  0x91004021                          // add           x1, x1, #0x10
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x54000120                          // b.eq          2eb4 <sk_store_565_aarch64+0x84>  // b.none
+  .long  0x54000120                          // b.eq          2ed0 <_sk_store_565_aarch64+0x84>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
-  .long  0x540000a0                          // b.eq          2eac <sk_store_565_aarch64+0x7c>  // b.none
+  .long  0x540000a0                          // b.eq          2ec8 <_sk_store_565_aarch64+0x7c>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffee1                          // b.ne          2e7c <sk_store_565_aarch64+0x4c>  // b.any
+  .long  0x54fffee1                          // b.ne          2e98 <_sk_store_565_aarch64+0x4c>  // b.any
   .long  0x91001109                          // add           x9, x8, #0x4
   .long  0x0d005130                          // st1           {v16.h}[2], [x9]
   .long  0x91000909                          // add           x9, x8, #0x2
   .long  0x0d004930                          // st1           {v16.h}[1], [x9]
   .long  0x0d004110                          // st1           {v16.h}[0], [x8]
-  .long  0x17fffff1                          // b             2e7c <sk_store_565_aarch64+0x4c>
+  .long  0x17fffff1                          // b             2e98 <_sk_store_565_aarch64+0x4c>
 
 HIDDEN _sk_load_4444_aarch64
 .globl _sk_load_4444_aarch64
@@ -3442,7 +3449,7 @@ _sk_load_4444_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b020508                          // add           x8, x8, x2, lsl #1
-  .long  0xb5000444                          // cbnz          x4, 2f50 <sk_load_4444_aarch64+0x94>
+  .long  0xb5000444                          // cbnz          x4, 2f6c <_sk_load_4444_aarch64+0x94>
   .long  0xfd400100                          // ldr           d0, [x8]
   .long  0x52a6f108                          // mov           w8, #0x37880000
   .long  0x2f10a400                          // uxtl          v0.4s, v0.4h
@@ -3478,12 +3485,12 @@ _sk_load_4444_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x54000220                          // b.eq          2f9c <sk_load_4444_aarch64+0xe0>  // b.none
+  .long  0x54000220                          // b.eq          2fb8 <_sk_load_4444_aarch64+0xe0>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
   .long  0x2f00e400                          // movi          d0, #0x0
-  .long  0x540000c0                          // b.eq          2f7c <sk_load_4444_aarch64+0xc0>  // b.none
+  .long  0x540000c0                          // b.eq          2f98 <_sk_load_4444_aarch64+0xc0>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffb21                          // b.ne          2ed0 <sk_load_4444_aarch64+0x14>  // b.any
+  .long  0x54fffb21                          // b.ne          2eec <_sk_load_4444_aarch64+0x14>  // b.any
   .long  0x91001109                          // add           x9, x8, #0x4
   .long  0x0e020fe0                          // dup           v0.4h, wzr
   .long  0x0d405120                          // ld1           {v0.h}[2], [x9]
@@ -3494,10 +3501,10 @@ _sk_load_4444_aarch64:
   .long  0x0e401821                          // uzp1          v1.4h, v1.4h, v0.4h
   .long  0x2e012000                          // ext           v0.8b, v0.8b, v1.8b, #4
   .long  0x2e002000                          // ext           v0.8b, v0.8b, v0.8b, #4
-  .long  0x17ffffce                          // b             2ed0 <sk_load_4444_aarch64+0x14>
+  .long  0x17ffffce                          // b             2eec <_sk_load_4444_aarch64+0x14>
   .long  0x0e020fe0                          // dup           v0.4h, wzr
   .long  0x0d404100                          // ld1           {v0.h}[0], [x8]
-  .long  0x17ffffcb                          // b             2ed0 <sk_load_4444_aarch64+0x14>
+  .long  0x17ffffcb                          // b             2eec <_sk_load_4444_aarch64+0x14>
 
 HIDDEN _sk_load_4444_dst_aarch64
 .globl _sk_load_4444_dst_aarch64
@@ -3506,7 +3513,7 @@ _sk_load_4444_dst_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b020508                          // add           x8, x8, x2, lsl #1
-  .long  0xb5000444                          // cbnz          x4, 303c <sk_load_4444_dst_aarch64+0x94>
+  .long  0xb5000444                          // cbnz          x4, 3058 <_sk_load_4444_dst_aarch64+0x94>
   .long  0xfd400104                          // ldr           d4, [x8]
   .long  0x52a6f108                          // mov           w8, #0x37880000
   .long  0x2f10a484                          // uxtl          v4.4s, v4.4h
@@ -3542,12 +3549,12 @@ _sk_load_4444_dst_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x54000220                          // b.eq          3088 <sk_load_4444_dst_aarch64+0xe0>  // b.none
+  .long  0x54000220                          // b.eq          30a4 <_sk_load_4444_dst_aarch64+0xe0>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
   .long  0x2f00e404                          // movi          d4, #0x0
-  .long  0x540000c0                          // b.eq          3068 <sk_load_4444_dst_aarch64+0xc0>  // b.none
+  .long  0x540000c0                          // b.eq          3084 <_sk_load_4444_dst_aarch64+0xc0>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffb21                          // b.ne          2fbc <sk_load_4444_dst_aarch64+0x14>  // b.any
+  .long  0x54fffb21                          // b.ne          2fd8 <_sk_load_4444_dst_aarch64+0x14>  // b.any
   .long  0x91001109                          // add           x9, x8, #0x4
   .long  0x0e020fe4                          // dup           v4.4h, wzr
   .long  0x0d405124                          // ld1           {v4.h}[2], [x9]
@@ -3558,10 +3565,10 @@ _sk_load_4444_dst_aarch64:
   .long  0x0e4018a5                          // uzp1          v5.4h, v5.4h, v0.4h
   .long  0x2e052084                          // ext           v4.8b, v4.8b, v5.8b, #4
   .long  0x2e042084                          // ext           v4.8b, v4.8b, v4.8b, #4
-  .long  0x17ffffce                          // b             2fbc <sk_load_4444_dst_aarch64+0x14>
+  .long  0x17ffffce                          // b             2fd8 <_sk_load_4444_dst_aarch64+0x14>
   .long  0x0e020fe4                          // dup           v4.4h, wzr
   .long  0x0d404104                          // ld1           {v4.h}[0], [x8]
-  .long  0x17ffffcb                          // b             2fbc <sk_load_4444_dst_aarch64+0x14>
+  .long  0x17ffffcb                          // b             2fd8 <_sk_load_4444_dst_aarch64+0x14>
 
 HIDDEN _sk_gather_4444_aarch64
 .globl _sk_gather_4444_aarch64
@@ -3640,24 +3647,24 @@ _sk_store_4444_aarch64:
   .long  0x4eb01e30                          // orr           v16.16b, v17.16b, v16.16b
   .long  0x8b020508                          // add           x8, x8, x2, lsl #1
   .long  0x0e612a10                          // xtn           v16.4h, v16.4s
-  .long  0xb50000a4                          // cbnz          x4, 31b8 <sk_store_4444_aarch64+0x60>
+  .long  0xb50000a4                          // cbnz          x4, 31d4 <_sk_store_4444_aarch64+0x60>
   .long  0xfd000110                          // str           d16, [x8]
   .long  0xf9400425                          // ldr           x5, [x1, #8]
   .long  0x91004021                          // add           x1, x1, #0x10
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x54000120                          // b.eq          31e4 <sk_store_4444_aarch64+0x8c>  // b.none
+  .long  0x54000120                          // b.eq          3200 <_sk_store_4444_aarch64+0x8c>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
-  .long  0x540000a0                          // b.eq          31dc <sk_store_4444_aarch64+0x84>  // b.none
+  .long  0x540000a0                          // b.eq          31f8 <_sk_store_4444_aarch64+0x84>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffee1                          // b.ne          31ac <sk_store_4444_aarch64+0x54>  // b.any
+  .long  0x54fffee1                          // b.ne          31c8 <_sk_store_4444_aarch64+0x54>  // b.any
   .long  0x91001109                          // add           x9, x8, #0x4
   .long  0x0d005130                          // st1           {v16.h}[2], [x9]
   .long  0x91000909                          // add           x9, x8, #0x2
   .long  0x0d004930                          // st1           {v16.h}[1], [x9]
   .long  0x0d004110                          // st1           {v16.h}[0], [x8]
-  .long  0x17fffff1                          // b             31ac <sk_store_4444_aarch64+0x54>
+  .long  0x17fffff1                          // b             31c8 <_sk_store_4444_aarch64+0x54>
 
 HIDDEN _sk_load_8888_aarch64
 .globl _sk_load_8888_aarch64
@@ -3666,7 +3673,7 @@ _sk_load_8888_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b020908                          // add           x8, x8, x2, lsl #2
-  .long  0xb50002e4                          // cbnz          x4, 3254 <sk_load_8888_aarch64+0x68>
+  .long  0xb50002e4                          // cbnz          x4, 3270 <_sk_load_8888_aarch64+0x68>
   .long  0x3dc00100                          // ldr           q0, [x8]
   .long  0x6f00e621                          // movi          v1.2d, #0xff000000ff
   .long  0x52a77008                          // mov           w8, #0x3b800000
@@ -3691,22 +3698,22 @@ _sk_load_8888_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x540001a0                          // b.eq          3290 <sk_load_8888_aarch64+0xa4>  // b.none
+  .long  0x540001a0                          // b.eq          32ac <_sk_load_8888_aarch64+0xa4>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
   .long  0x6f00e400                          // movi          v0.2d, #0x0
-  .long  0x540000c0                          // b.eq          3280 <sk_load_8888_aarch64+0x94>  // b.none
+  .long  0x540000c0                          // b.eq          329c <_sk_load_8888_aarch64+0x94>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffc81                          // b.ne          3200 <sk_load_8888_aarch64+0x14>  // b.any
+  .long  0x54fffc81                          // b.ne          321c <_sk_load_8888_aarch64+0x14>  // b.any
   .long  0x91002109                          // add           x9, x8, #0x8
   .long  0x4e040fe0                          // dup           v0.4s, wzr
   .long  0x4d408120                          // ld1           {v0.s}[2], [x9]
   .long  0xfd400101                          // ldr           d1, [x8]
   .long  0x6e014000                          // ext           v0.16b, v0.16b, v1.16b, #8
   .long  0x6e004000                          // ext           v0.16b, v0.16b, v0.16b, #8
-  .long  0x17ffffdd                          // b             3200 <sk_load_8888_aarch64+0x14>
+  .long  0x17ffffdd                          // b             321c <_sk_load_8888_aarch64+0x14>
   .long  0x4e040fe0                          // dup           v0.4s, wzr
   .long  0x0d408100                          // ld1           {v0.s}[0], [x8]
-  .long  0x17ffffda                          // b             3200 <sk_load_8888_aarch64+0x14>
+  .long  0x17ffffda                          // b             321c <_sk_load_8888_aarch64+0x14>
 
 HIDDEN _sk_load_8888_dst_aarch64
 .globl _sk_load_8888_dst_aarch64
@@ -3715,7 +3722,7 @@ _sk_load_8888_dst_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b020908                          // add           x8, x8, x2, lsl #2
-  .long  0xb50002e4                          // cbnz          x4, 3304 <sk_load_8888_dst_aarch64+0x68>
+  .long  0xb50002e4                          // cbnz          x4, 3320 <_sk_load_8888_dst_aarch64+0x68>
   .long  0x3dc00104                          // ldr           q4, [x8]
   .long  0x6f00e625                          // movi          v5.2d, #0xff000000ff
   .long  0x52a77008                          // mov           w8, #0x3b800000
@@ -3740,22 +3747,22 @@ _sk_load_8888_dst_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x540001a0                          // b.eq          3340 <sk_load_8888_dst_aarch64+0xa4>  // b.none
+  .long  0x540001a0                          // b.eq          335c <_sk_load_8888_dst_aarch64+0xa4>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
   .long  0x6f00e404                          // movi          v4.2d, #0x0
-  .long  0x540000c0                          // b.eq          3330 <sk_load_8888_dst_aarch64+0x94>  // b.none
+  .long  0x540000c0                          // b.eq          334c <_sk_load_8888_dst_aarch64+0x94>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffc81                          // b.ne          32b0 <sk_load_8888_dst_aarch64+0x14>  // b.any
+  .long  0x54fffc81                          // b.ne          32cc <_sk_load_8888_dst_aarch64+0x14>  // b.any
   .long  0x91002109                          // add           x9, x8, #0x8
   .long  0x4e040fe4                          // dup           v4.4s, wzr
   .long  0x4d408124                          // ld1           {v4.s}[2], [x9]
   .long  0xfd400105                          // ldr           d5, [x8]
   .long  0x6e054084                          // ext           v4.16b, v4.16b, v5.16b, #8
   .long  0x6e044084                          // ext           v4.16b, v4.16b, v4.16b, #8
-  .long  0x17ffffdd                          // b             32b0 <sk_load_8888_dst_aarch64+0x14>
+  .long  0x17ffffdd                          // b             32cc <_sk_load_8888_dst_aarch64+0x14>
   .long  0x4e040fe4                          // dup           v4.4s, wzr
   .long  0x0d408104                          // ld1           {v4.s}[0], [x8]
-  .long  0x17ffffda                          // b             32b0 <sk_load_8888_dst_aarch64+0x14>
+  .long  0x17ffffda                          // b             32cc <_sk_load_8888_dst_aarch64+0x14>
 
 HIDDEN _sk_gather_8888_aarch64
 .globl _sk_gather_8888_aarch64
@@ -3823,24 +3830,24 @@ _sk_store_8888_aarch64:
   .long  0x4eb21e31                          // orr           v17.16b, v17.16b, v18.16b
   .long  0x8b020908                          // add           x8, x8, x2, lsl #2
   .long  0x4eb01e30                          // orr           v16.16b, v17.16b, v16.16b
-  .long  0xb50000a4                          // cbnz          x4, 3444 <sk_store_8888_aarch64+0x60>
+  .long  0xb50000a4                          // cbnz          x4, 3460 <_sk_store_8888_aarch64+0x60>
   .long  0x3d800110                          // str           q16, [x8]
   .long  0xf9400425                          // ldr           x5, [x1, #8]
   .long  0x91004021                          // add           x1, x1, #0x10
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x54000120                          // b.eq          3470 <sk_store_8888_aarch64+0x8c>  // b.none
+  .long  0x54000120                          // b.eq          348c <_sk_store_8888_aarch64+0x8c>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
-  .long  0x540000a0                          // b.eq          3468 <sk_store_8888_aarch64+0x84>  // b.none
+  .long  0x540000a0                          // b.eq          3484 <_sk_store_8888_aarch64+0x84>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffee1                          // b.ne          3438 <sk_store_8888_aarch64+0x54>  // b.any
+  .long  0x54fffee1                          // b.ne          3454 <_sk_store_8888_aarch64+0x54>  // b.any
   .long  0x91002109                          // add           x9, x8, #0x8
   .long  0x4d008130                          // st1           {v16.s}[2], [x9]
   .long  0xfd000110                          // str           d16, [x8]
-  .long  0x17fffff3                          // b             3438 <sk_store_8888_aarch64+0x54>
+  .long  0x17fffff3                          // b             3454 <_sk_store_8888_aarch64+0x54>
   .long  0x0d008110                          // st1           {v16.s}[0], [x8]
-  .long  0x17fffff1                          // b             3438 <sk_store_8888_aarch64+0x54>
+  .long  0x17fffff1                          // b             3454 <_sk_store_8888_aarch64+0x54>
 
 HIDDEN _sk_store_8888_2d_aarch64
 .globl _sk_store_8888_2d_aarch64
@@ -3868,24 +3875,24 @@ _sk_store_8888_2d_aarch64:
   .long  0x8b080928                          // add           x8, x9, x8, lsl #2
   .long  0x8b020908                          // add           x8, x8, x2, lsl #2
   .long  0x4eb01e30                          // orr           v16.16b, v17.16b, v16.16b
-  .long  0xb50000a4                          // cbnz          x4, 34e4 <sk_store_8888_2d_aarch64+0x6c>
+  .long  0xb50000a4                          // cbnz          x4, 3500 <_sk_store_8888_2d_aarch64+0x6c>
   .long  0x3d800110                          // str           q16, [x8]
   .long  0xf9400425                          // ldr           x5, [x1, #8]
   .long  0x91004021                          // add           x1, x1, #0x10
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x54000120                          // b.eq          3510 <sk_store_8888_2d_aarch64+0x98>  // b.none
+  .long  0x54000120                          // b.eq          352c <_sk_store_8888_2d_aarch64+0x98>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
-  .long  0x540000a0                          // b.eq          3508 <sk_store_8888_2d_aarch64+0x90>  // b.none
+  .long  0x540000a0                          // b.eq          3524 <_sk_store_8888_2d_aarch64+0x90>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffee1                          // b.ne          34d8 <sk_store_8888_2d_aarch64+0x60>  // b.any
+  .long  0x54fffee1                          // b.ne          34f4 <_sk_store_8888_2d_aarch64+0x60>  // b.any
   .long  0x91002109                          // add           x9, x8, #0x8
   .long  0x4d008130                          // st1           {v16.s}[2], [x9]
   .long  0xfd000110                          // str           d16, [x8]
-  .long  0x17fffff3                          // b             34d8 <sk_store_8888_2d_aarch64+0x60>
+  .long  0x17fffff3                          // b             34f4 <_sk_store_8888_2d_aarch64+0x60>
   .long  0x0d008110                          // st1           {v16.s}[0], [x8]
-  .long  0x17fffff1                          // b             34d8 <sk_store_8888_2d_aarch64+0x60>
+  .long  0x17fffff1                          // b             34f4 <_sk_store_8888_2d_aarch64+0x60>
 
 HIDDEN _sk_load_bgra_aarch64
 .globl _sk_load_bgra_aarch64
@@ -3894,7 +3901,7 @@ _sk_load_bgra_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b020908                          // add           x8, x8, x2, lsl #2
-  .long  0xb50002e4                          // cbnz          x4, 3580 <sk_load_bgra_aarch64+0x68>
+  .long  0xb50002e4                          // cbnz          x4, 359c <_sk_load_bgra_aarch64+0x68>
   .long  0x3dc00100                          // ldr           q0, [x8]
   .long  0x6f00e621                          // movi          v1.2d, #0xff000000ff
   .long  0x52a77008                          // mov           w8, #0x3b800000
@@ -3919,22 +3926,22 @@ _sk_load_bgra_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x540001a0                          // b.eq          35bc <sk_load_bgra_aarch64+0xa4>  // b.none
+  .long  0x540001a0                          // b.eq          35d8 <_sk_load_bgra_aarch64+0xa4>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
   .long  0x6f00e400                          // movi          v0.2d, #0x0
-  .long  0x540000c0                          // b.eq          35ac <sk_load_bgra_aarch64+0x94>  // b.none
+  .long  0x540000c0                          // b.eq          35c8 <_sk_load_bgra_aarch64+0x94>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffc81                          // b.ne          352c <sk_load_bgra_aarch64+0x14>  // b.any
+  .long  0x54fffc81                          // b.ne          3548 <_sk_load_bgra_aarch64+0x14>  // b.any
   .long  0x91002109                          // add           x9, x8, #0x8
   .long  0x4e040fe0                          // dup           v0.4s, wzr
   .long  0x4d408120                          // ld1           {v0.s}[2], [x9]
   .long  0xfd400101                          // ldr           d1, [x8]
   .long  0x6e014000                          // ext           v0.16b, v0.16b, v1.16b, #8
   .long  0x6e004000                          // ext           v0.16b, v0.16b, v0.16b, #8
-  .long  0x17ffffdd                          // b             352c <sk_load_bgra_aarch64+0x14>
+  .long  0x17ffffdd                          // b             3548 <_sk_load_bgra_aarch64+0x14>
   .long  0x4e040fe0                          // dup           v0.4s, wzr
   .long  0x0d408100                          // ld1           {v0.s}[0], [x8]
-  .long  0x17ffffda                          // b             352c <sk_load_bgra_aarch64+0x14>
+  .long  0x17ffffda                          // b             3548 <_sk_load_bgra_aarch64+0x14>
 
 HIDDEN _sk_load_bgra_dst_aarch64
 .globl _sk_load_bgra_dst_aarch64
@@ -3943,7 +3950,7 @@ _sk_load_bgra_dst_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b020908                          // add           x8, x8, x2, lsl #2
-  .long  0xb50002e4                          // cbnz          x4, 3630 <sk_load_bgra_dst_aarch64+0x68>
+  .long  0xb50002e4                          // cbnz          x4, 364c <_sk_load_bgra_dst_aarch64+0x68>
   .long  0x3dc00104                          // ldr           q4, [x8]
   .long  0x6f00e625                          // movi          v5.2d, #0xff000000ff
   .long  0x52a77008                          // mov           w8, #0x3b800000
@@ -3968,22 +3975,22 @@ _sk_load_bgra_dst_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x540001a0                          // b.eq          366c <sk_load_bgra_dst_aarch64+0xa4>  // b.none
+  .long  0x540001a0                          // b.eq          3688 <_sk_load_bgra_dst_aarch64+0xa4>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
   .long  0x6f00e404                          // movi          v4.2d, #0x0
-  .long  0x540000c0                          // b.eq          365c <sk_load_bgra_dst_aarch64+0x94>  // b.none
+  .long  0x540000c0                          // b.eq          3678 <_sk_load_bgra_dst_aarch64+0x94>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffc81                          // b.ne          35dc <sk_load_bgra_dst_aarch64+0x14>  // b.any
+  .long  0x54fffc81                          // b.ne          35f8 <_sk_load_bgra_dst_aarch64+0x14>  // b.any
   .long  0x91002109                          // add           x9, x8, #0x8
   .long  0x4e040fe4                          // dup           v4.4s, wzr
   .long  0x4d408124                          // ld1           {v4.s}[2], [x9]
   .long  0xfd400105                          // ldr           d5, [x8]
   .long  0x6e054084                          // ext           v4.16b, v4.16b, v5.16b, #8
   .long  0x6e044084                          // ext           v4.16b, v4.16b, v4.16b, #8
-  .long  0x17ffffdd                          // b             35dc <sk_load_bgra_dst_aarch64+0x14>
+  .long  0x17ffffdd                          // b             35f8 <_sk_load_bgra_dst_aarch64+0x14>
   .long  0x4e040fe4                          // dup           v4.4s, wzr
   .long  0x0d408104                          // ld1           {v4.s}[0], [x8]
-  .long  0x17ffffda                          // b             35dc <sk_load_bgra_dst_aarch64+0x14>
+  .long  0x17ffffda                          // b             35f8 <_sk_load_bgra_dst_aarch64+0x14>
 
 HIDDEN _sk_gather_bgra_aarch64
 .globl _sk_gather_bgra_aarch64
@@ -4051,24 +4058,24 @@ _sk_store_bgra_aarch64:
   .long  0x4eb21e31                          // orr           v17.16b, v17.16b, v18.16b
   .long  0x8b020908                          // add           x8, x8, x2, lsl #2
   .long  0x4eb01e30                          // orr           v16.16b, v17.16b, v16.16b
-  .long  0xb50000a4                          // cbnz          x4, 3770 <sk_store_bgra_aarch64+0x60>
+  .long  0xb50000a4                          // cbnz          x4, 378c <_sk_store_bgra_aarch64+0x60>
   .long  0x3d800110                          // str           q16, [x8]
   .long  0xf9400425                          // ldr           x5, [x1, #8]
   .long  0x91004021                          // add           x1, x1, #0x10
   .long  0xd61f00a0                          // br            x5
   .long  0x12000489                          // and           w9, w4, #0x3
   .long  0x7100053f                          // cmp           w9, #0x1
-  .long  0x54000120                          // b.eq          379c <sk_store_bgra_aarch64+0x8c>  // b.none
+  .long  0x54000120                          // b.eq          37b8 <_sk_store_bgra_aarch64+0x8c>  // b.none
   .long  0x7100093f                          // cmp           w9, #0x2
-  .long  0x540000a0                          // b.eq          3794 <sk_store_bgra_aarch64+0x84>  // b.none
+  .long  0x540000a0                          // b.eq          37b0 <_sk_store_bgra_aarch64+0x84>  // b.none
   .long  0x71000d3f                          // cmp           w9, #0x3
-  .long  0x54fffee1                          // b.ne          3764 <sk_store_bgra_aarch64+0x54>  // b.any
+  .long  0x54fffee1                          // b.ne          3780 <_sk_store_bgra_aarch64+0x54>  // b.any
   .long  0x91002109                          // add           x9, x8, #0x8
   .long  0x4d008130                          // st1           {v16.s}[2], [x9]
   .long  0xfd000110                          // str           d16, [x8]
-  .long  0x17fffff3                          // b             3764 <sk_store_bgra_aarch64+0x54>
+  .long  0x17fffff3                          // b             3780 <_sk_store_bgra_aarch64+0x54>
   .long  0x0d008110                          // st1           {v16.s}[0], [x8]
-  .long  0x17fffff1                          // b             3764 <sk_store_bgra_aarch64+0x54>
+  .long  0x17fffff1                          // b             3780 <_sk_store_bgra_aarch64+0x54>
 
 HIDDEN _sk_load_f16_aarch64
 .globl _sk_load_f16_aarch64
@@ -4077,7 +4084,7 @@ _sk_load_f16_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b020d08                          // add           x8, x8, x2, lsl #3
-  .long  0xb5000124                          // cbnz          x4, 37d4 <sk_load_f16_aarch64+0x30>
+  .long  0xb5000124                          // cbnz          x4, 37f0 <_sk_load_f16_aarch64+0x30>
   .long  0x0c400510                          // ld4           {v16.4h-v19.4h}, [x8]
   .long  0xf9400425                          // ldr           x5, [x1, #8]
   .long  0x0e217a00                          // fcvtl         v0.4s, v16.4h
@@ -4088,14 +4095,14 @@ _sk_load_f16_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x0d606110                          // ld4           {v16.h-v19.h}[0], [x8]
   .long  0xf100049f                          // cmp           x4, #0x1
-  .long  0x54fffee0                          // b.eq          37b8 <sk_load_f16_aarch64+0x14>  // b.none
+  .long  0x54fffee0                          // b.eq          37d4 <_sk_load_f16_aarch64+0x14>  // b.none
   .long  0x91002109                          // add           x9, x8, #0x8
   .long  0x0d606930                          // ld4           {v16.h-v19.h}[1], [x9]
   .long  0xf1000c9f                          // cmp           x4, #0x3
-  .long  0x54fffe63                          // b.cc          37b8 <sk_load_f16_aarch64+0x14>  // b.lo, b.ul, b.last
+  .long  0x54fffe63                          // b.cc          37d4 <_sk_load_f16_aarch64+0x14>  // b.lo, b.ul, b.last
   .long  0x91004108                          // add           x8, x8, #0x10
   .long  0x0d607110                          // ld4           {v16.h-v19.h}[2], [x8]
-  .long  0x17fffff0                          // b             37b8 <sk_load_f16_aarch64+0x14>
+  .long  0x17fffff0                          // b             37d4 <_sk_load_f16_aarch64+0x14>
 
 HIDDEN _sk_load_f16_dst_aarch64
 .globl _sk_load_f16_dst_aarch64
@@ -4104,7 +4111,7 @@ _sk_load_f16_dst_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b020d08                          // add           x8, x8, x2, lsl #3
-  .long  0xb5000124                          // cbnz          x4, 382c <sk_load_f16_dst_aarch64+0x30>
+  .long  0xb5000124                          // cbnz          x4, 3848 <_sk_load_f16_dst_aarch64+0x30>
   .long  0x0c400510                          // ld4           {v16.4h-v19.4h}, [x8]
   .long  0xf9400425                          // ldr           x5, [x1, #8]
   .long  0x0e217a04                          // fcvtl         v4.4s, v16.4h
@@ -4115,14 +4122,14 @@ _sk_load_f16_dst_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x0d606110                          // ld4           {v16.h-v19.h}[0], [x8]
   .long  0xf100049f                          // cmp           x4, #0x1
-  .long  0x54fffee0                          // b.eq          3810 <sk_load_f16_dst_aarch64+0x14>  // b.none
+  .long  0x54fffee0                          // b.eq          382c <_sk_load_f16_dst_aarch64+0x14>  // b.none
   .long  0x91002109                          // add           x9, x8, #0x8
   .long  0x0d606930                          // ld4           {v16.h-v19.h}[1], [x9]
   .long  0xf1000c9f                          // cmp           x4, #0x3
-  .long  0x54fffe63                          // b.cc          3810 <sk_load_f16_dst_aarch64+0x14>  // b.lo, b.ul, b.last
+  .long  0x54fffe63                          // b.cc          382c <_sk_load_f16_dst_aarch64+0x14>  // b.lo, b.ul, b.last
   .long  0x91004108                          // add           x8, x8, #0x10
   .long  0x0d607110                          // ld4           {v16.h-v19.h}[2], [x8]
-  .long  0x17fffff0                          // b             3810 <sk_load_f16_dst_aarch64+0x14>
+  .long  0x17fffff0                          // b             382c <_sk_load_f16_dst_aarch64+0x14>
 
 HIDDEN _sk_gather_f16_aarch64
 .globl _sk_gather_f16_aarch64
@@ -4176,21 +4183,21 @@ _sk_store_f16_aarch64:
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x0e216873                          // fcvtn         v19.4h, v3.4s
   .long  0x8b020d08                          // add           x8, x8, x2, lsl #3
-  .long  0xb50000a4                          // cbnz          x4, 3914 <sk_store_f16_aarch64+0x30>
+  .long  0xb50000a4                          // cbnz          x4, 3930 <_sk_store_f16_aarch64+0x30>
   .long  0x0c000510                          // st4           {v16.4h-v19.4h}, [x8]
   .long  0xf9400425                          // ldr           x5, [x1, #8]
   .long  0x91004021                          // add           x1, x1, #0x10
   .long  0xd61f00a0                          // br            x5
   .long  0xf100049f                          // cmp           x4, #0x1
   .long  0x0d206110                          // st4           {v16.h-v19.h}[0], [x8]
-  .long  0x54ffff60                          // b.eq          3908 <sk_store_f16_aarch64+0x24>  // b.none
+  .long  0x54ffff60                          // b.eq          3924 <_sk_store_f16_aarch64+0x24>  // b.none
   .long  0x91002109                          // add           x9, x8, #0x8
   .long  0xf1000c9f                          // cmp           x4, #0x3
   .long  0x0d206930                          // st4           {v16.h-v19.h}[1], [x9]
-  .long  0x54fffee3                          // b.cc          3908 <sk_store_f16_aarch64+0x24>  // b.lo, b.ul, b.last
+  .long  0x54fffee3                          // b.cc          3924 <_sk_store_f16_aarch64+0x24>  // b.lo, b.ul, b.last
   .long  0x91004108                          // add           x8, x8, #0x10
   .long  0x0d207110                          // st4           {v16.h-v19.h}[2], [x8]
-  .long  0x17fffff4                          // b             3908 <sk_store_f16_aarch64+0x24>
+  .long  0x17fffff4                          // b             3924 <_sk_store_f16_aarch64+0x24>
 
 HIDDEN _sk_load_u16_be_aarch64
 .globl _sk_load_u16_be_aarch64
@@ -4199,7 +4206,7 @@ _sk_load_u16_be_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b020d08                          // add           x8, x8, x2, lsl #3
-  .long  0xb5000404                          // cbnz          x4, 39c8 <sk_load_u16_be_aarch64+0x8c>
+  .long  0xb5000404                          // cbnz          x4, 39e4 <_sk_load_u16_be_aarch64+0x8c>
   .long  0x0c400500                          // ld4           {v0.4h-v3.4h}, [x8]
   .long  0x0f185410                          // shl           v16.4h, v0.4h, #8
   .long  0x2f180411                          // ushr          v17.4h, v0.4h, #8
@@ -4233,14 +4240,14 @@ _sk_load_u16_be_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x0d606100                          // ld4           {v0.h-v3.h}[0], [x8]
   .long  0xf100049f                          // cmp           x4, #0x1
-  .long  0x54fffc00                          // b.eq          3950 <sk_load_u16_be_aarch64+0x14>  // b.none
+  .long  0x54fffc00                          // b.eq          396c <_sk_load_u16_be_aarch64+0x14>  // b.none
   .long  0x91002109                          // add           x9, x8, #0x8
   .long  0x0d606920                          // ld4           {v0.h-v3.h}[1], [x9]
   .long  0xf1000c9f                          // cmp           x4, #0x3
-  .long  0x54fffb83                          // b.cc          3950 <sk_load_u16_be_aarch64+0x14>  // b.lo, b.ul, b.last
+  .long  0x54fffb83                          // b.cc          396c <_sk_load_u16_be_aarch64+0x14>  // b.lo, b.ul, b.last
   .long  0x91004108                          // add           x8, x8, #0x10
   .long  0x0d607100                          // ld4           {v0.h-v3.h}[2], [x8]
-  .long  0x17ffffd9                          // b             3950 <sk_load_u16_be_aarch64+0x14>
+  .long  0x17ffffd9                          // b             396c <_sk_load_u16_be_aarch64+0x14>
 
 HIDDEN _sk_load_rgb_u16_be_aarch64
 .globl _sk_load_rgb_u16_be_aarch64
@@ -4250,7 +4257,7 @@ _sk_load_rgb_u16_be_aarch64:
   .long  0x321f07e9                          // orr           w9, wzr, #0x6
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x9b092048                          // madd          x8, x2, x9, x8
-  .long  0xb5000384                          // cbnz          x4, 3a70 <sk_load_rgb_u16_be_aarch64+0x80>
+  .long  0xb5000384                          // cbnz          x4, 3a8c <_sk_load_rgb_u16_be_aarch64+0x80>
   .long  0x0c404500                          // ld3           {v0.4h-v2.4h}, [x8]
   .long  0x0f185403                          // shl           v3.4h, v0.4h, #8
   .long  0x2f180410                          // ushr          v16.4h, v0.4h, #8
@@ -4280,14 +4287,14 @@ _sk_load_rgb_u16_be_aarch64:
   .long  0xd61f00a0                          // br            x5
   .long  0x0d406100                          // ld3           {v0.h-v2.h}[0], [x8]
   .long  0xf100049f                          // cmp           x4, #0x1
-  .long  0x54fffc80                          // b.eq          3a08 <sk_load_rgb_u16_be_aarch64+0x18>  // b.none
+  .long  0x54fffc80                          // b.eq          3a24 <_sk_load_rgb_u16_be_aarch64+0x18>  // b.none
   .long  0x91001909                          // add           x9, x8, #0x6
   .long  0x0d406920                          // ld3           {v0.h-v2.h}[1], [x9]
   .long  0xf1000c9f                          // cmp           x4, #0x3
-  .long  0x54fffc03                          // b.cc          3a08 <sk_load_rgb_u16_be_aarch64+0x18>  // b.lo, b.ul, b.last
+  .long  0x54fffc03                          // b.cc          3a24 <_sk_load_rgb_u16_be_aarch64+0x18>  // b.lo, b.ul, b.last
   .long  0x91003108                          // add           x8, x8, #0xc
   .long  0x0d407100                          // ld3           {v0.h-v2.h}[2], [x8]
-  .long  0x17ffffdd                          // b             3a08 <sk_load_rgb_u16_be_aarch64+0x18>
+  .long  0x17ffffdd                          // b             3a24 <_sk_load_rgb_u16_be_aarch64+0x18>
 
 HIDDEN _sk_store_u16_be_aarch64
 .globl _sk_store_u16_be_aarch64
@@ -4323,21 +4330,21 @@ _sk_store_u16_be_aarch64:
   .long  0x2f180694                          // ushr          v20.4h, v20.4h, #8
   .long  0x8b020d08                          // add           x8, x8, x2, lsl #3
   .long  0x0eb41eb3                          // orr           v19.8b, v21.8b, v20.8b
-  .long  0xb50000a4                          // cbnz          x4, 3b24 <sk_store_u16_be_aarch64+0x8c>
+  .long  0xb50000a4                          // cbnz          x4, 3b40 <_sk_store_u16_be_aarch64+0x8c>
   .long  0x0c000510                          // st4           {v16.4h-v19.4h}, [x8]
   .long  0xf9400425                          // ldr           x5, [x1, #8]
   .long  0x91004021                          // add           x1, x1, #0x10
   .long  0xd61f00a0                          // br            x5
   .long  0xf100049f                          // cmp           x4, #0x1
   .long  0x0d206110                          // st4           {v16.h-v19.h}[0], [x8]
-  .long  0x54ffff60                          // b.eq          3b18 <sk_store_u16_be_aarch64+0x80>  // b.none
+  .long  0x54ffff60                          // b.eq          3b34 <_sk_store_u16_be_aarch64+0x80>  // b.none
   .long  0x91002109                          // add           x9, x8, #0x8
   .long  0xf1000c9f                          // cmp           x4, #0x3
   .long  0x0d206930                          // st4           {v16.h-v19.h}[1], [x9]
-  .long  0x54fffee3                          // b.cc          3b18 <sk_store_u16_be_aarch64+0x80>  // b.lo, b.ul, b.last
+  .long  0x54fffee3                          // b.cc          3b34 <_sk_store_u16_be_aarch64+0x80>  // b.lo, b.ul, b.last
   .long  0x91004108                          // add           x8, x8, #0x10
   .long  0x0d207110                          // st4           {v16.h-v19.h}[2], [x8]
-  .long  0x17fffff4                          // b             3b18 <sk_store_u16_be_aarch64+0x80>
+  .long  0x17fffff4                          // b             3b34 <_sk_store_u16_be_aarch64+0x80>
 
 HIDDEN _sk_load_f32_aarch64
 .globl _sk_load_f32_aarch64
@@ -4346,21 +4353,21 @@ _sk_load_f32_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b021108                          // add           x8, x8, x2, lsl #4
-  .long  0xb50000a4                          // cbnz          x4, 3b6c <sk_load_f32_aarch64+0x20>
+  .long  0xb50000a4                          // cbnz          x4, 3b88 <_sk_load_f32_aarch64+0x20>
   .long  0x4c400900                          // ld4           {v0.4s-v3.4s}, [x8]
   .long  0xf9400425                          // ldr           x5, [x1, #8]
   .long  0x91004021                          // add           x1, x1, #0x10
   .long  0xd61f00a0                          // br            x5
   .long  0x0d60a100                          // ld4           {v0.s-v3.s}[0], [x8]
   .long  0xf100049f                          // cmp           x4, #0x1
-  .long  0x54ffff60                          // b.eq          3b60 <sk_load_f32_aarch64+0x14>  // b.none
+  .long  0x54ffff60                          // b.eq          3b7c <_sk_load_f32_aarch64+0x14>  // b.none
   .long  0x91004109                          // add           x9, x8, #0x10
   .long  0x0d60b120                          // ld4           {v0.s-v3.s}[1], [x9]
   .long  0xf1000c9f                          // cmp           x4, #0x3
-  .long  0x54fffee3                          // b.cc          3b60 <sk_load_f32_aarch64+0x14>  // b.lo, b.ul, b.last
+  .long  0x54fffee3                          // b.cc          3b7c <_sk_load_f32_aarch64+0x14>  // b.lo, b.ul, b.last
   .long  0x91008108                          // add           x8, x8, #0x20
   .long  0x4d60a100                          // ld4           {v0.s-v3.s}[2], [x8]
-  .long  0x17fffff4                          // b             3b60 <sk_load_f32_aarch64+0x14>
+  .long  0x17fffff4                          // b             3b7c <_sk_load_f32_aarch64+0x14>
 
 HIDDEN _sk_load_f32_dst_aarch64
 .globl _sk_load_f32_dst_aarch64
@@ -4369,21 +4376,21 @@ _sk_load_f32_dst_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b021108                          // add           x8, x8, x2, lsl #4
-  .long  0xb50000a4                          // cbnz          x4, 3bb4 <sk_load_f32_dst_aarch64+0x20>
+  .long  0xb50000a4                          // cbnz          x4, 3bd0 <_sk_load_f32_dst_aarch64+0x20>
   .long  0x4c400904                          // ld4           {v4.4s-v7.4s}, [x8]
   .long  0xf9400425                          // ldr           x5, [x1, #8]
   .long  0x91004021                          // add           x1, x1, #0x10
   .long  0xd61f00a0                          // br            x5
   .long  0x0d60a104                          // ld4           {v4.s-v7.s}[0], [x8]
   .long  0xf100049f                          // cmp           x4, #0x1
-  .long  0x54ffff60                          // b.eq          3ba8 <sk_load_f32_dst_aarch64+0x14>  // b.none
+  .long  0x54ffff60                          // b.eq          3bc4 <_sk_load_f32_dst_aarch64+0x14>  // b.none
   .long  0x91004109                          // add           x9, x8, #0x10
   .long  0x0d60b124                          // ld4           {v4.s-v7.s}[1], [x9]
   .long  0xf1000c9f                          // cmp           x4, #0x3
-  .long  0x54fffee3                          // b.cc          3ba8 <sk_load_f32_dst_aarch64+0x14>  // b.lo, b.ul, b.last
+  .long  0x54fffee3                          // b.cc          3bc4 <_sk_load_f32_dst_aarch64+0x14>  // b.lo, b.ul, b.last
   .long  0x91008108                          // add           x8, x8, #0x20
   .long  0x4d60a104                          // ld4           {v4.s-v7.s}[2], [x8]
-  .long  0x17fffff4                          // b             3ba8 <sk_load_f32_dst_aarch64+0x14>
+  .long  0x17fffff4                          // b             3bc4 <_sk_load_f32_dst_aarch64+0x14>
 
 HIDDEN _sk_store_f32_aarch64
 .globl _sk_store_f32_aarch64
@@ -4392,21 +4399,21 @@ _sk_store_f32_aarch64:
   .long  0xf9400028                          // ldr           x8, [x1]
   .long  0xf9400108                          // ldr           x8, [x8]
   .long  0x8b021108                          // add           x8, x8, x2, lsl #4
-  .long  0xb50000a4                          // cbnz          x4, 3bfc <sk_store_f32_aarch64+0x20>
+  .long  0xb50000a4                          // cbnz          x4, 3c18 <_sk_store_f32_aarch64+0x20>
   .long  0x4c000900                          // st4           {v0.4s-v3.4s}, [x8]
   .long  0xf9400425                          // ldr           x5, [x1, #8]
   .long  0x91004021                          // add           x1, x1, #0x10
   .long  0xd61f00a0                          // br            x5
   .long  0xf100049f                          // cmp           x4, #0x1
   .long  0x0d20a100                          // st4           {v0.s-v3.s}[0], [x8]
-  .long  0x54ffff60                          // b.eq          3bf0 <sk_store_f32_aarch64+0x14>  // b.none
+  .long  0x54ffff60                          // b.eq          3c0c <_sk_store_f32_aarch64+0x14>  // b.none
   .long  0x91004109                          // add           x9, x8, #0x10
   .long  0xf1000c9f                          // cmp           x4, #0x3
   .long  0x0d20b120                          // st4           {v0.s-v3.s}[1], [x9]
-  .long  0x54fffee3                          // b.cc          3bf0 <sk_store_f32_aarch64+0x14>  // b.lo, b.ul, b.last
+  .long  0x54fffee3                          // b.cc          3c0c <_sk_store_f32_aarch64+0x14>  // b.lo, b.ul, b.last
   .long  0x91008108                          // add           x8, x8, #0x20
   .long  0x4d20a100                          // st4           {v0.s-v3.s}[2], [x8]
-  .long  0x17fffff4                          // b             3bf0 <sk_store_f32_aarch64+0x14>
+  .long  0x17fffff4                          // b             3c0c <_sk_store_f32_aarch64+0x14>
 
 HIDDEN _sk_clamp_x_aarch64
 .globl _sk_clamp_x_aarch64
@@ -4773,70 +4780,70 @@ _sk_evenly_spaced_gradient_aarch64:
   .long  0x4ea1b821                          // fcvtzs        v1.4s, v1.4s
   .long  0x6f20a422                          // uxtl2         v2.2d, v1.4s
   .long  0x2f20a421                          // uxtl          v1.2d, v1.2s
-  .long  0x9e660032                          // fmov          x18, d1
-  .long  0x9e660046                          // fmov          x6, d2
+  .long  0x9e660025                          // fmov          x5, d1
+  .long  0x9e660047                          // fmov          x7, d2
   .long  0x4e183c2b                          // mov           x11, v1.d[1]
-  .long  0x4e183c45                          // mov           x5, v2.d[1]
-  .long  0xbc667921                          // ldr           s1, [x9, x6, lsl #2]
-  .long  0xbc6679a2                          // ldr           s2, [x13, x6, lsl #2]
-  .long  0xbc6679c3                          // ldr           s3, [x14, x6, lsl #2]
-  .long  0xbc667a11                          // ldr           s17, [x16, x6, lsl #2]
-  .long  0xbc6679f2                          // ldr           s18, [x15, x6, lsl #2]
-  .long  0xbc667a33                          // ldr           s19, [x17, x6, lsl #2]
-  .long  0xbc667994                          // ldr           s20, [x12, x6, lsl #2]
-  .long  0xbc667955                          // ldr           s21, [x10, x6, lsl #2]
-  .long  0x8b120926                          // add           x6, x9, x18, lsl #2
-  .long  0x0d4080d6                          // ld1           {v22.s}[0], [x6]
-  .long  0x8b1209a6                          // add           x6, x13, x18, lsl #2
-  .long  0x0d4080d0                          // ld1           {v16.s}[0], [x6]
-  .long  0x8b0b0926                          // add           x6, x9, x11, lsl #2
-  .long  0x0d4090d6                          // ld1           {v22.s}[1], [x6]
-  .long  0x8b1209c6                          // add           x6, x14, x18, lsl #2
-  .long  0x0d4080d7                          // ld1           {v23.s}[0], [x6]
-  .long  0x8b120a06                          // add           x6, x16, x18, lsl #2
+  .long  0x4e183c46                          // mov           x6, v2.d[1]
+  .long  0xbc677921                          // ldr           s1, [x9, x7, lsl #2]
+  .long  0xbc6779a2                          // ldr           s2, [x13, x7, lsl #2]
+  .long  0xbc6779c3                          // ldr           s3, [x14, x7, lsl #2]
+  .long  0xbc677a11                          // ldr           s17, [x16, x7, lsl #2]
+  .long  0xbc6779f2                          // ldr           s18, [x15, x7, lsl #2]
+  .long  0xbc677a33                          // ldr           s19, [x17, x7, lsl #2]
+  .long  0xbc677994                          // ldr           s20, [x12, x7, lsl #2]
+  .long  0xbc677955                          // ldr           s21, [x10, x7, lsl #2]
+  .long  0x8b050927                          // add           x7, x9, x5, lsl #2
+  .long  0x0d4080f6                          // ld1           {v22.s}[0], [x7]
+  .long  0x8b0509a7                          // add           x7, x13, x5, lsl #2
+  .long  0x0d4080f0                          // ld1           {v16.s}[0], [x7]
+  .long  0x8b0b0927                          // add           x7, x9, x11, lsl #2
+  .long  0x0d4090f6                          // ld1           {v22.s}[1], [x7]
+  .long  0x8b0509c7                          // add           x7, x14, x5, lsl #2
+  .long  0x0d4080f7                          // ld1           {v23.s}[0], [x7]
+  .long  0x8b050a07                          // add           x7, x16, x5, lsl #2
   .long  0x6e140436                          // mov           v22.s[2], v1.s[0]
-  .long  0x0d4080c1                          // ld1           {v1.s}[0], [x6]
-  .long  0x8b0b09a6                          // add           x6, x13, x11, lsl #2
-  .long  0x0d4090d0                          // ld1           {v16.s}[1], [x6]
-  .long  0x8b0b09c6                          // add           x6, x14, x11, lsl #2
-  .long  0x0d4090d7                          // ld1           {v23.s}[1], [x6]
-  .long  0x8b1209e6                          // add           x6, x15, x18, lsl #2
-  .long  0x0d4080d8                          // ld1           {v24.s}[0], [x6]
-  .long  0x8b120a26                          // add           x6, x17, x18, lsl #2
+  .long  0x0d4080e1                          // ld1           {v1.s}[0], [x7]
+  .long  0x8b0b09a7                          // add           x7, x13, x11, lsl #2
+  .long  0x0d4090f0                          // ld1           {v16.s}[1], [x7]
+  .long  0x8b0b09c7                          // add           x7, x14, x11, lsl #2
+  .long  0x0d4090f7                          // ld1           {v23.s}[1], [x7]
+  .long  0x8b0509e7                          // add           x7, x15, x5, lsl #2
+  .long  0x0d4080f8                          // ld1           {v24.s}[0], [x7]
+  .long  0x8b050a27                          // add           x7, x17, x5, lsl #2
   .long  0x6e140450                          // mov           v16.s[2], v2.s[0]
-  .long  0x0d4080c2                          // ld1           {v2.s}[0], [x6]
-  .long  0x8b0b0a06                          // add           x6, x16, x11, lsl #2
-  .long  0x0d4090c1                          // ld1           {v1.s}[1], [x6]
-  .long  0x8b0b09e6                          // add           x6, x15, x11, lsl #2
-  .long  0x0d4090d8                          // ld1           {v24.s}[1], [x6]
-  .long  0x8b120986                          // add           x6, x12, x18, lsl #2
-  .long  0x8b120952                          // add           x18, x10, x18, lsl #2
+  .long  0x0d4080e2                          // ld1           {v2.s}[0], [x7]
+  .long  0x8b0b0a07                          // add           x7, x16, x11, lsl #2
+  .long  0x0d4090e1                          // ld1           {v1.s}[1], [x7]
+  .long  0x8b0b09e7                          // add           x7, x15, x11, lsl #2
+  .long  0x0d4090f8                          // ld1           {v24.s}[1], [x7]
+  .long  0x8b050987                          // add           x7, x12, x5, lsl #2
+  .long  0x8b050945                          // add           x5, x10, x5, lsl #2
   .long  0x6e140477                          // mov           v23.s[2], v3.s[0]
-  .long  0x0d408243                          // ld1           {v3.s}[0], [x18]
-  .long  0x8b0b0a32                          // add           x18, x17, x11, lsl #2
+  .long  0x0d4080a3                          // ld1           {v3.s}[0], [x5]
+  .long  0x8b0b0a25                          // add           x5, x17, x11, lsl #2
   .long  0x6e140621                          // mov           v1.s[2], v17.s[0]
-  .long  0x0d4080d1                          // ld1           {v17.s}[0], [x6]
-  .long  0x0d409242                          // ld1           {v2.s}[1], [x18]
-  .long  0x8b0b0992                          // add           x18, x12, x11, lsl #2
+  .long  0x0d4080f1                          // ld1           {v17.s}[0], [x7]
+  .long  0x0d4090a2                          // ld1           {v2.s}[1], [x5]
+  .long  0x8b0b0985                          // add           x5, x12, x11, lsl #2
   .long  0x6e140658                          // mov           v24.s[2], v18.s[0]
-  .long  0x0d409251                          // ld1           {v17.s}[1], [x18]
+  .long  0x0d4090b1                          // ld1           {v17.s}[1], [x5]
   .long  0x6e140662                          // mov           v2.s[2], v19.s[0]
-  .long  0xbc657932                          // ldr           s18, [x9, x5, lsl #2]
-  .long  0xbc6579b3                          // ldr           s19, [x13, x5, lsl #2]
+  .long  0xbc667932                          // ldr           s18, [x9, x6, lsl #2]
+  .long  0xbc6679b3                          // ldr           s19, [x13, x6, lsl #2]
   .long  0x6e140691                          // mov           v17.s[2], v20.s[0]
-  .long  0xbc6579d4                          // ldr           s20, [x14, x5, lsl #2]
+  .long  0xbc6679d4                          // ldr           s20, [x14, x6, lsl #2]
   .long  0x6e1c0656                          // mov           v22.s[3], v18.s[0]
-  .long  0xbc657a12                          // ldr           s18, [x16, x5, lsl #2]
+  .long  0xbc667a12                          // ldr           s18, [x16, x6, lsl #2]
   .long  0x6e1c0670                          // mov           v16.s[3], v19.s[0]
-  .long  0xbc6579f3                          // ldr           s19, [x15, x5, lsl #2]
+  .long  0xbc6679f3                          // ldr           s19, [x15, x6, lsl #2]
   .long  0x8b0b094b                          // add           x11, x10, x11, lsl #2
   .long  0x0d409163                          // ld1           {v3.s}[1], [x11]
   .long  0x6e1c0697                          // mov           v23.s[3], v20.s[0]
-  .long  0xbc657a34                          // ldr           s20, [x17, x5, lsl #2]
+  .long  0xbc667a34                          // ldr           s20, [x17, x6, lsl #2]
   .long  0x6e1c0641                          // mov           v1.s[3], v18.s[0]
-  .long  0xbc657992                          // ldr           s18, [x12, x5, lsl #2]
+  .long  0xbc667992                          // ldr           s18, [x12, x6, lsl #2]
   .long  0x6e1c0678                          // mov           v24.s[3], v19.s[0]
-  .long  0xbc657953                          // ldr           s19, [x10, x5, lsl #2]
+  .long  0xbc667953                          // ldr           s19, [x10, x6, lsl #2]
   .long  0xf9400505                          // ldr           x5, [x8, #8]
   .long  0x6e1406a3                          // mov           v3.s[2], v21.s[0]
   .long  0x6e1c0682                          // mov           v2.s[3], v20.s[0]
@@ -4891,7 +4898,7 @@ _sk_gradient_aarch64:
   .long  0x6f00e411                          // movi          v17.2d, #0x0
   .long  0xf9400109                          // ldr           x9, [x8]
   .long  0xf100093f                          // cmp           x9, #0x2
-  .long  0x540001c3                          // b.cc          425c <sk_gradient_aarch64+0x58>  // b.lo, b.ul, b.last
+  .long  0x540001c3                          // b.cc          4278 <_sk_gradient_aarch64+0x58>  // b.lo, b.ul, b.last
   .long  0xf940250a                          // ldr           x10, [x8, #72]
   .long  0xd1000529                          // sub           x9, x9, #0x1
   .long  0x6f00e401                          // movi          v1.2d, #0x0
@@ -4902,28 +4909,28 @@ _sk_gradient_aarch64:
   .long  0x6e23e403                          // fcmge         v3.4s, v0.4s, v3.4s
   .long  0x4e221c63                          // and           v3.16b, v3.16b, v2.16b
   .long  0x4ea18461                          // add           v1.4s, v3.4s, v1.4s
-  .long  0xb5ffff69                          // cbnz          x9, 423c <sk_gradient_aarch64+0x38>
+  .long  0xb5ffff69                          // cbnz          x9, 4258 <_sk_gradient_aarch64+0x38>
   .long  0x6f20a431                          // uxtl2         v17.2d, v1.4s
   .long  0x2f20a421                          // uxtl          v1.2d, v1.2s
   .long  0xa940b10a                          // ldp           x10, x12, [x8, #8]
   .long  0xa942b90d                          // ldp           x13, x14, [x8, #40]
   .long  0x9e66002b                          // fmov          x11, d1
   .long  0xa941c10f                          // ldp           x15, x16, [x8, #24]
-  .long  0x8b0b0952                          // add           x18, x10, x11, lsl #2
+  .long  0x8b0b0941                          // add           x1, x10, x11, lsl #2
   .long  0xa943a111                          // ldp           x17, x8, [x8, #56]
-  .long  0x0d408252                          // ld1           {v18.s}[0], [x18]
-  .long  0x8b0b09b2                          // add           x18, x13, x11, lsl #2
-  .long  0x0d408250                          // ld1           {v16.s}[0], [x18]
-  .long  0x8b0b0992                          // add           x18, x12, x11, lsl #2
-  .long  0x0d408253                          // ld1           {v19.s}[0], [x18]
-  .long  0x8b0b09d2                          // add           x18, x14, x11, lsl #2
+  .long  0x0d408032                          // ld1           {v18.s}[0], [x1]
+  .long  0x8b0b09a1                          // add           x1, x13, x11, lsl #2
+  .long  0x0d408030                          // ld1           {v16.s}[0], [x1]
+  .long  0x8b0b0981                          // add           x1, x12, x11, lsl #2
+  .long  0x0d408033                          // ld1           {v19.s}[0], [x1]
+  .long  0x8b0b09c1                          // add           x1, x14, x11, lsl #2
   .long  0x4e183c29                          // mov           x9, v1.d[1]
-  .long  0x0d408241                          // ld1           {v1.s}[0], [x18]
-  .long  0x8b0b09f2                          // add           x18, x15, x11, lsl #2
-  .long  0x0d408254                          // ld1           {v20.s}[0], [x18]
-  .long  0x8b0b0a32                          // add           x18, x17, x11, lsl #2
-  .long  0x0d408242                          // ld1           {v2.s}[0], [x18]
-  .long  0x8b0b0a12                          // add           x18, x16, x11, lsl #2
+  .long  0x0d408021                          // ld1           {v1.s}[0], [x1]
+  .long  0x8b0b09e1                          // add           x1, x15, x11, lsl #2
+  .long  0x0d408034                          // ld1           {v20.s}[0], [x1]
+  .long  0x8b0b0a21                          // add           x1, x17, x11, lsl #2
+  .long  0x0d408022                          // ld1           {v2.s}[0], [x1]
+  .long  0x8b0b0a01                          // add           x1, x16, x11, lsl #2
   .long  0x8b0b090b                          // add           x11, x8, x11, lsl #2
   .long  0x0d408163                          // ld1           {v3.s}[0], [x11]
   .long  0x8b09094b                          // add           x11, x10, x9, lsl #2
@@ -4935,23 +4942,23 @@ _sk_gradient_aarch64:
   .long  0x8b0909cb                          // add           x11, x14, x9, lsl #2
   .long  0x0d409161                          // ld1           {v1.s}[1], [x11]
   .long  0x8b0909eb                          // add           x11, x15, x9, lsl #2
-  .long  0x0d408255                          // ld1           {v21.s}[0], [x18]
-  .long  0x9e660232                          // fmov          x18, d17
+  .long  0x9e660225                          // fmov          x5, d17
   .long  0x0d409174                          // ld1           {v20.s}[1], [x11]
   .long  0x4e183e2b                          // mov           x11, v17.d[1]
   .long  0xbc6b7951                          // ldr           s17, [x10, x11, lsl #2]
-  .long  0x8b12094a                          // add           x10, x10, x18, lsl #2
+  .long  0x8b05094a                          // add           x10, x10, x5, lsl #2
   .long  0x4d408152                          // ld1           {v18.s}[2], [x10]
-  .long  0x8b1209aa                          // add           x10, x13, x18, lsl #2
+  .long  0x8b0509aa                          // add           x10, x13, x5, lsl #2
+  .long  0x0d408035                          // ld1           {v21.s}[0], [x1]
   .long  0xbc6b79b6                          // ldr           s22, [x13, x11, lsl #2]
   .long  0x4d408150                          // ld1           {v16.s}[2], [x10]
-  .long  0x8b12098a                          // add           x10, x12, x18, lsl #2
+  .long  0x8b05098a                          // add           x10, x12, x5, lsl #2
   .long  0x4d408153                          // ld1           {v19.s}[2], [x10]
-  .long  0x8b1209ca                          // add           x10, x14, x18, lsl #2
+  .long  0x8b0509ca                          // add           x10, x14, x5, lsl #2
   .long  0x4d408141                          // ld1           {v1.s}[2], [x10]
   .long  0x8b090a2a                          // add           x10, x17, x9, lsl #2
   .long  0xbc6b7997                          // ldr           s23, [x12, x11, lsl #2]
-  .long  0x8b1209ec                          // add           x12, x15, x18, lsl #2
+  .long  0x8b0509ec                          // add           x12, x15, x5, lsl #2
   .long  0x0d409142                          // ld1           {v2.s}[1], [x10]
   .long  0x8b090a0a                          // add           x10, x16, x9, lsl #2
   .long  0x8b090909                          // add           x9, x8, x9, lsl #2
@@ -4963,9 +4970,9 @@ _sk_gradient_aarch64:
   .long  0x4d408194                          // ld1           {v20.s}[2], [x12]
   .long  0x0d409123                          // ld1           {v3.s}[1], [x9]
   .long  0xf94007e1                          // ldr           x1, [sp, #8]
-  .long  0x8b120a2d                          // add           x13, x17, x18, lsl #2
-  .long  0x8b120a0e                          // add           x14, x16, x18, lsl #2
-  .long  0x8b12090f                          // add           x15, x8, x18, lsl #2
+  .long  0x8b050a2d                          // add           x13, x17, x5, lsl #2
+  .long  0x8b050a0e                          // add           x14, x16, x5, lsl #2
+  .long  0x8b05090f                          // add           x15, x8, x5, lsl #2
   .long  0x6e1c06f3                          // mov           v19.s[3], v23.s[0]
   .long  0xbc6b7a37                          // ldr           s23, [x17, x11, lsl #2]
   .long  0x6e1c0621                          // mov           v1.s[3], v17.s[0]

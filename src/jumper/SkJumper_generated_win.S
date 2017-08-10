@@ -38480,7 +38480,7 @@ _sk_start_pipeline_hsw_8bit LABEL PROC
   DB  77,57,207                           ; cmp           %r9,%r15
   DB  15,131,138,0,0,0                    ; jae           10d <_sk_start_pipeline_hsw_8bit+0x10d>
   DB  72,139,133,24,255,255,255           ; mov           -0xe8(%rbp),%rax
-  DB  72,141,64,8                         ; lea           0x8(%rax),%rax
+  DB  72,141,64,16                        ; lea           0x10(%rax),%rax
   DB  72,137,133,248,254,255,255          ; mov           %rax,-0x108(%rbp)
   DB  76,141,165,0,255,255,255            ; lea           -0x100(%rbp),%r12
   DB  72,139,133,24,255,255,255           ; mov           -0xe8(%rbp),%rax
@@ -38493,9 +38493,9 @@ _sk_start_pipeline_hsw_8bit LABEL PROC
   DB  76,137,246                          ; mov           %r14,%rsi
   DB  65,255,213                          ; callq         *%r13
   DB  72,139,141,0,255,255,255            ; mov           -0x100(%rbp),%rcx
-  DB  72,141,65,8                         ; lea           0x8(%rcx),%rax
+  DB  72,141,65,16                        ; lea           0x10(%rcx),%rax
   DB  72,137,133,0,255,255,255            ; mov           %rax,-0x100(%rbp)
-  DB  72,131,193,16                       ; add           $0x10,%rcx
+  DB  72,131,193,32                       ; add           $0x20,%rcx
   DB  72,57,217                           ; cmp           %rbx,%rcx
   DB  118,220                             ; jbe           c5 <_sk_start_pipeline_hsw_8bit+0xc5>
   DB  72,137,217                          ; mov           %rbx,%rcx
@@ -38539,222 +38539,720 @@ _sk_uniform_color_hsw_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  196,226,125,24,64,16                ; vbroadcastss  0x10(%rax),%ymm0
   DB  72,173                              ; lods          %ds:(%rsi),%rax
+  DB  197,252,40,200                      ; vmovaps       %ymm0,%ymm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_set_rgb_hsw_8bit
 _sk_set_rgb_hsw_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  197,250,16,21,57,18,0,0             ; vmovss        0x1239(%rip),%xmm2        # 13b8 <_sk_xor__hsw_8bit+0xbd>
-  DB  197,234,89,24                       ; vmulss        (%rax),%xmm2,%xmm3
-  DB  196,225,250,44,203                  ; vcvttss2si    %xmm3,%rcx
-  DB  197,234,89,88,4                     ; vmulss        0x4(%rax),%xmm2,%xmm3
-  DB  196,225,250,44,211                  ; vcvttss2si    %xmm3,%rdx
+  DB  197,250,16,37,65,39,0,0             ; vmovss        0x2741(%rip),%xmm4        # 28c4 <_sk_xor__hsw_8bit+0x173>
+  DB  197,218,89,40                       ; vmulss        (%rax),%xmm4,%xmm5
+  DB  196,225,250,44,205                  ; vcvttss2si    %xmm5,%rcx
+  DB  197,218,89,104,4                    ; vmulss        0x4(%rax),%xmm4,%xmm5
+  DB  196,225,250,44,213                  ; vcvttss2si    %xmm5,%rdx
   DB  193,226,8                           ; shl           $0x8,%edx
   DB  9,202                               ; or            %ecx,%edx
-  DB  197,234,89,80,8                     ; vmulss        0x8(%rax),%xmm2,%xmm2
-  DB  196,225,250,44,194                  ; vcvttss2si    %xmm2,%rax
+  DB  197,218,89,96,8                     ; vmulss        0x8(%rax),%xmm4,%xmm4
+  DB  196,225,250,44,196                  ; vcvttss2si    %xmm4,%rax
   DB  193,224,16                          ; shl           $0x10,%eax
   DB  9,208                               ; or            %edx,%eax
-  DB  197,249,110,208                     ; vmovd         %eax,%xmm2
-  DB  196,226,125,88,210                  ; vpbroadcastd  %xmm2,%ymm2
-  DB  197,253,219,5,41,18,0,0             ; vpand         0x1229(%rip),%ymm0,%ymm0        # 13e0 <_sk_xor__hsw_8bit+0xe5>
-  DB  197,237,235,192                     ; vpor          %ymm0,%ymm2,%ymm0
+  DB  197,249,110,224                     ; vmovd         %eax,%xmm4
+  DB  196,226,125,88,228                  ; vpbroadcastd  %xmm4,%ymm4
+  DB  197,253,111,45,69,39,0,0            ; vmovdqa       0x2745(%rip),%ymm5        # 2900 <_sk_xor__hsw_8bit+0x1af>
+  DB  197,245,219,205                     ; vpand         %ymm5,%ymm1,%ymm1
+  DB  197,253,219,197                     ; vpand         %ymm5,%ymm0,%ymm0
+  DB  197,221,235,192                     ; vpor          %ymm0,%ymm4,%ymm0
+  DB  197,221,235,201                     ; vpor          %ymm1,%ymm4,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_premul_hsw_8bit
 _sk_premul_hsw_8bit LABEL PROC
-  DB  196,226,125,0,21,56,18,0,0          ; vpshufb       0x1238(%rip),%ymm0,%ymm2        # 1400 <_sk_xor__hsw_8bit+0x105>
-  DB  197,237,235,21,80,18,0,0            ; vpor          0x1250(%rip),%ymm2,%ymm2        # 1420 <_sk_xor__hsw_8bit+0x125>
-  DB  196,226,125,48,216                  ; vpmovzxbw     %xmm0,%ymm3
+  DB  197,253,111,37,73,39,0,0            ; vmovdqa       0x2749(%rip),%ymm4        # 2920 <_sk_xor__hsw_8bit+0x1cf>
+  DB  196,226,125,0,236                   ; vpshufb       %ymm4,%ymm0,%ymm5
+  DB  196,226,117,0,228                   ; vpshufb       %ymm4,%ymm1,%ymm4
+  DB  197,253,111,53,87,39,0,0            ; vmovdqa       0x2757(%rip),%ymm6        # 2940 <_sk_xor__hsw_8bit+0x1ef>
+  DB  197,221,235,230                     ; vpor          %ymm6,%ymm4,%ymm4
+  DB  197,213,235,238                     ; vpor          %ymm6,%ymm5,%ymm5
+  DB  196,226,125,48,240                  ; vpmovzxbw     %xmm0,%ymm6
   DB  196,227,125,57,192,1                ; vextracti128  $0x1,%ymm0,%xmm0
   DB  196,226,125,48,192                  ; vpmovzxbw     %xmm0,%ymm0
-  DB  196,226,125,48,226                  ; vpmovzxbw     %xmm2,%ymm4
-  DB  196,227,125,57,210,1                ; vextracti128  $0x1,%ymm2,%xmm2
-  DB  196,226,125,48,210                  ; vpmovzxbw     %xmm2,%ymm2
-  DB  197,237,213,208                     ; vpmullw       %ymm0,%ymm2,%ymm2
-  DB  197,221,213,227                     ; vpmullw       %ymm3,%ymm4,%ymm4
-  DB  197,221,253,219                     ; vpaddw        %ymm3,%ymm4,%ymm3
-  DB  197,237,253,192                     ; vpaddw        %ymm0,%ymm2,%ymm0
+  DB  196,226,125,48,249                  ; vpmovzxbw     %xmm1,%ymm7
+  DB  196,227,125,57,201,1                ; vextracti128  $0x1,%ymm1,%xmm1
+  DB  196,226,125,48,201                  ; vpmovzxbw     %xmm1,%ymm1
+  DB  196,98,125,48,197                   ; vpmovzxbw     %xmm5,%ymm8
+  DB  196,227,125,57,237,1                ; vextracti128  $0x1,%ymm5,%xmm5
+  DB  196,226,125,48,237                  ; vpmovzxbw     %xmm5,%ymm5
+  DB  196,98,125,48,204                   ; vpmovzxbw     %xmm4,%ymm9
+  DB  196,227,125,57,228,1                ; vextracti128  $0x1,%ymm4,%xmm4
+  DB  196,226,125,48,228                  ; vpmovzxbw     %xmm4,%ymm4
+  DB  197,221,213,225                     ; vpmullw       %ymm1,%ymm4,%ymm4
+  DB  197,53,213,207                      ; vpmullw       %ymm7,%ymm9,%ymm9
+  DB  197,213,213,232                     ; vpmullw       %ymm0,%ymm5,%ymm5
+  DB  197,61,213,198                      ; vpmullw       %ymm6,%ymm8,%ymm8
+  DB  197,189,253,246                     ; vpaddw        %ymm6,%ymm8,%ymm6
+  DB  197,213,253,192                     ; vpaddw        %ymm0,%ymm5,%ymm0
+  DB  197,181,253,239                     ; vpaddw        %ymm7,%ymm9,%ymm5
+  DB  197,221,253,201                     ; vpaddw        %ymm1,%ymm4,%ymm1
+  DB  197,245,113,209,8                   ; vpsrlw        $0x8,%ymm1,%ymm1
+  DB  197,221,113,213,8                   ; vpsrlw        $0x8,%ymm5,%ymm4
   DB  197,253,113,208,8                   ; vpsrlw        $0x8,%ymm0,%ymm0
-  DB  197,237,113,211,8                   ; vpsrlw        $0x8,%ymm3,%ymm2
-  DB  196,227,109,56,216,1                ; vinserti128   $0x1,%xmm0,%ymm2,%ymm3
-  DB  196,227,109,70,192,49               ; vperm2i128    $0x31,%ymm0,%ymm2,%ymm0
-  DB  197,229,103,192                     ; vpackuswb     %ymm0,%ymm3,%ymm0
+  DB  197,213,113,214,8                   ; vpsrlw        $0x8,%ymm6,%ymm5
+  DB  196,227,85,56,240,1                 ; vinserti128   $0x1,%xmm0,%ymm5,%ymm6
+  DB  196,227,85,70,192,49                ; vperm2i128    $0x31,%ymm0,%ymm5,%ymm0
+  DB  197,205,103,192                     ; vpackuswb     %ymm0,%ymm6,%ymm0
+  DB  196,227,93,56,233,1                 ; vinserti128   $0x1,%xmm1,%ymm4,%ymm5
+  DB  196,227,93,70,201,49                ; vperm2i128    $0x31,%ymm1,%ymm4,%ymm1
+  DB  197,213,103,201                     ; vpackuswb     %ymm1,%ymm5,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_swap_rb_hsw_8bit
 _sk_swap_rb_hsw_8bit LABEL PROC
-  DB  196,226,125,0,5,25,18,0,0           ; vpshufb       0x1219(%rip),%ymm0,%ymm0        # 1440 <_sk_xor__hsw_8bit+0x145>
+  DB  197,253,111,37,207,38,0,0           ; vmovdqa       0x26cf(%rip),%ymm4        # 2960 <_sk_xor__hsw_8bit+0x20f>
+  DB  196,226,125,0,196                   ; vpshufb       %ymm4,%ymm0,%ymm0
+  DB  196,226,117,0,204                   ; vpshufb       %ymm4,%ymm1,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_invert_hsw_8bit
 _sk_invert_hsw_8bit LABEL PROC
-  DB  197,237,118,210                     ; vpcmpeqd      %ymm2,%ymm2,%ymm2
-  DB  197,253,239,194                     ; vpxor         %ymm2,%ymm0,%ymm0
+  DB  197,221,118,228                     ; vpcmpeqd      %ymm4,%ymm4,%ymm4
+  DB  197,253,239,196                     ; vpxor         %ymm4,%ymm0,%ymm0
+  DB  197,245,239,204                     ; vpxor         %ymm4,%ymm1,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_load_8888_hsw_8bit
 _sk_load_8888_hsw_8bit LABEL PROC
-  DB  76,99,15                            ; movslq        (%rdi),%r9
-  DB  76,139,71,16                        ; mov           0x10(%rdi),%r8
+  DB  76,99,7                             ; movslq        (%rdi),%r8
+  DB  76,139,79,16                        ; mov           0x10(%rdi),%r9
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  72,99,80,8                          ; movslq        0x8(%rax),%rdx
-  DB  72,99,79,8                          ; movslq        0x8(%rdi),%rcx
-  DB  72,15,175,202                       ; imul          %rdx,%rcx
-  DB  72,193,225,2                        ; shl           $0x2,%rcx
-  DB  72,3,8                              ; add           (%rax),%rcx
-  DB  74,141,4,137                        ; lea           (%rcx,%r9,4),%rax
-  DB  77,133,192                          ; test          %r8,%r8
-  DB  117,8                               ; jne           264 <_sk_load_8888_hsw_8bit+0x2d>
-  DB  197,254,111,0                       ; vmovdqu       (%rax),%ymm0
+  DB  72,99,72,8                          ; movslq        0x8(%rax),%rcx
+  DB  72,99,87,8                          ; movslq        0x8(%rdi),%rdx
+  DB  72,15,175,209                       ; imul          %rcx,%rdx
+  DB  72,193,226,2                        ; shl           $0x2,%rdx
+  DB  72,3,16                             ; add           (%rax),%rdx
+  DB  77,133,201                          ; test          %r9,%r9
+  DB  117,17                              ; jne           2e1 <_sk_load_8888_hsw_8bit+0x32>
+  DB  196,161,126,111,76,130,32           ; vmovdqu       0x20(%rdx,%r8,4),%ymm1
+  DB  196,161,126,111,4,130               ; vmovdqu       (%rdx,%r8,4),%ymm0
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  185,8,0,0,0                         ; mov           $0x8,%ecx
-  DB  68,41,193                           ; sub           %r8d,%ecx
-  DB  192,225,3                           ; shl           $0x3,%cl
-  DB  72,199,194,255,255,255,255          ; mov           $0xffffffffffffffff,%rdx
-  DB  72,211,234                          ; shr           %cl,%rdx
-  DB  196,225,249,110,194                 ; vmovq         %rdx,%xmm0
-  DB  196,226,125,33,192                  ; vpmovsxbd     %xmm0,%ymm0
-  DB  196,226,125,140,0                   ; vpmaskmovd    (%rax),%ymm0,%ymm0
-  DB  235,214                             ; jmp           260 <_sk_load_8888_hsw_8bit+0x29>
+  DB  65,128,225,15                       ; and           $0xf,%r9b
+  DB  197,245,239,201                     ; vpxor         %ymm1,%ymm1,%ymm1
+  DB  197,253,239,192                     ; vpxor         %ymm0,%ymm0,%ymm0
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,14                       ; cmp           $0xe,%r9b
+  DB  119,231                             ; ja            2dd <_sk_load_8888_hsw_8bit+0x2e>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,23,1,0,0                  ; lea           0x117(%rip),%rcx        # 418 <_sk_load_8888_hsw_8bit+0x169>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  196,161,121,110,4,130               ; vmovd         (%rdx,%r8,4),%xmm0
+  DB  235,203                             ; jmp           2dd <_sk_load_8888_hsw_8bit+0x2e>
+  DB  196,161,121,110,68,130,8            ; vmovd         0x8(%rdx,%r8,4),%xmm0
+  DB  196,226,121,89,192                  ; vpbroadcastq  %xmm0,%xmm0
+  DB  197,245,239,201                     ; vpxor         %ymm1,%ymm1,%ymm1
+  DB  196,227,117,2,192,4                 ; vpblendd      $0x4,%ymm0,%ymm1,%ymm0
+  DB  196,162,121,53,36,130               ; vpmovzxdq     (%rdx,%r8,4),%xmm4
+  DB  197,249,112,228,232                 ; vpshufd       $0xe8,%xmm4,%xmm4
+  DB  196,227,125,2,196,3                 ; vpblendd      $0x3,%ymm4,%ymm0,%ymm0
+  DB  235,162                             ; jmp           2dd <_sk_load_8888_hsw_8bit+0x2e>
+  DB  196,161,121,110,68,130,24           ; vmovd         0x18(%rdx,%r8,4),%xmm0
+  DB  196,226,125,89,192                  ; vpbroadcastq  %xmm0,%ymm0
+  DB  197,245,239,201                     ; vpxor         %ymm1,%ymm1,%ymm1
+  DB  196,227,117,2,192,64                ; vpblendd      $0x40,%ymm0,%ymm1,%ymm0
+  DB  196,227,125,57,196,1                ; vextracti128  $0x1,%ymm0,%xmm4
+  DB  196,163,89,34,100,130,20,1          ; vpinsrd       $0x1,0x14(%rdx,%r8,4),%xmm4,%xmm4
+  DB  196,227,125,56,196,1                ; vinserti128   $0x1,%xmm4,%ymm0,%ymm0
+  DB  196,227,125,57,196,1                ; vextracti128  $0x1,%ymm0,%xmm4
+  DB  196,163,89,34,100,130,16,0          ; vpinsrd       $0x0,0x10(%rdx,%r8,4),%xmm4,%xmm4
+  DB  196,227,125,56,196,1                ; vinserti128   $0x1,%xmm4,%ymm0,%ymm0
+  DB  196,161,122,111,36,130              ; vmovdqu       (%rdx,%r8,4),%xmm4
+  DB  196,227,93,2,192,240                ; vpblendd      $0xf0,%ymm0,%ymm4,%ymm0
+  DB  233,83,255,255,255                  ; jmpq          2dd <_sk_load_8888_hsw_8bit+0x2e>
+  DB  196,161,121,110,68,130,40           ; vmovd         0x28(%rdx,%r8,4),%xmm0
+  DB  196,226,121,89,192                  ; vpbroadcastq  %xmm0,%xmm0
+  DB  197,245,239,201                     ; vpxor         %ymm1,%ymm1,%ymm1
+  DB  196,227,117,2,200,4                 ; vpblendd      $0x4,%ymm0,%ymm1,%ymm1
+  DB  196,163,113,34,68,130,36,1          ; vpinsrd       $0x1,0x24(%rdx,%r8,4),%xmm1,%xmm0
+  DB  196,227,117,2,200,15                ; vpblendd      $0xf,%ymm0,%ymm1,%ymm1
+  DB  196,161,121,110,68,130,32           ; vmovd         0x20(%rdx,%r8,4),%xmm0
+  DB  196,227,117,2,200,1                 ; vpblendd      $0x1,%ymm0,%ymm1,%ymm1
+  DB  233,23,255,255,255                  ; jmpq          2d7 <_sk_load_8888_hsw_8bit+0x28>
+  DB  196,161,121,110,68,130,56           ; vmovd         0x38(%rdx,%r8,4),%xmm0
+  DB  196,226,125,89,192                  ; vpbroadcastq  %xmm0,%ymm0
+  DB  197,245,239,201                     ; vpxor         %ymm1,%ymm1,%ymm1
+  DB  196,227,117,2,200,64                ; vpblendd      $0x40,%ymm0,%ymm1,%ymm1
+  DB  196,227,125,57,200,1                ; vextracti128  $0x1,%ymm1,%xmm0
+  DB  196,163,121,34,68,130,52,1          ; vpinsrd       $0x1,0x34(%rdx,%r8,4),%xmm0,%xmm0
+  DB  196,227,117,56,200,1                ; vinserti128   $0x1,%xmm0,%ymm1,%ymm1
+  DB  196,227,125,57,200,1                ; vextracti128  $0x1,%ymm1,%xmm0
+  DB  196,163,121,34,68,130,48,0          ; vpinsrd       $0x0,0x30(%rdx,%r8,4),%xmm0,%xmm0
+  DB  196,227,117,56,200,1                ; vinserti128   $0x1,%xmm0,%ymm1,%ymm1
+  DB  196,161,126,111,4,130               ; vmovdqu       (%rdx,%r8,4),%ymm0
+  DB  196,161,122,111,100,130,32          ; vmovdqu       0x20(%rdx,%r8,4),%xmm4
+  DB  196,227,93,2,201,240                ; vpblendd      $0xf0,%ymm1,%ymm4,%ymm1
+  DB  233,199,254,255,255                 ; jmpq          2dd <_sk_load_8888_hsw_8bit+0x2e>
+  DB  102,144                             ; xchg          %ax,%ax
+  DB  242,254                             ; repnz         (bad)
+  DB  255                                 ; (bad)
+  DB  255,16                              ; callq         *(%rax)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  250                                 ; cli
+  DB  254                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,97,255                          ; jmpq          *-0x1(%rcx)
+  DB  255                                 ; (bad)
+  DB  255,77,255                          ; decl          -0x1(%rbp)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  57,255                              ; cmp           %edi,%edi
+  DB  255                                 ; (bad)
+  DB  255,35                              ; jmpq          *(%rbx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  191,254,255,255,150                 ; mov           $0x96fffffe,%edi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,136,255,255,255,114             ; decl          0x72ffffff(%rax)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,230                             ; jmpq          *%rsi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,210                             ; callq         *%rdx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  190,255,255,255,168                 ; mov           $0xa8ffffff,%esi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_load_8888_dst_hsw_8bit
 _sk_load_8888_dst_hsw_8bit LABEL PROC
-  DB  76,99,15                            ; movslq        (%rdi),%r9
-  DB  76,139,71,16                        ; mov           0x10(%rdi),%r8
+  DB  76,99,7                             ; movslq        (%rdi),%r8
+  DB  76,139,79,16                        ; mov           0x10(%rdi),%r9
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  72,99,80,8                          ; movslq        0x8(%rax),%rdx
-  DB  72,99,79,8                          ; movslq        0x8(%rdi),%rcx
-  DB  72,15,175,202                       ; imul          %rdx,%rcx
-  DB  72,193,225,2                        ; shl           $0x2,%rcx
-  DB  72,3,8                              ; add           (%rax),%rcx
-  DB  74,141,4,137                        ; lea           (%rcx,%r9,4),%rax
-  DB  77,133,192                          ; test          %r8,%r8
-  DB  117,8                               ; jne           2b7 <_sk_load_8888_dst_hsw_8bit+0x2d>
-  DB  197,254,111,8                       ; vmovdqu       (%rax),%ymm1
+  DB  72,99,72,8                          ; movslq        0x8(%rax),%rcx
+  DB  72,99,87,8                          ; movslq        0x8(%rdi),%rdx
+  DB  72,15,175,209                       ; imul          %rcx,%rdx
+  DB  72,193,226,2                        ; shl           $0x2,%rdx
+  DB  72,3,16                             ; add           (%rax),%rdx
+  DB  77,133,201                          ; test          %r9,%r9
+  DB  117,17                              ; jne           486 <_sk_load_8888_dst_hsw_8bit+0x32>
+  DB  196,161,126,111,92,130,32           ; vmovdqu       0x20(%rdx,%r8,4),%ymm3
+  DB  196,161,126,111,20,130              ; vmovdqu       (%rdx,%r8,4),%ymm2
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  185,8,0,0,0                         ; mov           $0x8,%ecx
-  DB  68,41,193                           ; sub           %r8d,%ecx
-  DB  192,225,3                           ; shl           $0x3,%cl
-  DB  72,199,194,255,255,255,255          ; mov           $0xffffffffffffffff,%rdx
-  DB  72,211,234                          ; shr           %cl,%rdx
-  DB  196,225,249,110,202                 ; vmovq         %rdx,%xmm1
-  DB  196,226,125,33,201                  ; vpmovsxbd     %xmm1,%ymm1
-  DB  196,226,117,140,8                   ; vpmaskmovd    (%rax),%ymm1,%ymm1
-  DB  235,214                             ; jmp           2b3 <_sk_load_8888_dst_hsw_8bit+0x29>
+  DB  65,128,225,15                       ; and           $0xf,%r9b
+  DB  197,229,239,219                     ; vpxor         %ymm3,%ymm3,%ymm3
+  DB  197,237,239,210                     ; vpxor         %ymm2,%ymm2,%ymm2
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,14                       ; cmp           $0xe,%r9b
+  DB  119,231                             ; ja            482 <_sk_load_8888_dst_hsw_8bit+0x2e>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,22,1,0,0                  ; lea           0x116(%rip),%rcx        # 5bc <_sk_load_8888_dst_hsw_8bit+0x168>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  196,161,121,110,20,130              ; vmovd         (%rdx,%r8,4),%xmm2
+  DB  235,203                             ; jmp           482 <_sk_load_8888_dst_hsw_8bit+0x2e>
+  DB  196,161,121,110,84,130,8            ; vmovd         0x8(%rdx,%r8,4),%xmm2
+  DB  196,226,121,89,210                  ; vpbroadcastq  %xmm2,%xmm2
+  DB  197,229,239,219                     ; vpxor         %ymm3,%ymm3,%ymm3
+  DB  196,227,101,2,210,4                 ; vpblendd      $0x4,%ymm2,%ymm3,%ymm2
+  DB  196,162,121,53,36,130               ; vpmovzxdq     (%rdx,%r8,4),%xmm4
+  DB  197,249,112,228,232                 ; vpshufd       $0xe8,%xmm4,%xmm4
+  DB  196,227,109,2,212,3                 ; vpblendd      $0x3,%ymm4,%ymm2,%ymm2
+  DB  235,162                             ; jmp           482 <_sk_load_8888_dst_hsw_8bit+0x2e>
+  DB  196,161,121,110,84,130,24           ; vmovd         0x18(%rdx,%r8,4),%xmm2
+  DB  196,226,125,89,210                  ; vpbroadcastq  %xmm2,%ymm2
+  DB  197,229,239,219                     ; vpxor         %ymm3,%ymm3,%ymm3
+  DB  196,227,101,2,210,64                ; vpblendd      $0x40,%ymm2,%ymm3,%ymm2
+  DB  196,227,125,57,212,1                ; vextracti128  $0x1,%ymm2,%xmm4
+  DB  196,163,89,34,100,130,20,1          ; vpinsrd       $0x1,0x14(%rdx,%r8,4),%xmm4,%xmm4
+  DB  196,227,109,56,212,1                ; vinserti128   $0x1,%xmm4,%ymm2,%ymm2
+  DB  196,227,125,57,212,1                ; vextracti128  $0x1,%ymm2,%xmm4
+  DB  196,163,89,34,100,130,16,0          ; vpinsrd       $0x0,0x10(%rdx,%r8,4),%xmm4,%xmm4
+  DB  196,227,109,56,212,1                ; vinserti128   $0x1,%xmm4,%ymm2,%ymm2
+  DB  196,161,122,111,36,130              ; vmovdqu       (%rdx,%r8,4),%xmm4
+  DB  196,227,93,2,210,240                ; vpblendd      $0xf0,%ymm2,%ymm4,%ymm2
+  DB  233,83,255,255,255                  ; jmpq          482 <_sk_load_8888_dst_hsw_8bit+0x2e>
+  DB  196,161,121,110,84,130,40           ; vmovd         0x28(%rdx,%r8,4),%xmm2
+  DB  196,226,121,89,210                  ; vpbroadcastq  %xmm2,%xmm2
+  DB  197,229,239,219                     ; vpxor         %ymm3,%ymm3,%ymm3
+  DB  196,227,101,2,218,4                 ; vpblendd      $0x4,%ymm2,%ymm3,%ymm3
+  DB  196,163,97,34,84,130,36,1           ; vpinsrd       $0x1,0x24(%rdx,%r8,4),%xmm3,%xmm2
+  DB  196,227,101,2,218,15                ; vpblendd      $0xf,%ymm2,%ymm3,%ymm3
+  DB  196,161,121,110,84,130,32           ; vmovd         0x20(%rdx,%r8,4),%xmm2
+  DB  196,227,101,2,218,1                 ; vpblendd      $0x1,%ymm2,%ymm3,%ymm3
+  DB  233,23,255,255,255                  ; jmpq          47c <_sk_load_8888_dst_hsw_8bit+0x28>
+  DB  196,161,121,110,84,130,56           ; vmovd         0x38(%rdx,%r8,4),%xmm2
+  DB  196,226,125,89,210                  ; vpbroadcastq  %xmm2,%ymm2
+  DB  197,229,239,219                     ; vpxor         %ymm3,%ymm3,%ymm3
+  DB  196,227,101,2,218,64                ; vpblendd      $0x40,%ymm2,%ymm3,%ymm3
+  DB  196,227,125,57,218,1                ; vextracti128  $0x1,%ymm3,%xmm2
+  DB  196,163,105,34,84,130,52,1          ; vpinsrd       $0x1,0x34(%rdx,%r8,4),%xmm2,%xmm2
+  DB  196,227,101,56,218,1                ; vinserti128   $0x1,%xmm2,%ymm3,%ymm3
+  DB  196,227,125,57,218,1                ; vextracti128  $0x1,%ymm3,%xmm2
+  DB  196,163,105,34,84,130,48,0          ; vpinsrd       $0x0,0x30(%rdx,%r8,4),%xmm2,%xmm2
+  DB  196,227,101,56,218,1                ; vinserti128   $0x1,%xmm2,%ymm3,%ymm3
+  DB  196,161,126,111,20,130              ; vmovdqu       (%rdx,%r8,4),%ymm2
+  DB  196,161,122,111,100,130,32          ; vmovdqu       0x20(%rdx,%r8,4),%xmm4
+  DB  196,227,93,2,219,240                ; vpblendd      $0xf0,%ymm3,%ymm4,%ymm3
+  DB  233,199,254,255,255                 ; jmpq          482 <_sk_load_8888_dst_hsw_8bit+0x2e>
+  DB  144                                 ; nop
+  DB  243,254                             ; repz          (bad)
+  DB  255                                 ; (bad)
+  DB  255,17                              ; callq         *(%rcx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  251                                 ; sti
+  DB  254                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,98,255                          ; jmpq          *-0x1(%rdx)
+  DB  255                                 ; (bad)
+  DB  255,78,255                          ; decl          -0x1(%rsi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  58,255                              ; cmp           %bh,%bh
+  DB  255                                 ; (bad)
+  DB  255,36,255                          ; jmpq          *(%rdi,%rdi,8)
+  DB  255                                 ; (bad)
+  DB  255,192                             ; inc           %eax
+  DB  254                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,151,255,255,255,137             ; callq         *-0x76000001(%rdi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,115,255                         ; pushq         -0x1(%rbx)
+  DB  255                                 ; (bad)
+  DB  255,231                             ; jmpq          *%rdi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,211                             ; callq         *%rbx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  191,255,255,255,169                 ; mov           $0xa9ffffff,%edi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_store_8888_hsw_8bit
 _sk_store_8888_hsw_8bit LABEL PROC
-  DB  76,99,15                            ; movslq        (%rdi),%r9
-  DB  76,139,71,16                        ; mov           0x10(%rdi),%r8
+  DB  76,99,7                             ; movslq        (%rdi),%r8
+  DB  76,139,79,16                        ; mov           0x10(%rdi),%r9
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  72,99,80,8                          ; movslq        0x8(%rax),%rdx
-  DB  72,99,79,8                          ; movslq        0x8(%rdi),%rcx
-  DB  72,15,175,202                       ; imul          %rdx,%rcx
-  DB  72,193,225,2                        ; shl           $0x2,%rcx
-  DB  72,3,8                              ; add           (%rax),%rcx
-  DB  74,141,4,137                        ; lea           (%rcx,%r9,4),%rax
-  DB  77,133,192                          ; test          %r8,%r8
-  DB  117,8                               ; jne           30a <_sk_store_8888_hsw_8bit+0x2d>
-  DB  197,254,127,0                       ; vmovdqu       %ymm0,(%rax)
+  DB  72,99,72,8                          ; movslq        0x8(%rax),%rcx
+  DB  72,99,87,8                          ; movslq        0x8(%rdi),%rdx
+  DB  72,15,175,209                       ; imul          %rcx,%rdx
+  DB  72,193,226,2                        ; shl           $0x2,%rdx
+  DB  72,3,16                             ; add           (%rax),%rdx
+  DB  77,133,201                          ; test          %r9,%r9
+  DB  117,17                              ; jne           62a <_sk_store_8888_hsw_8bit+0x32>
+  DB  196,161,126,127,4,130               ; vmovdqu       %ymm0,(%rdx,%r8,4)
+  DB  196,161,126,127,76,130,32           ; vmovdqu       %ymm1,0x20(%rdx,%r8,4)
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  185,8,0,0,0                         ; mov           $0x8,%ecx
-  DB  68,41,193                           ; sub           %r8d,%ecx
-  DB  192,225,3                           ; shl           $0x3,%cl
-  DB  72,199,194,255,255,255,255          ; mov           $0xffffffffffffffff,%rdx
-  DB  72,211,234                          ; shr           %cl,%rdx
-  DB  196,225,249,110,210                 ; vmovq         %rdx,%xmm2
-  DB  196,226,125,33,210                  ; vpmovsxbd     %xmm2,%ymm2
-  DB  196,226,109,142,0                   ; vpmaskmovd    %ymm0,%ymm2,(%rax)
-  DB  235,214                             ; jmp           306 <_sk_store_8888_hsw_8bit+0x29>
+  DB  65,128,225,15                       ; and           $0xf,%r9b
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,14                       ; cmp           $0xe,%r9b
+  DB  119,239                             ; ja            626 <_sk_store_8888_hsw_8bit+0x2e>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,178,0,0,0                 ; lea           0xb2(%rip),%rcx        # 6f4 <_sk_store_8888_hsw_8bit+0xfc>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  196,161,121,126,4,130               ; vmovd         %xmm0,(%rdx,%r8,4)
+  DB  235,211                             ; jmp           626 <_sk_store_8888_hsw_8bit+0x2e>
+  DB  196,163,121,22,68,130,8,2           ; vpextrd       $0x2,%xmm0,0x8(%rdx,%r8,4)
+  DB  196,161,121,214,4,130               ; vmovq         %xmm0,(%rdx,%r8,4)
+  DB  235,195                             ; jmp           626 <_sk_store_8888_hsw_8bit+0x2e>
+  DB  196,227,125,57,196,1                ; vextracti128  $0x1,%ymm0,%xmm4
+  DB  196,163,121,22,100,130,24,2         ; vpextrd       $0x2,%xmm4,0x18(%rdx,%r8,4)
+  DB  196,227,125,57,196,1                ; vextracti128  $0x1,%ymm0,%xmm4
+  DB  196,163,121,22,100,130,20,1         ; vpextrd       $0x1,%xmm4,0x14(%rdx,%r8,4)
+  DB  196,227,125,57,196,1                ; vextracti128  $0x1,%ymm0,%xmm4
+  DB  196,161,121,126,100,130,16          ; vmovd         %xmm4,0x10(%rdx,%r8,4)
+  DB  196,161,122,127,4,130               ; vmovdqu       %xmm0,(%rdx,%r8,4)
+  DB  235,146                             ; jmp           626 <_sk_store_8888_hsw_8bit+0x2e>
+  DB  196,163,121,22,76,130,40,2          ; vpextrd       $0x2,%xmm1,0x28(%rdx,%r8,4)
+  DB  196,163,121,22,76,130,36,1          ; vpextrd       $0x1,%xmm1,0x24(%rdx,%r8,4)
+  DB  196,161,121,126,76,130,32           ; vmovd         %xmm1,0x20(%rdx,%r8,4)
+  DB  196,161,126,127,4,130               ; vmovdqu       %ymm0,(%rdx,%r8,4)
+  DB  233,112,255,255,255                 ; jmpq          626 <_sk_store_8888_hsw_8bit+0x2e>
+  DB  196,227,125,57,204,1                ; vextracti128  $0x1,%ymm1,%xmm4
+  DB  196,163,121,22,100,130,56,2         ; vpextrd       $0x2,%xmm4,0x38(%rdx,%r8,4)
+  DB  196,227,125,57,204,1                ; vextracti128  $0x1,%ymm1,%xmm4
+  DB  196,163,121,22,100,130,52,1         ; vpextrd       $0x1,%xmm4,0x34(%rdx,%r8,4)
+  DB  196,227,125,57,204,1                ; vextracti128  $0x1,%ymm1,%xmm4
+  DB  196,161,121,126,100,130,48          ; vmovd         %xmm4,0x30(%rdx,%r8,4)
+  DB  196,161,126,127,4,130               ; vmovdqu       %ymm0,(%rdx,%r8,4)
+  DB  196,161,122,127,76,130,32           ; vmovdqu       %xmm1,0x20(%rdx,%r8,4)
+  DB  233,53,255,255,255                  ; jmpq          626 <_sk_store_8888_hsw_8bit+0x2e>
+  DB  15,31,0                             ; nopl          (%rax)
+  DB  87                                  ; push          %rdi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,103,255                         ; jmpq          *-0x1(%rdi)
+  DB  255                                 ; (bad)
+  DB  255,95,255                          ; lcall         *-0x1(%rdi)
+  DB  255                                 ; (bad)
+  DB  255,152,255,255,255,139             ; lcall         *-0x74000001(%rax)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  125,255                             ; jge           709 <_sk_store_8888_hsw_8bit+0x111>
+  DB  255                                 ; (bad)
+  DB  255,111,255                         ; ljmp          *-0x1(%rdi)
+  DB  255                                 ; (bad)
+  DB  255,183,255,255,255,176             ; pushq         -0x4f000001(%rdi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,168,255,255,255,160             ; ljmp          *-0x5f000001(%rax)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  235,255                             ; jmp           721 <_sk_store_8888_hsw_8bit+0x129>
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  222,255                             ; fdivrp        %st,%st(7)
+  DB  255                                 ; (bad)
+  DB  255,208                             ; callq         *%rax
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,194                             ; inc           %edx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_load_bgra_hsw_8bit
 _sk_load_bgra_hsw_8bit LABEL PROC
-  DB  76,99,15                            ; movslq        (%rdi),%r9
-  DB  76,139,71,16                        ; mov           0x10(%rdi),%r8
+  DB  76,99,7                             ; movslq        (%rdi),%r8
+  DB  76,139,79,16                        ; mov           0x10(%rdi),%r9
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  72,99,80,8                          ; movslq        0x8(%rax),%rdx
-  DB  72,99,79,8                          ; movslq        0x8(%rdi),%rcx
-  DB  72,15,175,202                       ; imul          %rdx,%rcx
-  DB  72,193,225,2                        ; shl           $0x2,%rcx
-  DB  72,3,8                              ; add           (%rax),%rcx
-  DB  74,141,4,137                        ; lea           (%rcx,%r9,4),%rax
-  DB  77,133,192                          ; test          %r8,%r8
-  DB  117,17                              ; jne           366 <_sk_load_bgra_hsw_8bit+0x36>
-  DB  197,254,111,0                       ; vmovdqu       (%rax),%ymm0
-  DB  196,226,125,0,5,254,16,0,0          ; vpshufb       0x10fe(%rip),%ymm0,%ymm0        # 1460 <_sk_xor__hsw_8bit+0x165>
+  DB  72,99,72,8                          ; movslq        0x8(%rax),%rcx
+  DB  72,99,87,8                          ; movslq        0x8(%rdi),%rdx
+  DB  72,15,175,209                       ; imul          %rcx,%rdx
+  DB  72,193,226,2                        ; shl           $0x2,%rdx
+  DB  72,3,16                             ; add           (%rax),%rdx
+  DB  77,133,201                          ; test          %r9,%r9
+  DB  117,35                              ; jne           774 <_sk_load_bgra_hsw_8bit+0x44>
+  DB  196,161,126,111,76,130,32           ; vmovdqu       0x20(%rdx,%r8,4),%ymm1
+  DB  196,161,126,111,4,130               ; vmovdqu       (%rdx,%r8,4),%ymm0
+  DB  197,253,111,37,26,34,0,0            ; vmovdqa       0x221a(%rip),%ymm4        # 2980 <_sk_xor__hsw_8bit+0x22f>
+  DB  196,226,125,0,196                   ; vpshufb       %ymm4,%ymm0,%ymm0
+  DB  196,226,117,0,204                   ; vpshufb       %ymm4,%ymm1,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  185,8,0,0,0                         ; mov           $0x8,%ecx
-  DB  68,41,193                           ; sub           %r8d,%ecx
-  DB  192,225,3                           ; shl           $0x3,%cl
-  DB  72,199,194,255,255,255,255          ; mov           $0xffffffffffffffff,%rdx
-  DB  72,211,234                          ; shr           %cl,%rdx
-  DB  196,225,249,110,194                 ; vmovq         %rdx,%xmm0
-  DB  196,226,125,33,192                  ; vpmovsxbd     %xmm0,%ymm0
-  DB  196,226,125,140,0                   ; vpmaskmovd    (%rax),%ymm0,%ymm0
-  DB  235,205                             ; jmp           359 <_sk_load_bgra_hsw_8bit+0x29>
+  DB  65,128,225,15                       ; and           $0xf,%r9b
+  DB  197,245,239,201                     ; vpxor         %ymm1,%ymm1,%ymm1
+  DB  197,253,239,192                     ; vpxor         %ymm0,%ymm0,%ymm0
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,14                       ; cmp           $0xe,%r9b
+  DB  119,213                             ; ja            75e <_sk_load_bgra_hsw_8bit+0x2e>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,24,1,0,0                  ; lea           0x118(%rip),%rcx        # 8ac <_sk_load_bgra_hsw_8bit+0x17c>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  196,161,121,110,4,130               ; vmovd         (%rdx,%r8,4),%xmm0
+  DB  235,185                             ; jmp           75e <_sk_load_bgra_hsw_8bit+0x2e>
+  DB  196,161,121,110,68,130,8            ; vmovd         0x8(%rdx,%r8,4),%xmm0
+  DB  196,226,121,89,192                  ; vpbroadcastq  %xmm0,%xmm0
+  DB  197,245,239,201                     ; vpxor         %ymm1,%ymm1,%ymm1
+  DB  196,227,117,2,192,4                 ; vpblendd      $0x4,%ymm0,%ymm1,%ymm0
+  DB  196,162,121,53,36,130               ; vpmovzxdq     (%rdx,%r8,4),%xmm4
+  DB  197,249,112,228,232                 ; vpshufd       $0xe8,%xmm4,%xmm4
+  DB  196,227,125,2,196,3                 ; vpblendd      $0x3,%ymm4,%ymm0,%ymm0
+  DB  235,144                             ; jmp           75e <_sk_load_bgra_hsw_8bit+0x2e>
+  DB  196,161,121,110,68,130,24           ; vmovd         0x18(%rdx,%r8,4),%xmm0
+  DB  196,226,125,89,192                  ; vpbroadcastq  %xmm0,%ymm0
+  DB  197,245,239,201                     ; vpxor         %ymm1,%ymm1,%ymm1
+  DB  196,227,117,2,192,64                ; vpblendd      $0x40,%ymm0,%ymm1,%ymm0
+  DB  196,227,125,57,196,1                ; vextracti128  $0x1,%ymm0,%xmm4
+  DB  196,163,89,34,100,130,20,1          ; vpinsrd       $0x1,0x14(%rdx,%r8,4),%xmm4,%xmm4
+  DB  196,227,125,56,196,1                ; vinserti128   $0x1,%xmm4,%ymm0,%ymm0
+  DB  196,227,125,57,196,1                ; vextracti128  $0x1,%ymm0,%xmm4
+  DB  196,163,89,34,100,130,16,0          ; vpinsrd       $0x0,0x10(%rdx,%r8,4),%xmm4,%xmm4
+  DB  196,227,125,56,196,1                ; vinserti128   $0x1,%xmm4,%ymm0,%ymm0
+  DB  196,161,122,111,36,130              ; vmovdqu       (%rdx,%r8,4),%xmm4
+  DB  196,227,93,2,192,240                ; vpblendd      $0xf0,%ymm0,%ymm4,%ymm0
+  DB  233,65,255,255,255                  ; jmpq          75e <_sk_load_bgra_hsw_8bit+0x2e>
+  DB  196,161,121,110,68,130,40           ; vmovd         0x28(%rdx,%r8,4),%xmm0
+  DB  196,226,121,89,192                  ; vpbroadcastq  %xmm0,%xmm0
+  DB  197,245,239,201                     ; vpxor         %ymm1,%ymm1,%ymm1
+  DB  196,227,117,2,200,4                 ; vpblendd      $0x4,%ymm0,%ymm1,%ymm1
+  DB  196,163,113,34,68,130,36,1          ; vpinsrd       $0x1,0x24(%rdx,%r8,4),%xmm1,%xmm0
+  DB  196,227,117,2,200,15                ; vpblendd      $0xf,%ymm0,%ymm1,%ymm1
+  DB  196,161,121,110,68,130,32           ; vmovd         0x20(%rdx,%r8,4),%xmm0
+  DB  196,227,117,2,200,1                 ; vpblendd      $0x1,%ymm0,%ymm1,%ymm1
+  DB  233,5,255,255,255                   ; jmpq          758 <_sk_load_bgra_hsw_8bit+0x28>
+  DB  196,161,121,110,68,130,56           ; vmovd         0x38(%rdx,%r8,4),%xmm0
+  DB  196,226,125,89,192                  ; vpbroadcastq  %xmm0,%ymm0
+  DB  197,245,239,201                     ; vpxor         %ymm1,%ymm1,%ymm1
+  DB  196,227,117,2,200,64                ; vpblendd      $0x40,%ymm0,%ymm1,%ymm1
+  DB  196,227,125,57,200,1                ; vextracti128  $0x1,%ymm1,%xmm0
+  DB  196,163,121,34,68,130,52,1          ; vpinsrd       $0x1,0x34(%rdx,%r8,4),%xmm0,%xmm0
+  DB  196,227,117,56,200,1                ; vinserti128   $0x1,%xmm0,%ymm1,%ymm1
+  DB  196,227,125,57,200,1                ; vextracti128  $0x1,%ymm1,%xmm0
+  DB  196,163,121,34,68,130,48,0          ; vpinsrd       $0x0,0x30(%rdx,%r8,4),%xmm0,%xmm0
+  DB  196,227,117,56,200,1                ; vinserti128   $0x1,%xmm0,%ymm1,%ymm1
+  DB  196,161,126,111,4,130               ; vmovdqu       (%rdx,%r8,4),%ymm0
+  DB  196,161,122,111,100,130,32          ; vmovdqu       0x20(%rdx,%r8,4),%xmm4
+  DB  196,227,93,2,201,240                ; vpblendd      $0xf0,%ymm1,%ymm4,%ymm1
+  DB  233,181,254,255,255                 ; jmpq          75e <_sk_load_bgra_hsw_8bit+0x2e>
+  DB  15,31,0                             ; nopl          (%rax)
+  DB  241                                 ; icebp
+  DB  254                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,15                              ; decl          (%rdi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  249                                 ; stc
+  DB  254                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,96,255                          ; jmpq          *-0x1(%rax)
+  DB  255                                 ; (bad)
+  DB  255,76,255,255                      ; decl          -0x1(%rdi,%rdi,8)
+  DB  255                                 ; (bad)
+  DB  56,255                              ; cmp           %bh,%bh
+  DB  255                                 ; (bad)
+  DB  255,34                              ; jmpq          *(%rdx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,172,254,255,255,149,255         ; ljmp          *-0x6a0001(%rsi,%rdi,8)
+  DB  255                                 ; (bad)
+  DB  255,135,255,255,255,113             ; incl          0x71ffffff(%rdi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,229                             ; jmpq          *%rbp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,209                             ; callq         *%rcx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  189,255,255,255,167                 ; mov           $0xa7ffffff,%ebp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_load_bgra_dst_hsw_8bit
 _sk_load_bgra_dst_hsw_8bit LABEL PROC
-  DB  76,99,15                            ; movslq        (%rdi),%r9
-  DB  76,139,71,16                        ; mov           0x10(%rdi),%r8
+  DB  76,99,7                             ; movslq        (%rdi),%r8
+  DB  76,139,79,16                        ; mov           0x10(%rdi),%r9
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  72,99,80,8                          ; movslq        0x8(%rax),%rdx
-  DB  72,99,79,8                          ; movslq        0x8(%rdi),%rcx
-  DB  72,15,175,202                       ; imul          %rdx,%rcx
-  DB  72,193,225,2                        ; shl           $0x2,%rcx
-  DB  72,3,8                              ; add           (%rax),%rcx
-  DB  74,141,4,137                        ; lea           (%rcx,%r9,4),%rax
-  DB  77,133,192                          ; test          %r8,%r8
-  DB  117,17                              ; jne           3c2 <_sk_load_bgra_dst_hsw_8bit+0x36>
-  DB  197,254,111,8                       ; vmovdqu       (%rax),%ymm1
-  DB  196,226,117,0,13,194,16,0,0         ; vpshufb       0x10c2(%rip),%ymm1,%ymm1        # 1480 <_sk_xor__hsw_8bit+0x185>
+  DB  72,99,72,8                          ; movslq        0x8(%rax),%rcx
+  DB  72,99,87,8                          ; movslq        0x8(%rdi),%rdx
+  DB  72,15,175,209                       ; imul          %rcx,%rdx
+  DB  72,193,226,2                        ; shl           $0x2,%rdx
+  DB  72,3,16                             ; add           (%rax),%rdx
+  DB  77,133,201                          ; test          %r9,%r9
+  DB  117,35                              ; jne           92c <_sk_load_bgra_dst_hsw_8bit+0x44>
+  DB  196,161,126,111,92,130,32           ; vmovdqu       0x20(%rdx,%r8,4),%ymm3
+  DB  196,161,126,111,20,130              ; vmovdqu       (%rdx,%r8,4),%ymm2
+  DB  197,253,111,37,130,32,0,0           ; vmovdqa       0x2082(%rip),%ymm4        # 29a0 <_sk_xor__hsw_8bit+0x24f>
+  DB  196,226,109,0,212                   ; vpshufb       %ymm4,%ymm2,%ymm2
+  DB  196,226,101,0,220                   ; vpshufb       %ymm4,%ymm3,%ymm3
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  185,8,0,0,0                         ; mov           $0x8,%ecx
-  DB  68,41,193                           ; sub           %r8d,%ecx
-  DB  192,225,3                           ; shl           $0x3,%cl
-  DB  72,199,194,255,255,255,255          ; mov           $0xffffffffffffffff,%rdx
-  DB  72,211,234                          ; shr           %cl,%rdx
-  DB  196,225,249,110,202                 ; vmovq         %rdx,%xmm1
-  DB  196,226,125,33,201                  ; vpmovsxbd     %xmm1,%ymm1
-  DB  196,226,117,140,8                   ; vpmaskmovd    (%rax),%ymm1,%ymm1
-  DB  235,205                             ; jmp           3b5 <_sk_load_bgra_dst_hsw_8bit+0x29>
+  DB  65,128,225,15                       ; and           $0xf,%r9b
+  DB  197,229,239,219                     ; vpxor         %ymm3,%ymm3,%ymm3
+  DB  197,237,239,210                     ; vpxor         %ymm2,%ymm2,%ymm2
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,14                       ; cmp           $0xe,%r9b
+  DB  119,213                             ; ja            916 <_sk_load_bgra_dst_hsw_8bit+0x2e>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,24,1,0,0                  ; lea           0x118(%rip),%rcx        # a64 <_sk_load_bgra_dst_hsw_8bit+0x17c>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  196,161,121,110,20,130              ; vmovd         (%rdx,%r8,4),%xmm2
+  DB  235,185                             ; jmp           916 <_sk_load_bgra_dst_hsw_8bit+0x2e>
+  DB  196,161,121,110,84,130,8            ; vmovd         0x8(%rdx,%r8,4),%xmm2
+  DB  196,226,121,89,210                  ; vpbroadcastq  %xmm2,%xmm2
+  DB  197,229,239,219                     ; vpxor         %ymm3,%ymm3,%ymm3
+  DB  196,227,101,2,210,4                 ; vpblendd      $0x4,%ymm2,%ymm3,%ymm2
+  DB  196,162,121,53,36,130               ; vpmovzxdq     (%rdx,%r8,4),%xmm4
+  DB  197,249,112,228,232                 ; vpshufd       $0xe8,%xmm4,%xmm4
+  DB  196,227,109,2,212,3                 ; vpblendd      $0x3,%ymm4,%ymm2,%ymm2
+  DB  235,144                             ; jmp           916 <_sk_load_bgra_dst_hsw_8bit+0x2e>
+  DB  196,161,121,110,84,130,24           ; vmovd         0x18(%rdx,%r8,4),%xmm2
+  DB  196,226,125,89,210                  ; vpbroadcastq  %xmm2,%ymm2
+  DB  197,229,239,219                     ; vpxor         %ymm3,%ymm3,%ymm3
+  DB  196,227,101,2,210,64                ; vpblendd      $0x40,%ymm2,%ymm3,%ymm2
+  DB  196,227,125,57,212,1                ; vextracti128  $0x1,%ymm2,%xmm4
+  DB  196,163,89,34,100,130,20,1          ; vpinsrd       $0x1,0x14(%rdx,%r8,4),%xmm4,%xmm4
+  DB  196,227,109,56,212,1                ; vinserti128   $0x1,%xmm4,%ymm2,%ymm2
+  DB  196,227,125,57,212,1                ; vextracti128  $0x1,%ymm2,%xmm4
+  DB  196,163,89,34,100,130,16,0          ; vpinsrd       $0x0,0x10(%rdx,%r8,4),%xmm4,%xmm4
+  DB  196,227,109,56,212,1                ; vinserti128   $0x1,%xmm4,%ymm2,%ymm2
+  DB  196,161,122,111,36,130              ; vmovdqu       (%rdx,%r8,4),%xmm4
+  DB  196,227,93,2,210,240                ; vpblendd      $0xf0,%ymm2,%ymm4,%ymm2
+  DB  233,65,255,255,255                  ; jmpq          916 <_sk_load_bgra_dst_hsw_8bit+0x2e>
+  DB  196,161,121,110,84,130,40           ; vmovd         0x28(%rdx,%r8,4),%xmm2
+  DB  196,226,121,89,210                  ; vpbroadcastq  %xmm2,%xmm2
+  DB  197,229,239,219                     ; vpxor         %ymm3,%ymm3,%ymm3
+  DB  196,227,101,2,218,4                 ; vpblendd      $0x4,%ymm2,%ymm3,%ymm3
+  DB  196,163,97,34,84,130,36,1           ; vpinsrd       $0x1,0x24(%rdx,%r8,4),%xmm3,%xmm2
+  DB  196,227,101,2,218,15                ; vpblendd      $0xf,%ymm2,%ymm3,%ymm3
+  DB  196,161,121,110,84,130,32           ; vmovd         0x20(%rdx,%r8,4),%xmm2
+  DB  196,227,101,2,218,1                 ; vpblendd      $0x1,%ymm2,%ymm3,%ymm3
+  DB  233,5,255,255,255                   ; jmpq          910 <_sk_load_bgra_dst_hsw_8bit+0x28>
+  DB  196,161,121,110,84,130,56           ; vmovd         0x38(%rdx,%r8,4),%xmm2
+  DB  196,226,125,89,210                  ; vpbroadcastq  %xmm2,%ymm2
+  DB  197,229,239,219                     ; vpxor         %ymm3,%ymm3,%ymm3
+  DB  196,227,101,2,218,64                ; vpblendd      $0x40,%ymm2,%ymm3,%ymm3
+  DB  196,227,125,57,218,1                ; vextracti128  $0x1,%ymm3,%xmm2
+  DB  196,163,105,34,84,130,52,1          ; vpinsrd       $0x1,0x34(%rdx,%r8,4),%xmm2,%xmm2
+  DB  196,227,101,56,218,1                ; vinserti128   $0x1,%xmm2,%ymm3,%ymm3
+  DB  196,227,125,57,218,1                ; vextracti128  $0x1,%ymm3,%xmm2
+  DB  196,163,105,34,84,130,48,0          ; vpinsrd       $0x0,0x30(%rdx,%r8,4),%xmm2,%xmm2
+  DB  196,227,101,56,218,1                ; vinserti128   $0x1,%xmm2,%ymm3,%ymm3
+  DB  196,161,126,111,20,130              ; vmovdqu       (%rdx,%r8,4),%ymm2
+  DB  196,161,122,111,100,130,32          ; vmovdqu       0x20(%rdx,%r8,4),%xmm4
+  DB  196,227,93,2,219,240                ; vpblendd      $0xf0,%ymm3,%ymm4,%ymm3
+  DB  233,181,254,255,255                 ; jmpq          916 <_sk_load_bgra_dst_hsw_8bit+0x2e>
+  DB  15,31,0                             ; nopl          (%rax)
+  DB  241                                 ; icebp
+  DB  254                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,15                              ; decl          (%rdi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  249                                 ; stc
+  DB  254                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,96,255                          ; jmpq          *-0x1(%rax)
+  DB  255                                 ; (bad)
+  DB  255,76,255,255                      ; decl          -0x1(%rdi,%rdi,8)
+  DB  255                                 ; (bad)
+  DB  56,255                              ; cmp           %bh,%bh
+  DB  255                                 ; (bad)
+  DB  255,34                              ; jmpq          *(%rdx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,172,254,255,255,149,255         ; ljmp          *-0x6a0001(%rsi,%rdi,8)
+  DB  255                                 ; (bad)
+  DB  255,135,255,255,255,113             ; incl          0x71ffffff(%rdi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,229                             ; jmpq          *%rbp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,209                             ; callq         *%rcx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  189,255,255,255,167                 ; mov           $0xa7ffffff,%ebp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_store_bgra_hsw_8bit
 _sk_store_bgra_hsw_8bit LABEL PROC
-  DB  76,99,15                            ; movslq        (%rdi),%r9
-  DB  76,139,71,16                        ; mov           0x10(%rdi),%r8
+  DB  76,99,7                             ; movslq        (%rdi),%r8
+  DB  76,139,79,16                        ; mov           0x10(%rdi),%r9
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  72,99,80,8                          ; movslq        0x8(%rax),%rdx
-  DB  72,99,79,8                          ; movslq        0x8(%rdi),%rcx
-  DB  72,15,175,202                       ; imul          %rdx,%rcx
-  DB  72,193,225,2                        ; shl           $0x2,%rcx
-  DB  72,3,8                              ; add           (%rax),%rcx
-  DB  74,141,4,137                        ; lea           (%rcx,%r9,4),%rax
-  DB  196,226,125,0,21,143,16,0,0         ; vpshufb       0x108f(%rip),%ymm0,%ymm2        # 14a0 <_sk_xor__hsw_8bit+0x1a5>
-  DB  77,133,192                          ; test          %r8,%r8
-  DB  117,8                               ; jne           41e <_sk_store_bgra_hsw_8bit+0x36>
-  DB  197,254,127,16                      ; vmovdqu       %ymm2,(%rax)
+  DB  72,99,72,8                          ; movslq        0x8(%rax),%rcx
+  DB  72,99,87,8                          ; movslq        0x8(%rdi),%rdx
+  DB  72,15,175,209                       ; imul          %rcx,%rdx
+  DB  72,193,226,2                        ; shl           $0x2,%rdx
+  DB  72,3,16                             ; add           (%rax),%rdx
+  DB  197,253,111,37,252,30,0,0           ; vmovdqa       0x1efc(%rip),%ymm4        # 29c0 <_sk_xor__hsw_8bit+0x26f>
+  DB  196,226,117,0,236                   ; vpshufb       %ymm4,%ymm1,%ymm5
+  DB  196,226,125,0,228                   ; vpshufb       %ymm4,%ymm0,%ymm4
+  DB  77,133,201                          ; test          %r9,%r9
+  DB  117,17                              ; jne           ae4 <_sk_store_bgra_hsw_8bit+0x44>
+  DB  196,161,126,127,36,130              ; vmovdqu       %ymm4,(%rdx,%r8,4)
+  DB  196,161,126,127,108,130,32          ; vmovdqu       %ymm5,0x20(%rdx,%r8,4)
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  185,8,0,0,0                         ; mov           $0x8,%ecx
-  DB  68,41,193                           ; sub           %r8d,%ecx
-  DB  192,225,3                           ; shl           $0x3,%cl
-  DB  72,199,194,255,255,255,255          ; mov           $0xffffffffffffffff,%rdx
-  DB  72,211,234                          ; shr           %cl,%rdx
-  DB  196,225,249,110,218                 ; vmovq         %rdx,%xmm3
-  DB  196,226,125,33,219                  ; vpmovsxbd     %xmm3,%ymm3
-  DB  196,226,101,142,16                  ; vpmaskmovd    %ymm2,%ymm3,(%rax)
-  DB  235,214                             ; jmp           41a <_sk_store_bgra_hsw_8bit+0x32>
+  DB  65,128,225,15                       ; and           $0xf,%r9b
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,14                       ; cmp           $0xe,%r9b
+  DB  119,239                             ; ja            ae0 <_sk_store_bgra_hsw_8bit+0x40>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,176,0,0,0                 ; lea           0xb0(%rip),%rcx        # bac <_sk_store_bgra_hsw_8bit+0x10c>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  196,161,121,126,36,130              ; vmovd         %xmm4,(%rdx,%r8,4)
+  DB  235,211                             ; jmp           ae0 <_sk_store_bgra_hsw_8bit+0x40>
+  DB  196,163,121,22,100,130,8,2          ; vpextrd       $0x2,%xmm4,0x8(%rdx,%r8,4)
+  DB  196,161,121,214,36,130              ; vmovq         %xmm4,(%rdx,%r8,4)
+  DB  235,195                             ; jmp           ae0 <_sk_store_bgra_hsw_8bit+0x40>
+  DB  196,227,125,57,229,1                ; vextracti128  $0x1,%ymm4,%xmm5
+  DB  196,163,121,22,108,130,24,2         ; vpextrd       $0x2,%xmm5,0x18(%rdx,%r8,4)
+  DB  196,227,125,57,229,1                ; vextracti128  $0x1,%ymm4,%xmm5
+  DB  196,163,121,22,108,130,20,1         ; vpextrd       $0x1,%xmm5,0x14(%rdx,%r8,4)
+  DB  196,227,125,57,229,1                ; vextracti128  $0x1,%ymm4,%xmm5
+  DB  196,161,121,126,108,130,16          ; vmovd         %xmm5,0x10(%rdx,%r8,4)
+  DB  196,161,122,127,36,130              ; vmovdqu       %xmm4,(%rdx,%r8,4)
+  DB  235,146                             ; jmp           ae0 <_sk_store_bgra_hsw_8bit+0x40>
+  DB  196,163,121,22,108,130,40,2         ; vpextrd       $0x2,%xmm5,0x28(%rdx,%r8,4)
+  DB  196,163,121,22,108,130,36,1         ; vpextrd       $0x1,%xmm5,0x24(%rdx,%r8,4)
+  DB  196,161,121,126,108,130,32          ; vmovd         %xmm5,0x20(%rdx,%r8,4)
+  DB  196,161,126,127,36,130              ; vmovdqu       %ymm4,(%rdx,%r8,4)
+  DB  233,112,255,255,255                 ; jmpq          ae0 <_sk_store_bgra_hsw_8bit+0x40>
+  DB  196,227,125,57,238,1                ; vextracti128  $0x1,%ymm5,%xmm6
+  DB  196,163,121,22,116,130,56,2         ; vpextrd       $0x2,%xmm6,0x38(%rdx,%r8,4)
+  DB  196,227,125,57,238,1                ; vextracti128  $0x1,%ymm5,%xmm6
+  DB  196,163,121,22,116,130,52,1         ; vpextrd       $0x1,%xmm6,0x34(%rdx,%r8,4)
+  DB  196,227,125,57,238,1                ; vextracti128  $0x1,%ymm5,%xmm6
+  DB  196,161,121,126,116,130,48          ; vmovd         %xmm6,0x30(%rdx,%r8,4)
+  DB  196,161,126,127,36,130              ; vmovdqu       %ymm4,(%rdx,%r8,4)
+  DB  196,161,122,127,108,130,32          ; vmovdqu       %xmm5,0x20(%rdx,%r8,4)
+  DB  233,53,255,255,255                  ; jmpq          ae0 <_sk_store_bgra_hsw_8bit+0x40>
+  DB  144                                 ; nop
+  DB  89                                  ; pop           %rcx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,105,255                         ; ljmp          *-0x1(%rcx)
+  DB  255                                 ; (bad)
+  DB  255,97,255                          ; jmpq          *-0x1(%rcx)
+  DB  255                                 ; (bad)
+  DB  255,154,255,255,255,141             ; lcall         *-0x72000001(%rdx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  127,255                             ; jg            bc1 <_sk_store_bgra_hsw_8bit+0x121>
+  DB  255                                 ; (bad)
+  DB  255,113,255                         ; pushq         -0x1(%rcx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  185,255,255,255,178                 ; mov           $0xb2ffffff,%ecx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,170,255,255,255,162             ; ljmp          *-0x5d000001(%rdx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  237                                 ; in            (%dx),%eax
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,224                             ; jmpq          *%rax
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,210                             ; callq         *%rdx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,196                             ; inc           %esp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_load_a8_hsw_8bit
 _sk_load_a8_hsw_8bit LABEL PROC
@@ -38766,61 +39264,86 @@ _sk_load_a8_hsw_8bit LABEL PROC
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,28                              ; jne           47d <_sk_load_a8_hsw_8bit+0x39>
-  DB  196,162,121,48,4,2                  ; vpmovzxbw     (%rdx,%r8,1),%xmm0
-  DB  197,249,219,5,81,18,0,0             ; vpand         0x1251(%rip),%xmm0,%xmm0        # 16c0 <_sk_xor__hsw_8bit+0x3c5>
-  DB  196,226,125,51,192                  ; vpmovzxwd     %xmm0,%ymm0
+  DB  117,35                              ; jne           c28 <_sk_load_a8_hsw_8bit+0x40>
+  DB  196,161,122,111,4,2                 ; vmovdqu       (%rdx,%r8,1),%xmm0
+  DB  197,249,112,200,78                  ; vpshufd       $0x4e,%xmm0,%xmm1
+  DB  196,226,125,49,201                  ; vpmovzxbd     %xmm1,%ymm1
+  DB  196,226,125,49,192                  ; vpmovzxbd     %xmm0,%ymm0
   DB  197,253,114,240,24                  ; vpslld        $0x18,%ymm0,%ymm0
+  DB  197,245,114,241,24                  ; vpslld        $0x18,%ymm1,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  65,128,225,15                       ; and           $0xf,%r9b
   DB  197,249,239,192                     ; vpxor         %xmm0,%xmm0,%xmm0
   DB  65,254,201                          ; dec           %r9b
-  DB  65,128,249,6                        ; cmp           $0x6,%r9b
-  DB  119,217                             ; ja            467 <_sk_load_a8_hsw_8bit+0x23>
+  DB  65,128,249,14                       ; cmp           $0xe,%r9b
+  DB  119,210                             ; ja            c0b <_sk_load_a8_hsw_8bit+0x23>
   DB  65,15,182,193                       ; movzbl        %r9b,%eax
-  DB  72,141,13,119,0,0,0                 ; lea           0x77(%rip),%rcx        # 510 <_sk_load_a8_hsw_8bit+0xcc>
+  DB  72,141,13,192,0,0,0                 ; lea           0xc0(%rip),%rcx        # d04 <_sk_load_a8_hsw_8bit+0x11c>
   DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
   DB  72,1,200                            ; add           %rcx,%rax
   DB  255,224                             ; jmpq          *%rax
   DB  66,15,182,4,2                       ; movzbl        (%rdx,%r8,1),%eax
   DB  197,249,110,192                     ; vmovd         %eax,%xmm0
-  DB  235,186                             ; jmp           467 <_sk_load_a8_hsw_8bit+0x23>
-  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
+  DB  235,179                             ; jmp           c0b <_sk_load_a8_hsw_8bit+0x23>
   DB  197,249,239,192                     ; vpxor         %xmm0,%xmm0,%xmm0
-  DB  197,249,196,192,2                   ; vpinsrw       $0x2,%eax,%xmm0,%xmm0
+  DB  196,163,121,32,68,2,2,2             ; vpinsrb       $0x2,0x2(%rdx,%r8,1),%xmm0,%xmm0
   DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
-  DB  197,249,110,208                     ; vmovd         %eax,%xmm2
-  DB  196,226,121,48,210                  ; vpmovzxbw     %xmm2,%xmm2
-  DB  196,227,121,2,194,1                 ; vpblendd      $0x1,%xmm2,%xmm0,%xmm0
-  DB  235,149                             ; jmp           467 <_sk_load_a8_hsw_8bit+0x23>
-  DB  66,15,182,68,2,6                    ; movzbl        0x6(%rdx,%r8,1),%eax
+  DB  197,249,110,200                     ; vmovd         %eax,%xmm1
+  DB  196,227,121,14,193,1                ; vpblendw      $0x1,%xmm1,%xmm0,%xmm0
+  DB  235,150                             ; jmp           c0b <_sk_load_a8_hsw_8bit+0x23>
   DB  197,249,239,192                     ; vpxor         %xmm0,%xmm0,%xmm0
-  DB  197,249,196,192,6                   ; vpinsrw       $0x6,%eax,%xmm0,%xmm0
-  DB  66,15,182,68,2,5                    ; movzbl        0x5(%rdx,%r8,1),%eax
-  DB  197,249,196,192,5                   ; vpinsrw       $0x5,%eax,%xmm0,%xmm0
-  DB  66,15,182,68,2,4                    ; movzbl        0x4(%rdx,%r8,1),%eax
-  DB  197,249,196,192,4                   ; vpinsrw       $0x4,%eax,%xmm0,%xmm0
-  DB  196,161,121,110,20,2                ; vmovd         (%rdx,%r8,1),%xmm2
-  DB  196,226,121,48,210                  ; vpmovzxbw     %xmm2,%xmm2
-  DB  196,227,105,2,192,12                ; vpblendd      $0xc,%xmm0,%xmm2,%xmm0
-  DB  233,90,255,255,255                  ; jmpq          467 <_sk_load_a8_hsw_8bit+0x23>
-  DB  15,31,0                             ; nopl          (%rax)
-  DB  146                                 ; xchg          %eax,%edx
+  DB  196,163,121,32,68,2,6,6             ; vpinsrb       $0x6,0x6(%rdx,%r8,1),%xmm0,%xmm0
+  DB  196,163,121,32,68,2,5,5             ; vpinsrb       $0x5,0x5(%rdx,%r8,1),%xmm0,%xmm0
+  DB  196,163,121,32,68,2,4,4             ; vpinsrb       $0x4,0x4(%rdx,%r8,1),%xmm0,%xmm0
+  DB  196,161,121,110,12,2                ; vmovd         (%rdx,%r8,1),%xmm1
+  DB  196,227,121,2,193,1                 ; vpblendd      $0x1,%xmm1,%xmm0,%xmm0
+  DB  233,105,255,255,255                 ; jmpq          c0b <_sk_load_a8_hsw_8bit+0x23>
+  DB  197,249,239,192                     ; vpxor         %xmm0,%xmm0,%xmm0
+  DB  196,163,121,32,68,2,10,10           ; vpinsrb       $0xa,0xa(%rdx,%r8,1),%xmm0,%xmm0
+  DB  196,163,121,32,68,2,9,9             ; vpinsrb       $0x9,0x9(%rdx,%r8,1),%xmm0,%xmm0
+  DB  196,163,121,32,68,2,8,8             ; vpinsrb       $0x8,0x8(%rdx,%r8,1),%xmm0,%xmm0
+  DB  196,161,122,126,12,2                ; vmovq         (%rdx,%r8,1),%xmm1
+  DB  196,227,113,2,192,12                ; vpblendd      $0xc,%xmm0,%xmm1,%xmm0
+  DB  233,60,255,255,255                  ; jmpq          c0b <_sk_load_a8_hsw_8bit+0x23>
+  DB  197,249,239,192                     ; vpxor         %xmm0,%xmm0,%xmm0
+  DB  196,163,121,32,68,2,14,14           ; vpinsrb       $0xe,0xe(%rdx,%r8,1),%xmm0,%xmm0
+  DB  196,163,121,32,68,2,13,13           ; vpinsrb       $0xd,0xd(%rdx,%r8,1),%xmm0,%xmm0
+  DB  196,163,121,32,68,2,12,12           ; vpinsrb       $0xc,0xc(%rdx,%r8,1),%xmm0,%xmm0
+  DB  196,161,122,126,12,2                ; vmovq         (%rdx,%r8,1),%xmm1
+  DB  196,163,113,34,76,2,8,2             ; vpinsrd       $0x2,0x8(%rdx,%r8,1),%xmm1,%xmm1
+  DB  196,227,113,2,192,8                 ; vpblendd      $0x8,%xmm0,%xmm1,%xmm0
+  DB  233,7,255,255,255                   ; jmpq          c0b <_sk_load_a8_hsw_8bit+0x23>
+  DB  73,255                              ; rex.WB        (bad)
+  DB  255                                 ; (bad)
+  DB  255,96,255                          ; jmpq          *-0x1(%rax)
+  DB  255                                 ; (bad)
+  DB  255,84,255,255                      ; callq         *-0x1(%rdi,%rdi,8)
+  DB  255,141,255,255,255,133             ; decl          -0x7a000001(%rbp)
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
-  DB  255,172,255,255,255,157,255         ; ljmp          *-0x620001(%rdi,%rdi,8)
+  DB  255                                 ; (bad)
+  DB  125,255                             ; jge           d19 <_sk_load_a8_hsw_8bit+0x131>
+  DB  255                                 ; (bad)
+  DB  255,113,255                         ; pushq         -0x1(%rcx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  186,255,255,255,178                 ; mov           $0xb2ffffff,%edx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,170,255,255,255,158             ; ljmp          *-0x61000001(%rdx)
+  DB  255                                 ; (bad)
   DB  255                                 ; (bad)
   DB  255,231                             ; jmpq          *%rdi
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
-  DB  220,255                             ; fdivr         %st,%st(7)
+  DB  223,255                             ; (bad)
   DB  255                                 ; (bad)
-  DB  255,209                             ; callq         *%rcx
+  DB  255,215                             ; callq         *%rdi
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
-  DB  255,194                             ; inc           %edx
+  DB  255,203                             ; dec           %ebx
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
   DB  255                                 ; .byte         0xff
@@ -38835,61 +39358,86 @@ _sk_load_a8_dst_hsw_8bit LABEL PROC
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,28                              ; jne           565 <_sk_load_a8_dst_hsw_8bit+0x39>
-  DB  196,162,121,48,12,2                 ; vpmovzxbw     (%rdx,%r8,1),%xmm1
-  DB  197,241,219,13,121,17,0,0           ; vpand         0x1179(%rip),%xmm1,%xmm1        # 16d0 <_sk_xor__hsw_8bit+0x3d5>
-  DB  196,226,125,51,201                  ; vpmovzxwd     %xmm1,%ymm1
-  DB  197,245,114,241,24                  ; vpslld        $0x18,%ymm1,%ymm1
+  DB  117,35                              ; jne           d80 <_sk_load_a8_dst_hsw_8bit+0x40>
+  DB  196,161,122,111,20,2                ; vmovdqu       (%rdx,%r8,1),%xmm2
+  DB  197,249,112,218,78                  ; vpshufd       $0x4e,%xmm2,%xmm3
+  DB  196,226,125,49,219                  ; vpmovzxbd     %xmm3,%ymm3
+  DB  196,226,125,49,210                  ; vpmovzxbd     %xmm2,%ymm2
+  DB  197,237,114,242,24                  ; vpslld        $0x18,%ymm2,%ymm2
+  DB  197,229,114,243,24                  ; vpslld        $0x18,%ymm3,%ymm3
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,7                        ; and           $0x7,%r9b
-  DB  197,241,239,201                     ; vpxor         %xmm1,%xmm1,%xmm1
+  DB  65,128,225,15                       ; and           $0xf,%r9b
+  DB  197,233,239,210                     ; vpxor         %xmm2,%xmm2,%xmm2
   DB  65,254,201                          ; dec           %r9b
-  DB  65,128,249,6                        ; cmp           $0x6,%r9b
-  DB  119,217                             ; ja            54f <_sk_load_a8_dst_hsw_8bit+0x23>
+  DB  65,128,249,14                       ; cmp           $0xe,%r9b
+  DB  119,210                             ; ja            d63 <_sk_load_a8_dst_hsw_8bit+0x23>
   DB  65,15,182,193                       ; movzbl        %r9b,%eax
-  DB  72,141,13,119,0,0,0                 ; lea           0x77(%rip),%rcx        # 5f8 <_sk_load_a8_dst_hsw_8bit+0xcc>
+  DB  72,141,13,192,0,0,0                 ; lea           0xc0(%rip),%rcx        # e5c <_sk_load_a8_dst_hsw_8bit+0x11c>
   DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
   DB  72,1,200                            ; add           %rcx,%rax
   DB  255,224                             ; jmpq          *%rax
   DB  66,15,182,4,2                       ; movzbl        (%rdx,%r8,1),%eax
-  DB  197,249,110,200                     ; vmovd         %eax,%xmm1
-  DB  235,186                             ; jmp           54f <_sk_load_a8_dst_hsw_8bit+0x23>
-  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
-  DB  197,241,239,201                     ; vpxor         %xmm1,%xmm1,%xmm1
-  DB  197,241,196,200,2                   ; vpinsrw       $0x2,%eax,%xmm1,%xmm1
-  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
   DB  197,249,110,208                     ; vmovd         %eax,%xmm2
-  DB  196,226,121,48,210                  ; vpmovzxbw     %xmm2,%xmm2
-  DB  196,227,113,2,202,1                 ; vpblendd      $0x1,%xmm2,%xmm1,%xmm1
-  DB  235,149                             ; jmp           54f <_sk_load_a8_dst_hsw_8bit+0x23>
-  DB  66,15,182,68,2,6                    ; movzbl        0x6(%rdx,%r8,1),%eax
-  DB  197,241,239,201                     ; vpxor         %xmm1,%xmm1,%xmm1
-  DB  197,241,196,200,6                   ; vpinsrw       $0x6,%eax,%xmm1,%xmm1
-  DB  66,15,182,68,2,5                    ; movzbl        0x5(%rdx,%r8,1),%eax
-  DB  197,241,196,200,5                   ; vpinsrw       $0x5,%eax,%xmm1,%xmm1
-  DB  66,15,182,68,2,4                    ; movzbl        0x4(%rdx,%r8,1),%eax
-  DB  197,241,196,200,4                   ; vpinsrw       $0x4,%eax,%xmm1,%xmm1
-  DB  196,161,121,110,20,2                ; vmovd         (%rdx,%r8,1),%xmm2
-  DB  196,226,121,48,210                  ; vpmovzxbw     %xmm2,%xmm2
-  DB  196,227,105,2,201,12                ; vpblendd      $0xc,%xmm1,%xmm2,%xmm1
-  DB  233,90,255,255,255                  ; jmpq          54f <_sk_load_a8_dst_hsw_8bit+0x23>
-  DB  15,31,0                             ; nopl          (%rax)
-  DB  146                                 ; xchg          %eax,%edx
+  DB  235,179                             ; jmp           d63 <_sk_load_a8_dst_hsw_8bit+0x23>
+  DB  197,233,239,210                     ; vpxor         %xmm2,%xmm2,%xmm2
+  DB  196,163,105,32,84,2,2,2             ; vpinsrb       $0x2,0x2(%rdx,%r8,1),%xmm2,%xmm2
+  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
+  DB  197,249,110,216                     ; vmovd         %eax,%xmm3
+  DB  196,227,105,14,211,1                ; vpblendw      $0x1,%xmm3,%xmm2,%xmm2
+  DB  235,150                             ; jmp           d63 <_sk_load_a8_dst_hsw_8bit+0x23>
+  DB  197,233,239,210                     ; vpxor         %xmm2,%xmm2,%xmm2
+  DB  196,163,105,32,84,2,6,6             ; vpinsrb       $0x6,0x6(%rdx,%r8,1),%xmm2,%xmm2
+  DB  196,163,105,32,84,2,5,5             ; vpinsrb       $0x5,0x5(%rdx,%r8,1),%xmm2,%xmm2
+  DB  196,163,105,32,84,2,4,4             ; vpinsrb       $0x4,0x4(%rdx,%r8,1),%xmm2,%xmm2
+  DB  196,161,121,110,28,2                ; vmovd         (%rdx,%r8,1),%xmm3
+  DB  196,227,105,2,211,1                 ; vpblendd      $0x1,%xmm3,%xmm2,%xmm2
+  DB  233,105,255,255,255                 ; jmpq          d63 <_sk_load_a8_dst_hsw_8bit+0x23>
+  DB  197,233,239,210                     ; vpxor         %xmm2,%xmm2,%xmm2
+  DB  196,163,105,32,84,2,10,10           ; vpinsrb       $0xa,0xa(%rdx,%r8,1),%xmm2,%xmm2
+  DB  196,163,105,32,84,2,9,9             ; vpinsrb       $0x9,0x9(%rdx,%r8,1),%xmm2,%xmm2
+  DB  196,163,105,32,84,2,8,8             ; vpinsrb       $0x8,0x8(%rdx,%r8,1),%xmm2,%xmm2
+  DB  196,161,122,126,28,2                ; vmovq         (%rdx,%r8,1),%xmm3
+  DB  196,227,97,2,210,12                 ; vpblendd      $0xc,%xmm2,%xmm3,%xmm2
+  DB  233,60,255,255,255                  ; jmpq          d63 <_sk_load_a8_dst_hsw_8bit+0x23>
+  DB  197,233,239,210                     ; vpxor         %xmm2,%xmm2,%xmm2
+  DB  196,163,105,32,84,2,14,14           ; vpinsrb       $0xe,0xe(%rdx,%r8,1),%xmm2,%xmm2
+  DB  196,163,105,32,84,2,13,13           ; vpinsrb       $0xd,0xd(%rdx,%r8,1),%xmm2,%xmm2
+  DB  196,163,105,32,84,2,12,12           ; vpinsrb       $0xc,0xc(%rdx,%r8,1),%xmm2,%xmm2
+  DB  196,161,122,126,28,2                ; vmovq         (%rdx,%r8,1),%xmm3
+  DB  196,163,97,34,92,2,8,2              ; vpinsrd       $0x2,0x8(%rdx,%r8,1),%xmm3,%xmm3
+  DB  196,227,97,2,210,8                  ; vpblendd      $0x8,%xmm2,%xmm3,%xmm2
+  DB  233,7,255,255,255                   ; jmpq          d63 <_sk_load_a8_dst_hsw_8bit+0x23>
+  DB  73,255                              ; rex.WB        (bad)
+  DB  255                                 ; (bad)
+  DB  255,96,255                          ; jmpq          *-0x1(%rax)
+  DB  255                                 ; (bad)
+  DB  255,84,255,255                      ; callq         *-0x1(%rdi,%rdi,8)
+  DB  255,141,255,255,255,133             ; decl          -0x7a000001(%rbp)
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
-  DB  255,172,255,255,255,157,255         ; ljmp          *-0x620001(%rdi,%rdi,8)
+  DB  255                                 ; (bad)
+  DB  125,255                             ; jge           e71 <_sk_load_a8_dst_hsw_8bit+0x131>
+  DB  255                                 ; (bad)
+  DB  255,113,255                         ; pushq         -0x1(%rcx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  186,255,255,255,178                 ; mov           $0xb2ffffff,%edx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,170,255,255,255,158             ; ljmp          *-0x61000001(%rdx)
+  DB  255                                 ; (bad)
   DB  255                                 ; (bad)
   DB  255,231                             ; jmpq          *%rdi
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
-  DB  220,255                             ; fdivr         %st,%st(7)
+  DB  223,255                             ; (bad)
   DB  255                                 ; (bad)
-  DB  255,209                             ; callq         *%rcx
+  DB  255,215                             ; callq         *%rdi
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
-  DB  255,194                             ; inc           %edx
+  DB  255,203                             ; dec           %ebx
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
   DB  255                                 ; .byte         0xff
@@ -38903,51 +39451,80 @@ _sk_store_a8_hsw_8bit LABEL PROC
   DB  72,99,87,8                          ; movslq        0x8(%rdi),%rdx
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
-  DB  196,226,125,0,21,139,14,0,0         ; vpshufb       0xe8b(%rip),%ymm0,%ymm2        # 14c0 <_sk_xor__hsw_8bit+0x1c5>
-  DB  196,227,253,0,210,232               ; vpermq        $0xe8,%ymm2,%ymm2
+  DB  197,253,111,37,40,27,0,0            ; vmovdqa       0x1b28(%rip),%ymm4        # 29e0 <_sk_xor__hsw_8bit+0x28f>
+  DB  196,226,117,0,236                   ; vpshufb       %ymm4,%ymm1,%ymm5
+  DB  196,227,253,0,237,232               ; vpermq        $0xe8,%ymm5,%ymm5
+  DB  197,249,111,53,21,29,0,0            ; vmovdqa       0x1d15(%rip),%xmm6        # 2be0 <_sk_xor__hsw_8bit+0x48f>
+  DB  196,226,81,0,238                    ; vpshufb       %xmm6,%xmm5,%xmm5
+  DB  196,226,125,0,228                   ; vpshufb       %ymm4,%ymm0,%ymm4
+  DB  196,227,253,0,228,232               ; vpermq        $0xe8,%ymm4,%ymm4
+  DB  196,226,89,0,230                    ; vpshufb       %xmm6,%xmm4,%xmm4
+  DB  197,217,108,229                     ; vpunpcklqdq   %xmm5,%xmm4,%xmm4
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,19                              ; jne           653 <_sk_store_a8_hsw_8bit+0x3f>
-  DB  196,226,105,0,21,183,16,0,0         ; vpshufb       0x10b7(%rip),%xmm2,%xmm2        # 1700 <_sk_xor__hsw_8bit+0x405>
-  DB  196,161,121,214,20,2                ; vmovq         %xmm2,(%rdx,%r8,1)
+  DB  117,10                              ; jne           ef3 <_sk_store_a8_hsw_8bit+0x5b>
+  DB  196,161,122,127,36,2                ; vmovdqu       %xmm4,(%rdx,%r8,1)
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  65,128,225,15                       ; and           $0xf,%r9b
   DB  65,254,201                          ; dec           %r9b
-  DB  65,128,249,6                        ; cmp           $0x6,%r9b
-  DB  119,239                             ; ja            64f <_sk_store_a8_hsw_8bit+0x3b>
+  DB  65,128,249,14                       ; cmp           $0xe,%r9b
+  DB  119,239                             ; ja            eef <_sk_store_a8_hsw_8bit+0x57>
   DB  65,15,182,193                       ; movzbl        %r9b,%eax
-  DB  72,141,13,85,0,0,0                  ; lea           0x55(%rip),%rcx        # 6c0 <_sk_store_a8_hsw_8bit+0xac>
+  DB  72,141,13,137,0,0,0                 ; lea           0x89(%rip),%rcx        # f94 <_sk_store_a8_hsw_8bit+0xfc>
   DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
   DB  72,1,200                            ; add           %rcx,%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  196,163,121,20,20,2,0               ; vpextrb       $0x0,%xmm2,(%rdx,%r8,1)
-  DB  235,210                             ; jmp           64f <_sk_store_a8_hsw_8bit+0x3b>
-  DB  196,163,121,20,84,2,2,4             ; vpextrb       $0x4,%xmm2,0x2(%rdx,%r8,1)
-  DB  196,226,105,0,21,82,16,0,0          ; vpshufb       0x1052(%rip),%xmm2,%xmm2        # 16e0 <_sk_xor__hsw_8bit+0x3e5>
-  DB  196,163,121,21,20,2,0               ; vpextrw       $0x0,%xmm2,(%rdx,%r8,1)
-  DB  235,184                             ; jmp           64f <_sk_store_a8_hsw_8bit+0x3b>
-  DB  196,163,121,20,84,2,6,12            ; vpextrb       $0xc,%xmm2,0x6(%rdx,%r8,1)
-  DB  196,163,121,20,84,2,5,10            ; vpextrb       $0xa,%xmm2,0x5(%rdx,%r8,1)
-  DB  196,163,121,20,84,2,4,8             ; vpextrb       $0x8,%xmm2,0x4(%rdx,%r8,1)
-  DB  196,226,105,0,21,56,16,0,0          ; vpshufb       0x1038(%rip),%xmm2,%xmm2        # 16f0 <_sk_xor__hsw_8bit+0x3f5>
-  DB  196,161,121,126,20,2                ; vmovd         %xmm2,(%rdx,%r8,1)
-  DB  235,143                             ; jmp           64f <_sk_store_a8_hsw_8bit+0x3b>
-  DB  180,255                             ; mov           $0xff,%ah
+  DB  196,163,121,20,36,2,0               ; vpextrb       $0x0,%xmm4,(%rdx,%r8,1)
+  DB  235,210                             ; jmp           eef <_sk_store_a8_hsw_8bit+0x57>
+  DB  196,163,121,20,100,2,2,2            ; vpextrb       $0x2,%xmm4,0x2(%rdx,%r8,1)
+  DB  196,163,121,21,36,2,0               ; vpextrw       $0x0,%xmm4,(%rdx,%r8,1)
+  DB  235,193                             ; jmp           eef <_sk_store_a8_hsw_8bit+0x57>
+  DB  196,163,121,20,100,2,6,6            ; vpextrb       $0x6,%xmm4,0x6(%rdx,%r8,1)
+  DB  196,163,121,20,100,2,5,5            ; vpextrb       $0x5,%xmm4,0x5(%rdx,%r8,1)
+  DB  196,163,121,20,100,2,4,4            ; vpextrb       $0x4,%xmm4,0x4(%rdx,%r8,1)
+  DB  196,161,121,126,36,2                ; vmovd         %xmm4,(%rdx,%r8,1)
+  DB  235,161                             ; jmp           eef <_sk_store_a8_hsw_8bit+0x57>
+  DB  196,163,121,20,100,2,10,10          ; vpextrb       $0xa,%xmm4,0xa(%rdx,%r8,1)
+  DB  196,163,121,20,100,2,9,9            ; vpextrb       $0x9,%xmm4,0x9(%rdx,%r8,1)
+  DB  196,163,121,20,100,2,8,8            ; vpextrb       $0x8,%xmm4,0x8(%rdx,%r8,1)
+  DB  235,32                              ; jmp           f88 <_sk_store_a8_hsw_8bit+0xf0>
+  DB  196,163,121,20,100,2,14,14          ; vpextrb       $0xe,%xmm4,0xe(%rdx,%r8,1)
+  DB  196,163,121,20,100,2,13,13          ; vpextrb       $0xd,%xmm4,0xd(%rdx,%r8,1)
+  DB  196,163,121,20,100,2,12,12          ; vpextrb       $0xc,%xmm4,0xc(%rdx,%r8,1)
+  DB  196,163,121,22,100,2,8,2            ; vpextrd       $0x2,%xmm4,0x8(%rdx,%r8,1)
+  DB  196,161,121,214,36,2                ; vmovq         %xmm4,(%rdx,%r8,1)
+  DB  233,92,255,255,255                  ; jmpq          eef <_sk_store_a8_hsw_8bit+0x57>
+  DB  144                                 ; nop
+  DB  128,255,255                         ; cmp           $0xff,%bh
+  DB  255,145,255,255,255,137             ; callq         *-0x76000001(%rcx)
   DB  255                                 ; (bad)
-  DB  255,197                             ; inc           %ebp
+  DB  255                                 ; (bad)
+  DB  255,178,255,255,255,170             ; pushq         -0x55000001(%rdx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,162,255,255,255,154             ; jmpq          *-0x65000001(%rdx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,244                             ; push          %rsp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,202                             ; dec           %edx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,194                             ; inc           %edx
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
-  DB  189,255,255,255,239                 ; mov           $0xefffffff,%ebp
+  DB  186,255,255,255,236                 ; mov           $0xecffffff,%edx
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
-  DB  255,231                             ; jmpq          *%rdi
+  DB  255,228                             ; jmpq          *%rsp
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
-  DB  223,255                             ; (bad)
+  DB  220,255                             ; fdivr         %st,%st(7)
   DB  255                                 ; (bad)
-  DB  255,215                             ; callq         *%rdi
+  DB  255,212                             ; callq         *%rsp
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
   DB  255                                 ; .byte         0xff
@@ -38962,63 +39539,91 @@ _sk_load_g8_hsw_8bit LABEL PROC
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,50                              ; jne           72b <_sk_load_g8_hsw_8bit+0x4f>
-  DB  196,162,121,48,4,2                  ; vpmovzxbw     (%rdx,%r8,1),%xmm0
-  DB  197,249,219,5,9,16,0,0              ; vpand         0x1009(%rip),%xmm0,%xmm0        # 1710 <_sk_xor__hsw_8bit+0x415>
-  DB  196,226,125,51,192                  ; vpmovzxwd     %xmm0,%ymm0
-  DB  196,226,125,88,21,167,12,0,0        ; vpbroadcastd  0xca7(%rip),%ymm2        # 13bc <_sk_xor__hsw_8bit+0xc1>
-  DB  196,226,125,64,194                  ; vpmulld       %ymm2,%ymm0,%ymm0
-  DB  196,226,125,88,21,157,12,0,0        ; vpbroadcastd  0xc9d(%rip),%ymm2        # 13c0 <_sk_xor__hsw_8bit+0xc5>
-  DB  197,253,235,194                     ; vpor          %ymm2,%ymm0,%ymm0
+  DB  117,61                              ; jne           102a <_sk_load_g8_hsw_8bit+0x5a>
+  DB  196,161,122,111,4,2                 ; vmovdqu       (%rdx,%r8,1),%xmm0
+  DB  196,226,125,49,200                  ; vpmovzxbd     %xmm0,%ymm1
+  DB  197,249,112,192,78                  ; vpshufd       $0x4e,%xmm0,%xmm0
+  DB  196,226,125,49,192                  ; vpmovzxbd     %xmm0,%ymm0
+  DB  196,226,125,88,37,189,24,0,0        ; vpbroadcastd  0x18bd(%rip),%ymm4        # 28c8 <_sk_xor__hsw_8bit+0x177>
+  DB  196,226,125,64,236                  ; vpmulld       %ymm4,%ymm0,%ymm5
+  DB  196,226,117,64,196                  ; vpmulld       %ymm4,%ymm1,%ymm0
+  DB  196,226,125,88,13,174,24,0,0        ; vpbroadcastd  0x18ae(%rip),%ymm1        # 28cc <_sk_xor__hsw_8bit+0x17b>
+  DB  197,253,235,193                     ; vpor          %ymm1,%ymm0,%ymm0
+  DB  197,213,235,201                     ; vpor          %ymm1,%ymm5,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  65,128,225,15                       ; and           $0xf,%r9b
   DB  197,249,239,192                     ; vpxor         %xmm0,%xmm0,%xmm0
   DB  65,254,201                          ; dec           %r9b
-  DB  65,128,249,6                        ; cmp           $0x6,%r9b
-  DB  119,195                             ; ja            6ff <_sk_load_g8_hsw_8bit+0x23>
+  DB  65,128,249,14                       ; cmp           $0xe,%r9b
+  DB  119,184                             ; ja            ff3 <_sk_load_g8_hsw_8bit+0x23>
   DB  65,15,182,193                       ; movzbl        %r9b,%eax
-  DB  72,141,13,121,0,0,0                 ; lea           0x79(%rip),%rcx        # 7c0 <_sk_load_g8_hsw_8bit+0xe4>
+  DB  72,141,13,198,0,0,0                 ; lea           0xc6(%rip),%rcx        # 110c <_sk_load_g8_hsw_8bit+0x13c>
   DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
   DB  72,1,200                            ; add           %rcx,%rax
   DB  255,224                             ; jmpq          *%rax
   DB  66,15,182,4,2                       ; movzbl        (%rdx,%r8,1),%eax
   DB  197,249,110,192                     ; vmovd         %eax,%xmm0
-  DB  235,164                             ; jmp           6ff <_sk_load_g8_hsw_8bit+0x23>
-  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
+  DB  235,153                             ; jmp           ff3 <_sk_load_g8_hsw_8bit+0x23>
   DB  197,249,239,192                     ; vpxor         %xmm0,%xmm0,%xmm0
-  DB  197,249,196,192,2                   ; vpinsrw       $0x2,%eax,%xmm0,%xmm0
+  DB  196,163,121,32,68,2,2,2             ; vpinsrb       $0x2,0x2(%rdx,%r8,1),%xmm0,%xmm0
   DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
-  DB  197,249,110,208                     ; vmovd         %eax,%xmm2
-  DB  196,226,121,48,210                  ; vpmovzxbw     %xmm2,%xmm2
-  DB  196,227,121,2,194,1                 ; vpblendd      $0x1,%xmm2,%xmm0,%xmm0
-  DB  233,124,255,255,255                 ; jmpq          6ff <_sk_load_g8_hsw_8bit+0x23>
-  DB  66,15,182,68,2,6                    ; movzbl        0x6(%rdx,%r8,1),%eax
+  DB  197,249,110,200                     ; vmovd         %eax,%xmm1
+  DB  196,227,121,14,193,1                ; vpblendw      $0x1,%xmm1,%xmm0,%xmm0
+  DB  233,121,255,255,255                 ; jmpq          ff3 <_sk_load_g8_hsw_8bit+0x23>
   DB  197,249,239,192                     ; vpxor         %xmm0,%xmm0,%xmm0
-  DB  197,249,196,192,6                   ; vpinsrw       $0x6,%eax,%xmm0,%xmm0
-  DB  66,15,182,68,2,5                    ; movzbl        0x5(%rdx,%r8,1),%eax
-  DB  197,249,196,192,5                   ; vpinsrw       $0x5,%eax,%xmm0,%xmm0
-  DB  66,15,182,68,2,4                    ; movzbl        0x4(%rdx,%r8,1),%eax
-  DB  197,249,196,192,4                   ; vpinsrw       $0x4,%eax,%xmm0,%xmm0
-  DB  196,161,121,110,20,2                ; vmovd         (%rdx,%r8,1),%xmm2
-  DB  196,226,121,48,210                  ; vpmovzxbw     %xmm2,%xmm2
-  DB  196,227,105,2,192,12                ; vpblendd      $0xc,%xmm0,%xmm2,%xmm0
-  DB  233,65,255,255,255                  ; jmpq          6ff <_sk_load_g8_hsw_8bit+0x23>
-  DB  102,144                             ; xchg          %ax,%ax
-  DB  144                                 ; nop
+  DB  196,163,121,32,68,2,6,6             ; vpinsrb       $0x6,0x6(%rdx,%r8,1),%xmm0,%xmm0
+  DB  196,163,121,32,68,2,5,5             ; vpinsrb       $0x5,0x5(%rdx,%r8,1),%xmm0,%xmm0
+  DB  196,163,121,32,68,2,4,4             ; vpinsrb       $0x4,0x4(%rdx,%r8,1),%xmm0,%xmm0
+  DB  196,161,121,110,12,2                ; vmovd         (%rdx,%r8,1),%xmm1
+  DB  196,227,121,2,193,1                 ; vpblendd      $0x1,%xmm1,%xmm0,%xmm0
+  DB  233,76,255,255,255                  ; jmpq          ff3 <_sk_load_g8_hsw_8bit+0x23>
+  DB  197,249,239,192                     ; vpxor         %xmm0,%xmm0,%xmm0
+  DB  196,163,121,32,68,2,10,10           ; vpinsrb       $0xa,0xa(%rdx,%r8,1),%xmm0,%xmm0
+  DB  196,163,121,32,68,2,9,9             ; vpinsrb       $0x9,0x9(%rdx,%r8,1),%xmm0,%xmm0
+  DB  196,163,121,32,68,2,8,8             ; vpinsrb       $0x8,0x8(%rdx,%r8,1),%xmm0,%xmm0
+  DB  196,161,122,126,12,2                ; vmovq         (%rdx,%r8,1),%xmm1
+  DB  196,227,113,2,192,12                ; vpblendd      $0xc,%xmm0,%xmm1,%xmm0
+  DB  233,31,255,255,255                  ; jmpq          ff3 <_sk_load_g8_hsw_8bit+0x23>
+  DB  197,249,239,192                     ; vpxor         %xmm0,%xmm0,%xmm0
+  DB  196,163,121,32,68,2,14,14           ; vpinsrb       $0xe,0xe(%rdx,%r8,1),%xmm0,%xmm0
+  DB  196,163,121,32,68,2,13,13           ; vpinsrb       $0xd,0xd(%rdx,%r8,1),%xmm0,%xmm0
+  DB  196,163,121,32,68,2,12,12           ; vpinsrb       $0xc,0xc(%rdx,%r8,1),%xmm0,%xmm0
+  DB  196,161,122,126,12,2                ; vmovq         (%rdx,%r8,1),%xmm1
+  DB  196,163,113,34,76,2,8,2             ; vpinsrd       $0x2,0x8(%rdx,%r8,1),%xmm1,%xmm1
+  DB  196,227,113,2,192,8                 ; vpblendd      $0x8,%xmm0,%xmm1,%xmm0
+  DB  233,234,254,255,255                 ; jmpq          ff3 <_sk_load_g8_hsw_8bit+0x23>
+  DB  15,31,0                             ; nopl          (%rax)
+  DB  67,255                              ; rex.XB        (bad)
+  DB  255                                 ; (bad)
+  DB  255,90,255                          ; lcall         *-0x1(%rdx)
+  DB  255                                 ; (bad)
+  DB  255,78,255                          ; decl          -0x1(%rsi)
+  DB  255                                 ; (bad)
+  DB  255,138,255,255,255,130             ; decl          -0x7d000001(%rdx)
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
-  DB  255,170,255,255,255,155             ; ljmp          *-0x64000001(%rdx)
+  DB  255                                 ; (bad)
+  DB  122,255                             ; jp            1121 <_sk_load_g8_hsw_8bit+0x151>
+  DB  255                                 ; (bad)
+  DB  255,110,255                         ; ljmp          *-0x1(%rsi)
+  DB  255                                 ; (bad)
+  DB  255,183,255,255,255,175             ; pushq         -0x50000001(%rdi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,167,255,255,255,155             ; jmpq          *-0x64000001(%rdi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,228                             ; jmpq          *%rsp
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
-  DB  232,255,255,255,221                 ; callq         ffffffffde0007d0 <_sk_xor__hsw_8bit+0xffffffffddfff4d5>
+  DB  220,255                             ; fdivr         %st,%st(7)
+  DB  255                                 ; (bad)
+  DB  255,212                             ; callq         *%rsp
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
-  DB  255,210                             ; callq         *%rdx
-  DB  255                                 ; (bad)
-  DB  255                                 ; (bad)
-  DB  255,195                             ; inc           %ebx
+  DB  255,200                             ; dec           %eax
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
   DB  255                                 ; .byte         0xff
@@ -39033,63 +39638,91 @@ _sk_load_g8_dst_hsw_8bit LABEL PROC
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,50                              ; jne           82b <_sk_load_g8_dst_hsw_8bit+0x4f>
-  DB  196,162,121,48,12,2                 ; vpmovzxbw     (%rdx,%r8,1),%xmm1
-  DB  197,241,219,13,25,15,0,0            ; vpand         0xf19(%rip),%xmm1,%xmm1        # 1720 <_sk_xor__hsw_8bit+0x425>
-  DB  196,226,125,51,201                  ; vpmovzxwd     %xmm1,%ymm1
-  DB  196,226,125,88,21,175,11,0,0        ; vpbroadcastd  0xbaf(%rip),%ymm2        # 13c4 <_sk_xor__hsw_8bit+0xc9>
-  DB  196,226,117,64,202                  ; vpmulld       %ymm2,%ymm1,%ymm1
-  DB  196,226,125,88,21,165,11,0,0        ; vpbroadcastd  0xba5(%rip),%ymm2        # 13c8 <_sk_xor__hsw_8bit+0xcd>
-  DB  197,245,235,202                     ; vpor          %ymm2,%ymm1,%ymm1
+  DB  117,61                              ; jne           11a2 <_sk_load_g8_dst_hsw_8bit+0x5a>
+  DB  196,161,122,111,20,2                ; vmovdqu       (%rdx,%r8,1),%xmm2
+  DB  196,226,125,49,218                  ; vpmovzxbd     %xmm2,%ymm3
+  DB  197,249,112,210,78                  ; vpshufd       $0x4e,%xmm2,%xmm2
+  DB  196,226,125,49,210                  ; vpmovzxbd     %xmm2,%ymm2
+  DB  196,226,125,88,37,77,23,0,0         ; vpbroadcastd  0x174d(%rip),%ymm4        # 28d0 <_sk_xor__hsw_8bit+0x17f>
+  DB  196,226,109,64,236                  ; vpmulld       %ymm4,%ymm2,%ymm5
+  DB  196,226,101,64,212                  ; vpmulld       %ymm4,%ymm3,%ymm2
+  DB  196,226,125,88,29,62,23,0,0         ; vpbroadcastd  0x173e(%rip),%ymm3        # 28d4 <_sk_xor__hsw_8bit+0x183>
+  DB  197,237,235,211                     ; vpor          %ymm3,%ymm2,%ymm2
+  DB  197,213,235,219                     ; vpor          %ymm3,%ymm5,%ymm3
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,7                        ; and           $0x7,%r9b
-  DB  197,241,239,201                     ; vpxor         %xmm1,%xmm1,%xmm1
+  DB  65,128,225,15                       ; and           $0xf,%r9b
+  DB  197,233,239,210                     ; vpxor         %xmm2,%xmm2,%xmm2
   DB  65,254,201                          ; dec           %r9b
-  DB  65,128,249,6                        ; cmp           $0x6,%r9b
-  DB  119,195                             ; ja            7ff <_sk_load_g8_dst_hsw_8bit+0x23>
+  DB  65,128,249,14                       ; cmp           $0xe,%r9b
+  DB  119,184                             ; ja            116b <_sk_load_g8_dst_hsw_8bit+0x23>
   DB  65,15,182,193                       ; movzbl        %r9b,%eax
-  DB  72,141,13,121,0,0,0                 ; lea           0x79(%rip),%rcx        # 8c0 <_sk_load_g8_dst_hsw_8bit+0xe4>
+  DB  72,141,13,198,0,0,0                 ; lea           0xc6(%rip),%rcx        # 1284 <_sk_load_g8_dst_hsw_8bit+0x13c>
   DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
   DB  72,1,200                            ; add           %rcx,%rax
   DB  255,224                             ; jmpq          *%rax
   DB  66,15,182,4,2                       ; movzbl        (%rdx,%r8,1),%eax
-  DB  197,249,110,200                     ; vmovd         %eax,%xmm1
-  DB  235,164                             ; jmp           7ff <_sk_load_g8_dst_hsw_8bit+0x23>
-  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
-  DB  197,241,239,201                     ; vpxor         %xmm1,%xmm1,%xmm1
-  DB  197,241,196,200,2                   ; vpinsrw       $0x2,%eax,%xmm1,%xmm1
-  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
   DB  197,249,110,208                     ; vmovd         %eax,%xmm2
-  DB  196,226,121,48,210                  ; vpmovzxbw     %xmm2,%xmm2
-  DB  196,227,113,2,202,1                 ; vpblendd      $0x1,%xmm2,%xmm1,%xmm1
-  DB  233,124,255,255,255                 ; jmpq          7ff <_sk_load_g8_dst_hsw_8bit+0x23>
-  DB  66,15,182,68,2,6                    ; movzbl        0x6(%rdx,%r8,1),%eax
-  DB  197,241,239,201                     ; vpxor         %xmm1,%xmm1,%xmm1
-  DB  197,241,196,200,6                   ; vpinsrw       $0x6,%eax,%xmm1,%xmm1
-  DB  66,15,182,68,2,5                    ; movzbl        0x5(%rdx,%r8,1),%eax
-  DB  197,241,196,200,5                   ; vpinsrw       $0x5,%eax,%xmm1,%xmm1
-  DB  66,15,182,68,2,4                    ; movzbl        0x4(%rdx,%r8,1),%eax
-  DB  197,241,196,200,4                   ; vpinsrw       $0x4,%eax,%xmm1,%xmm1
-  DB  196,161,121,110,20,2                ; vmovd         (%rdx,%r8,1),%xmm2
-  DB  196,226,121,48,210                  ; vpmovzxbw     %xmm2,%xmm2
-  DB  196,227,105,2,201,12                ; vpblendd      $0xc,%xmm1,%xmm2,%xmm1
-  DB  233,65,255,255,255                  ; jmpq          7ff <_sk_load_g8_dst_hsw_8bit+0x23>
-  DB  102,144                             ; xchg          %ax,%ax
-  DB  144                                 ; nop
+  DB  235,153                             ; jmp           116b <_sk_load_g8_dst_hsw_8bit+0x23>
+  DB  197,233,239,210                     ; vpxor         %xmm2,%xmm2,%xmm2
+  DB  196,163,105,32,84,2,2,2             ; vpinsrb       $0x2,0x2(%rdx,%r8,1),%xmm2,%xmm2
+  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
+  DB  197,249,110,216                     ; vmovd         %eax,%xmm3
+  DB  196,227,105,14,211,1                ; vpblendw      $0x1,%xmm3,%xmm2,%xmm2
+  DB  233,121,255,255,255                 ; jmpq          116b <_sk_load_g8_dst_hsw_8bit+0x23>
+  DB  197,233,239,210                     ; vpxor         %xmm2,%xmm2,%xmm2
+  DB  196,163,105,32,84,2,6,6             ; vpinsrb       $0x6,0x6(%rdx,%r8,1),%xmm2,%xmm2
+  DB  196,163,105,32,84,2,5,5             ; vpinsrb       $0x5,0x5(%rdx,%r8,1),%xmm2,%xmm2
+  DB  196,163,105,32,84,2,4,4             ; vpinsrb       $0x4,0x4(%rdx,%r8,1),%xmm2,%xmm2
+  DB  196,161,121,110,28,2                ; vmovd         (%rdx,%r8,1),%xmm3
+  DB  196,227,105,2,211,1                 ; vpblendd      $0x1,%xmm3,%xmm2,%xmm2
+  DB  233,76,255,255,255                  ; jmpq          116b <_sk_load_g8_dst_hsw_8bit+0x23>
+  DB  197,233,239,210                     ; vpxor         %xmm2,%xmm2,%xmm2
+  DB  196,163,105,32,84,2,10,10           ; vpinsrb       $0xa,0xa(%rdx,%r8,1),%xmm2,%xmm2
+  DB  196,163,105,32,84,2,9,9             ; vpinsrb       $0x9,0x9(%rdx,%r8,1),%xmm2,%xmm2
+  DB  196,163,105,32,84,2,8,8             ; vpinsrb       $0x8,0x8(%rdx,%r8,1),%xmm2,%xmm2
+  DB  196,161,122,126,28,2                ; vmovq         (%rdx,%r8,1),%xmm3
+  DB  196,227,97,2,210,12                 ; vpblendd      $0xc,%xmm2,%xmm3,%xmm2
+  DB  233,31,255,255,255                  ; jmpq          116b <_sk_load_g8_dst_hsw_8bit+0x23>
+  DB  197,233,239,210                     ; vpxor         %xmm2,%xmm2,%xmm2
+  DB  196,163,105,32,84,2,14,14           ; vpinsrb       $0xe,0xe(%rdx,%r8,1),%xmm2,%xmm2
+  DB  196,163,105,32,84,2,13,13           ; vpinsrb       $0xd,0xd(%rdx,%r8,1),%xmm2,%xmm2
+  DB  196,163,105,32,84,2,12,12           ; vpinsrb       $0xc,0xc(%rdx,%r8,1),%xmm2,%xmm2
+  DB  196,161,122,126,28,2                ; vmovq         (%rdx,%r8,1),%xmm3
+  DB  196,163,97,34,92,2,8,2              ; vpinsrd       $0x2,0x8(%rdx,%r8,1),%xmm3,%xmm3
+  DB  196,227,97,2,210,8                  ; vpblendd      $0x8,%xmm2,%xmm3,%xmm2
+  DB  233,234,254,255,255                 ; jmpq          116b <_sk_load_g8_dst_hsw_8bit+0x23>
+  DB  15,31,0                             ; nopl          (%rax)
+  DB  67,255                              ; rex.XB        (bad)
+  DB  255                                 ; (bad)
+  DB  255,90,255                          ; lcall         *-0x1(%rdx)
+  DB  255                                 ; (bad)
+  DB  255,78,255                          ; decl          -0x1(%rsi)
+  DB  255                                 ; (bad)
+  DB  255,138,255,255,255,130             ; decl          -0x7d000001(%rdx)
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
-  DB  255,170,255,255,255,155             ; ljmp          *-0x64000001(%rdx)
+  DB  255                                 ; (bad)
+  DB  122,255                             ; jp            1299 <_sk_load_g8_dst_hsw_8bit+0x151>
+  DB  255                                 ; (bad)
+  DB  255,110,255                         ; ljmp          *-0x1(%rsi)
+  DB  255                                 ; (bad)
+  DB  255,183,255,255,255,175             ; pushq         -0x50000001(%rdi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,167,255,255,255,155             ; jmpq          *-0x64000001(%rdi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,228                             ; jmpq          *%rsp
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
-  DB  232,255,255,255,221                 ; callq         ffffffffde0008d0 <_sk_xor__hsw_8bit+0xffffffffddfff5d5>
+  DB  220,255                             ; fdivr         %st,%st(7)
+  DB  255                                 ; (bad)
+  DB  255,212                             ; callq         *%rsp
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
-  DB  255,210                             ; callq         *%rdx
-  DB  255                                 ; (bad)
-  DB  255                                 ; (bad)
-  DB  255,195                             ; inc           %ebx
+  DB  255,200                             ; dec           %eax
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
   DB  255                                 ; .byte         0xff
@@ -39099,78 +39732,250 @@ _sk_srcover_rgba_8888_hsw_8bit LABEL PROC
   DB  76,99,15                            ; movslq        (%rdi),%r9
   DB  76,139,71,16                        ; mov           0x10(%rdi),%r8
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  72,99,80,8                          ; movslq        0x8(%rax),%rdx
-  DB  72,99,79,8                          ; movslq        0x8(%rdi),%rcx
-  DB  72,15,175,202                       ; imul          %rdx,%rcx
-  DB  72,193,225,2                        ; shl           $0x2,%rcx
-  DB  72,3,8                              ; add           (%rax),%rcx
-  DB  74,141,4,137                        ; lea           (%rcx,%r9,4),%rax
+  DB  72,99,72,8                          ; movslq        0x8(%rax),%rcx
+  DB  72,99,87,8                          ; movslq        0x8(%rdi),%rdx
+  DB  72,15,175,209                       ; imul          %rcx,%rdx
+  DB  72,193,226,2                        ; shl           $0x2,%rdx
+  DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,192                          ; test          %r8,%r8
-  DB  117,108                             ; jne           96d <_sk_srcover_rgba_8888_hsw_8bit+0x91>
-  DB  197,254,111,16                      ; vmovdqu       (%rax),%ymm2
-  DB  196,226,125,0,29,210,11,0,0         ; vpshufb       0xbd2(%rip),%ymm0,%ymm3        # 14e0 <_sk_xor__hsw_8bit+0x1e5>
-  DB  196,226,125,48,226                  ; vpmovzxbw     %xmm2,%ymm4
-  DB  196,227,125,57,213,1                ; vextracti128  $0x1,%ymm2,%xmm5
+  DB  15,133,222,0,0,0                    ; jne           13c3 <_sk_srcover_rgba_8888_hsw_8bit+0x103>
+  DB  196,33,126,111,76,138,32            ; vmovdqu       0x20(%rdx,%r9,4),%ymm9
+  DB  196,33,126,111,28,138               ; vmovdqu       (%rdx,%r9,4),%ymm11
+  DB  197,253,111,53,6,23,0,0             ; vmovdqa       0x1706(%rip),%ymm6        # 2a00 <_sk_xor__hsw_8bit+0x2af>
+  DB  196,226,117,0,254                   ; vpshufb       %ymm6,%ymm1,%ymm7
+  DB  196,226,125,0,246                   ; vpshufb       %ymm6,%ymm0,%ymm6
+  DB  196,66,125,48,195                   ; vpmovzxbw     %xmm11,%ymm8
+  DB  196,99,125,57,220,1                 ; vextracti128  $0x1,%ymm11,%xmm4
+  DB  196,226,125,48,228                  ; vpmovzxbw     %xmm4,%ymm4
+  DB  196,66,125,48,209                   ; vpmovzxbw     %xmm9,%ymm10
+  DB  196,99,125,57,205,1                 ; vextracti128  $0x1,%ymm9,%xmm5
   DB  196,226,125,48,237                  ; vpmovzxbw     %xmm5,%ymm5
-  DB  196,226,125,48,243                  ; vpmovzxbw     %xmm3,%ymm6
-  DB  196,227,125,57,219,1                ; vextracti128  $0x1,%ymm3,%xmm3
-  DB  196,226,125,48,219                  ; vpmovzxbw     %xmm3,%ymm3
-  DB  197,213,213,219                     ; vpmullw       %ymm3,%ymm5,%ymm3
+  DB  196,98,125,48,230                   ; vpmovzxbw     %xmm6,%ymm12
+  DB  196,227,125,57,246,1                ; vextracti128  $0x1,%ymm6,%xmm6
+  DB  196,226,125,48,246                  ; vpmovzxbw     %xmm6,%ymm6
+  DB  196,98,125,48,239                   ; vpmovzxbw     %xmm7,%ymm13
+  DB  196,227,125,57,255,1                ; vextracti128  $0x1,%ymm7,%xmm7
+  DB  196,226,125,48,255                  ; vpmovzxbw     %xmm7,%ymm7
+  DB  197,213,213,255                     ; vpmullw       %ymm7,%ymm5,%ymm7
+  DB  196,65,45,213,237                   ; vpmullw       %ymm13,%ymm10,%ymm13
   DB  197,221,213,246                     ; vpmullw       %ymm6,%ymm4,%ymm6
+  DB  196,65,61,213,228                   ; vpmullw       %ymm12,%ymm8,%ymm12
+  DB  196,65,29,253,192                   ; vpaddw        %ymm8,%ymm12,%ymm8
   DB  197,205,253,228                     ; vpaddw        %ymm4,%ymm6,%ymm4
-  DB  197,229,253,221                     ; vpaddw        %ymm5,%ymm3,%ymm3
-  DB  197,229,113,211,8                   ; vpsrlw        $0x8,%ymm3,%ymm3
+  DB  196,193,21,253,242                  ; vpaddw        %ymm10,%ymm13,%ymm6
+  DB  197,197,253,237                     ; vpaddw        %ymm5,%ymm7,%ymm5
+  DB  197,213,113,213,8                   ; vpsrlw        $0x8,%ymm5,%ymm5
+  DB  197,205,113,214,8                   ; vpsrlw        $0x8,%ymm6,%ymm6
   DB  197,221,113,212,8                   ; vpsrlw        $0x8,%ymm4,%ymm4
-  DB  196,227,93,56,235,1                 ; vinserti128   $0x1,%xmm3,%ymm4,%ymm5
-  DB  196,227,93,70,219,49                ; vperm2i128    $0x31,%ymm3,%ymm4,%ymm3
-  DB  197,213,103,219                     ; vpackuswb     %ymm3,%ymm5,%ymm3
-  DB  197,237,248,211                     ; vpsubb        %ymm3,%ymm2,%ymm2
-  DB  197,237,252,208                     ; vpaddb        %ymm0,%ymm2,%ymm2
+  DB  196,193,69,113,208,8                ; vpsrlw        $0x8,%ymm8,%ymm7
+  DB  196,99,69,56,196,1                  ; vinserti128   $0x1,%xmm4,%ymm7,%ymm8
+  DB  196,227,69,70,228,49                ; vperm2i128    $0x31,%ymm4,%ymm7,%ymm4
+  DB  197,189,103,228                     ; vpackuswb     %ymm4,%ymm8,%ymm4
+  DB  196,227,77,56,253,1                 ; vinserti128   $0x1,%xmm5,%ymm6,%ymm7
+  DB  196,227,77,70,237,49                ; vperm2i128    $0x31,%ymm5,%ymm6,%ymm5
+  DB  197,197,103,237                     ; vpackuswb     %ymm5,%ymm7,%ymm5
+  DB  197,181,248,237                     ; vpsubb        %ymm5,%ymm9,%ymm5
+  DB  197,165,248,228                     ; vpsubb        %ymm4,%ymm11,%ymm4
+  DB  197,221,252,224                     ; vpaddb        %ymm0,%ymm4,%ymm4
+  DB  197,213,252,233                     ; vpaddb        %ymm1,%ymm5,%ymm5
   DB  77,133,192                          ; test          %r8,%r8
-  DB  117,49                              ; jne           996 <_sk_srcover_rgba_8888_hsw_8bit+0xba>
-  DB  197,254,127,16                      ; vmovdqu       %ymm2,(%rax)
+  DB  117,72                              ; jne           13fa <_sk_srcover_rgba_8888_hsw_8bit+0x13a>
+  DB  196,161,126,127,36,138              ; vmovdqu       %ymm4,(%rdx,%r9,4)
+  DB  196,161,126,127,108,138,32          ; vmovdqu       %ymm5,0x20(%rdx,%r9,4)
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  185,8,0,0,0                         ; mov           $0x8,%ecx
-  DB  68,41,193                           ; sub           %r8d,%ecx
-  DB  192,225,3                           ; shl           $0x3,%cl
-  DB  72,199,194,255,255,255,255          ; mov           $0xffffffffffffffff,%rdx
-  DB  72,211,234                          ; shr           %cl,%rdx
-  DB  196,225,249,110,210                 ; vmovq         %rdx,%xmm2
-  DB  196,226,125,33,210                  ; vpmovsxbd     %xmm2,%ymm2
-  DB  196,226,109,140,16                  ; vpmaskmovd    (%rax),%ymm2,%ymm2
-  DB  233,111,255,255,255                 ; jmpq          905 <_sk_srcover_rgba_8888_hsw_8bit+0x29>
-  DB  185,8,0,0,0                         ; mov           $0x8,%ecx
-  DB  68,41,193                           ; sub           %r8d,%ecx
-  DB  192,225,3                           ; shl           $0x3,%cl
-  DB  72,199,194,255,255,255,255          ; mov           $0xffffffffffffffff,%rdx
-  DB  72,211,234                          ; shr           %cl,%rdx
-  DB  196,225,249,110,218                 ; vmovq         %rdx,%xmm3
-  DB  196,226,125,33,219                  ; vpmovsxbd     %xmm3,%ymm3
-  DB  196,226,101,142,16                  ; vpmaskmovd    %ymm2,%ymm3,(%rax)
-  DB  235,173                             ; jmp           969 <_sk_srcover_rgba_8888_hsw_8bit+0x8d>
+  DB  68,137,192                          ; mov           %r8d,%eax
+  DB  36,15                               ; and           $0xf,%al
+  DB  196,65,53,239,201                   ; vpxor         %ymm9,%ymm9,%ymm9
+  DB  196,65,37,239,219                   ; vpxor         %ymm11,%ymm11,%ymm11
+  DB  254,200                             ; dec           %al
+  DB  60,14                               ; cmp           $0xe,%al
+  DB  15,135,22,255,255,255               ; ja            12f2 <_sk_srcover_rgba_8888_hsw_8bit+0x32>
+  DB  15,182,192                          ; movzbl        %al,%eax
+  DB  72,141,13,234,1,0,0                 ; lea           0x1ea(%rip),%rcx        # 15d0 <_sk_srcover_rgba_8888_hsw_8bit+0x310>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  196,33,121,110,28,138               ; vmovd         (%rdx,%r9,4),%xmm11
+  DB  233,248,254,255,255                 ; jmpq          12f2 <_sk_srcover_rgba_8888_hsw_8bit+0x32>
+  DB  65,128,224,15                       ; and           $0xf,%r8b
+  DB  65,254,200                          ; dec           %r8b
+  DB  65,128,248,14                       ; cmp           $0xe,%r8b
+  DB  119,184                             ; ja            13bf <_sk_srcover_rgba_8888_hsw_8bit+0xff>
+  DB  65,15,182,192                       ; movzbl        %r8b,%eax
+  DB  72,141,13,250,1,0,0                 ; lea           0x1fa(%rip),%rcx        # 160c <_sk_srcover_rgba_8888_hsw_8bit+0x34c>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  196,161,121,126,36,138              ; vmovd         %xmm4,(%rdx,%r9,4)
+  DB  235,156                             ; jmp           13bf <_sk_srcover_rgba_8888_hsw_8bit+0xff>
+  DB  196,161,121,110,100,138,8           ; vmovd         0x8(%rdx,%r9,4),%xmm4
+  DB  196,226,121,89,236                  ; vpbroadcastq  %xmm4,%xmm5
+  DB  196,65,53,239,201                   ; vpxor         %ymm9,%ymm9,%ymm9
+  DB  196,99,53,2,221,4                   ; vpblendd      $0x4,%ymm5,%ymm9,%ymm11
+  DB  196,162,121,53,52,138               ; vpmovzxdq     (%rdx,%r9,4),%xmm6
+  DB  197,249,112,246,232                 ; vpshufd       $0xe8,%xmm6,%xmm6
+  DB  196,99,37,2,222,3                   ; vpblendd      $0x3,%ymm6,%ymm11,%ymm11
+  DB  233,162,254,255,255                 ; jmpq          12f2 <_sk_srcover_rgba_8888_hsw_8bit+0x32>
+  DB  196,161,121,110,100,138,24          ; vmovd         0x18(%rdx,%r9,4),%xmm4
+  DB  196,226,125,89,236                  ; vpbroadcastq  %xmm4,%ymm5
+  DB  196,65,53,239,201                   ; vpxor         %ymm9,%ymm9,%ymm9
+  DB  196,99,53,2,221,64                  ; vpblendd      $0x40,%ymm5,%ymm9,%ymm11
+  DB  196,99,125,57,222,1                 ; vextracti128  $0x1,%ymm11,%xmm6
+  DB  196,163,73,34,116,138,20,1          ; vpinsrd       $0x1,0x14(%rdx,%r9,4),%xmm6,%xmm6
+  DB  196,99,37,56,222,1                  ; vinserti128   $0x1,%xmm6,%ymm11,%ymm11
+  DB  196,99,125,57,222,1                 ; vextracti128  $0x1,%ymm11,%xmm6
+  DB  196,163,73,34,116,138,16,0          ; vpinsrd       $0x0,0x10(%rdx,%r9,4),%xmm6,%xmm6
+  DB  196,99,37,56,222,1                  ; vinserti128   $0x1,%xmm6,%ymm11,%ymm11
+  DB  196,161,122,111,52,138              ; vmovdqu       (%rdx,%r9,4),%xmm6
+  DB  196,67,77,2,219,240                 ; vpblendd      $0xf0,%ymm11,%ymm6,%ymm11
+  DB  233,82,254,255,255                  ; jmpq          12f2 <_sk_srcover_rgba_8888_hsw_8bit+0x32>
+  DB  196,161,121,110,100,138,40          ; vmovd         0x28(%rdx,%r9,4),%xmm4
+  DB  196,226,121,89,228                  ; vpbroadcastq  %xmm4,%xmm4
+  DB  197,213,239,237                     ; vpxor         %ymm5,%ymm5,%ymm5
+  DB  196,99,85,2,204,4                   ; vpblendd      $0x4,%ymm4,%ymm5,%ymm9
+  DB  196,163,49,34,108,138,36,1          ; vpinsrd       $0x1,0x24(%rdx,%r9,4),%xmm9,%xmm5
+  DB  196,99,53,2,205,15                  ; vpblendd      $0xf,%ymm5,%ymm9,%ymm9
+  DB  196,161,121,110,108,138,32          ; vmovd         0x20(%rdx,%r9,4),%xmm5
+  DB  196,99,53,2,205,1                   ; vpblendd      $0x1,%ymm5,%ymm9,%ymm9
+  DB  233,22,254,255,255                  ; jmpq          12ec <_sk_srcover_rgba_8888_hsw_8bit+0x2c>
+  DB  196,161,121,110,100,138,56          ; vmovd         0x38(%rdx,%r9,4),%xmm4
+  DB  196,226,125,89,228                  ; vpbroadcastq  %xmm4,%ymm4
+  DB  197,213,239,237                     ; vpxor         %ymm5,%ymm5,%ymm5
+  DB  196,99,85,2,204,64                  ; vpblendd      $0x40,%ymm4,%ymm5,%ymm9
+  DB  196,99,125,57,205,1                 ; vextracti128  $0x1,%ymm9,%xmm5
+  DB  196,163,81,34,108,138,52,1          ; vpinsrd       $0x1,0x34(%rdx,%r9,4),%xmm5,%xmm5
+  DB  196,99,53,56,205,1                  ; vinserti128   $0x1,%xmm5,%ymm9,%ymm9
+  DB  196,99,125,57,205,1                 ; vextracti128  $0x1,%ymm9,%xmm5
+  DB  196,163,81,34,108,138,48,0          ; vpinsrd       $0x0,0x30(%rdx,%r9,4),%xmm5,%xmm5
+  DB  196,99,53,56,205,1                  ; vinserti128   $0x1,%xmm5,%ymm9,%ymm9
+  DB  196,33,126,111,28,138               ; vmovdqu       (%rdx,%r9,4),%ymm11
+  DB  196,161,122,111,116,138,32          ; vmovdqu       0x20(%rdx,%r9,4),%xmm6
+  DB  196,67,77,2,201,240                 ; vpblendd      $0xf0,%ymm9,%ymm6,%ymm9
+  DB  233,198,253,255,255                 ; jmpq          12f2 <_sk_srcover_rgba_8888_hsw_8bit+0x32>
+  DB  196,163,121,22,100,138,8,2          ; vpextrd       $0x2,%xmm4,0x8(%rdx,%r9,4)
+  DB  196,161,121,214,36,138              ; vmovq         %xmm4,(%rdx,%r9,4)
+  DB  233,128,254,255,255                 ; jmpq          13bf <_sk_srcover_rgba_8888_hsw_8bit+0xff>
+  DB  196,227,125,57,229,1                ; vextracti128  $0x1,%ymm4,%xmm5
+  DB  196,163,121,22,108,138,24,2         ; vpextrd       $0x2,%xmm5,0x18(%rdx,%r9,4)
+  DB  196,227,125,57,229,1                ; vextracti128  $0x1,%ymm4,%xmm5
+  DB  196,163,121,22,108,138,20,1         ; vpextrd       $0x1,%xmm5,0x14(%rdx,%r9,4)
+  DB  196,227,125,57,229,1                ; vextracti128  $0x1,%ymm4,%xmm5
+  DB  196,161,121,126,108,138,16          ; vmovd         %xmm5,0x10(%rdx,%r9,4)
+  DB  196,161,122,127,36,138              ; vmovdqu       %xmm4,(%rdx,%r9,4)
+  DB  233,76,254,255,255                  ; jmpq          13bf <_sk_srcover_rgba_8888_hsw_8bit+0xff>
+  DB  196,163,121,22,108,138,40,2         ; vpextrd       $0x2,%xmm5,0x28(%rdx,%r9,4)
+  DB  196,163,121,22,108,138,36,1         ; vpextrd       $0x1,%xmm5,0x24(%rdx,%r9,4)
+  DB  196,161,121,126,108,138,32          ; vmovd         %xmm5,0x20(%rdx,%r9,4)
+  DB  196,161,126,127,36,138              ; vmovdqu       %ymm4,(%rdx,%r9,4)
+  DB  233,42,254,255,255                  ; jmpq          13bf <_sk_srcover_rgba_8888_hsw_8bit+0xff>
+  DB  196,227,125,57,238,1                ; vextracti128  $0x1,%ymm5,%xmm6
+  DB  196,163,121,22,116,138,56,2         ; vpextrd       $0x2,%xmm6,0x38(%rdx,%r9,4)
+  DB  196,227,125,57,238,1                ; vextracti128  $0x1,%ymm5,%xmm6
+  DB  196,163,121,22,116,138,52,1         ; vpextrd       $0x1,%xmm6,0x34(%rdx,%r9,4)
+  DB  196,227,125,57,238,1                ; vextracti128  $0x1,%ymm5,%xmm6
+  DB  196,161,121,126,116,138,48          ; vmovd         %xmm6,0x30(%rdx,%r9,4)
+  DB  196,161,126,127,36,138              ; vmovdqu       %ymm4,(%rdx,%r9,4)
+  DB  196,161,122,127,108,138,32          ; vmovdqu       %xmm5,0x20(%rdx,%r9,4)
+  DB  233,239,253,255,255                 ; jmpq          13bf <_sk_srcover_rgba_8888_hsw_8bit+0xff>
+  DB  31                                  ; (bad)
+  DB  254                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,106,254                         ; ljmp          *-0x2(%rdx)
+  DB  255                                 ; (bad)
+  DB  255,83,254                          ; callq         *-0x2(%rbx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  191,254,255,255,171                 ; mov           $0xabfffffe,%edi
+  DB  254                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,151,254,255,255,128             ; callq         *-0x7f000002(%rdi)
+  DB  254                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,28,253,255,255,244,254          ; lcall         *-0x10b0001(,%rdi,8)
+  DB  255                                 ; (bad)
+  DB  255,230                             ; jmpq          *%rsi
+  DB  254                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,208                             ; callq         *%rax
+  DB  254                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,68,255,255                      ; incl          -0x1(%rdi,%rdi,8)
+  DB  255,48                              ; pushq         (%rax)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,28,255                          ; lcall         *(%rdi,%rdi,8)
+  DB  255                                 ; (bad)
+  DB  255,6                               ; incl          (%rsi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,15                              ; decl          (%rdi)
+  DB  254                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,40                              ; ljmp          *(%rax)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,32                              ; jmpq          *(%rax)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,92,255,255                      ; lcall         *-0x1(%rdi,%rdi,8)
+  DB  255,79,255                          ; decl          -0x1(%rdi)
+  DB  255                                 ; (bad)
+  DB  255,65,255                          ; incl          -0x1(%rcx)
+  DB  255                                 ; (bad)
+  DB  255,51                              ; pushq         (%rbx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  126,255                             ; jle           1629 <_sk_srcover_rgba_8888_hsw_8bit+0x369>
+  DB  255                                 ; (bad)
+  DB  255,119,255                         ; pushq         -0x1(%rdi)
+  DB  255                                 ; (bad)
+  DB  255,111,255                         ; ljmp          *-0x1(%rdi)
+  DB  255                                 ; (bad)
+  DB  255,103,255                         ; jmpq          *-0x1(%rdi)
+  DB  255                                 ; (bad)
+  DB  255,178,255,255,255,165             ; pushq         -0x5a000001(%rdx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,151,255,255,255,137             ; callq         *-0x76000001(%rdi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_scale_1_float_hsw_8bit
 _sk_scale_1_float_hsw_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  197,250,16,16                       ; vmovss        (%rax),%xmm2
-  DB  197,234,89,21,2,10,0,0              ; vmulss        0xa02(%rip),%xmm2,%xmm2        # 13cc <_sk_xor__hsw_8bit+0xd1>
-  DB  197,250,44,194                      ; vcvttss2si    %xmm2,%eax
-  DB  197,249,110,208                     ; vmovd         %eax,%xmm2
-  DB  196,226,125,120,210                 ; vpbroadcastb  %xmm2,%ymm2
-  DB  196,226,125,48,216                  ; vpmovzxbw     %xmm0,%ymm3
+  DB  197,250,16,32                       ; vmovss        (%rax),%xmm4
+  DB  197,218,89,37,130,18,0,0            ; vmulss        0x1282(%rip),%xmm4,%xmm4        # 28d8 <_sk_xor__hsw_8bit+0x187>
+  DB  197,250,44,196                      ; vcvttss2si    %xmm4,%eax
+  DB  197,249,110,224                     ; vmovd         %eax,%xmm4
+  DB  196,226,125,120,228                 ; vpbroadcastb  %xmm4,%ymm4
+  DB  196,226,125,48,232                  ; vpmovzxbw     %xmm0,%ymm5
   DB  196,227,125,57,192,1                ; vextracti128  $0x1,%ymm0,%xmm0
   DB  196,226,125,48,192                  ; vpmovzxbw     %xmm0,%ymm0
-  DB  197,237,219,21,17,11,0,0            ; vpand         0xb11(%rip),%ymm2,%ymm2        # 1500 <_sk_xor__hsw_8bit+0x205>
-  DB  197,237,213,224                     ; vpmullw       %ymm0,%ymm2,%ymm4
-  DB  197,237,213,211                     ; vpmullw       %ymm3,%ymm2,%ymm2
-  DB  197,237,253,211                     ; vpaddw        %ymm3,%ymm2,%ymm2
-  DB  197,221,253,192                     ; vpaddw        %ymm0,%ymm4,%ymm0
+  DB  196,226,125,48,241                  ; vpmovzxbw     %xmm1,%ymm6
+  DB  196,227,125,57,201,1                ; vextracti128  $0x1,%ymm1,%xmm1
+  DB  196,226,125,48,201                  ; vpmovzxbw     %xmm1,%ymm1
+  DB  197,221,219,37,149,19,0,0           ; vpand         0x1395(%rip),%ymm4,%ymm4        # 2a20 <_sk_xor__hsw_8bit+0x2cf>
+  DB  197,221,213,249                     ; vpmullw       %ymm1,%ymm4,%ymm7
+  DB  197,93,213,198                      ; vpmullw       %ymm6,%ymm4,%ymm8
+  DB  197,93,213,200                      ; vpmullw       %ymm0,%ymm4,%ymm9
+  DB  197,221,213,229                     ; vpmullw       %ymm5,%ymm4,%ymm4
+  DB  197,221,253,229                     ; vpaddw        %ymm5,%ymm4,%ymm4
+  DB  197,181,253,192                     ; vpaddw        %ymm0,%ymm9,%ymm0
+  DB  197,189,253,238                     ; vpaddw        %ymm6,%ymm8,%ymm5
+  DB  197,197,253,201                     ; vpaddw        %ymm1,%ymm7,%ymm1
+  DB  197,245,113,209,8                   ; vpsrlw        $0x8,%ymm1,%ymm1
+  DB  197,213,113,213,8                   ; vpsrlw        $0x8,%ymm5,%ymm5
   DB  197,253,113,208,8                   ; vpsrlw        $0x8,%ymm0,%ymm0
-  DB  197,237,113,210,8                   ; vpsrlw        $0x8,%ymm2,%ymm2
-  DB  196,227,109,56,216,1                ; vinserti128   $0x1,%xmm0,%ymm2,%ymm3
-  DB  196,227,109,70,192,49               ; vperm2i128    $0x31,%ymm0,%ymm2,%ymm0
-  DB  197,229,103,192                     ; vpackuswb     %ymm0,%ymm3,%ymm0
+  DB  197,221,113,212,8                   ; vpsrlw        $0x8,%ymm4,%ymm4
+  DB  196,227,93,56,240,1                 ; vinserti128   $0x1,%xmm0,%ymm4,%ymm6
+  DB  196,227,93,70,192,49                ; vperm2i128    $0x31,%ymm0,%ymm4,%ymm0
+  DB  197,205,103,192                     ; vpackuswb     %ymm0,%ymm6,%ymm0
+  DB  196,227,85,56,225,1                 ; vinserti128   $0x1,%xmm1,%ymm5,%ymm4
+  DB  196,227,85,70,201,49                ; vperm2i128    $0x31,%ymm1,%ymm5,%ymm1
+  DB  197,221,103,201                     ; vpackuswb     %ymm1,%ymm4,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
@@ -39184,75 +39989,118 @@ _sk_scale_u8_hsw_8bit LABEL PROC
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,106                             ; jne           aa4 <_sk_scale_u8_hsw_8bit+0x87>
-  DB  196,162,121,48,20,2                 ; vpmovzxbw     (%rdx,%r8,1),%xmm2
-  DB  197,233,219,21,232,12,0,0           ; vpand         0xce8(%rip),%xmm2,%xmm2        # 1730 <_sk_xor__hsw_8bit+0x435>
-  DB  196,226,125,51,210                  ; vpmovzxwd     %xmm2,%ymm2
-  DB  196,226,109,0,21,202,10,0,0         ; vpshufb       0xaca(%rip),%ymm2,%ymm2        # 1520 <_sk_xor__hsw_8bit+0x225>
-  DB  196,226,125,48,216                  ; vpmovzxbw     %xmm0,%ymm3
+  DB  15,133,191,0,0,0                    ; jne           17c3 <_sk_scale_u8_hsw_8bit+0xe0>
+  DB  196,161,122,111,36,2                ; vmovdqu       (%rdx,%r8,1),%xmm4
+  DB  196,226,125,49,236                  ; vpmovzxbd     %xmm4,%ymm5
+  DB  197,249,112,228,78                  ; vpshufd       $0x4e,%xmm4,%xmm4
+  DB  196,226,125,49,228                  ; vpmovzxbd     %xmm4,%ymm4
+  DB  197,253,111,53,31,19,0,0            ; vmovdqa       0x131f(%rip),%ymm6        # 2a40 <_sk_xor__hsw_8bit+0x2ef>
+  DB  196,226,93,0,230                    ; vpshufb       %ymm6,%ymm4,%ymm4
+  DB  196,226,85,0,238                    ; vpshufb       %ymm6,%ymm5,%ymm5
+  DB  196,226,125,48,240                  ; vpmovzxbw     %xmm0,%ymm6
   DB  196,227,125,57,192,1                ; vextracti128  $0x1,%ymm0,%xmm0
   DB  196,226,125,48,192                  ; vpmovzxbw     %xmm0,%ymm0
-  DB  196,226,125,48,226                  ; vpmovzxbw     %xmm2,%ymm4
-  DB  196,227,125,57,210,1                ; vextracti128  $0x1,%ymm2,%xmm2
-  DB  196,226,125,48,210                  ; vpmovzxbw     %xmm2,%ymm2
-  DB  197,237,213,208                     ; vpmullw       %ymm0,%ymm2,%ymm2
-  DB  197,221,213,227                     ; vpmullw       %ymm3,%ymm4,%ymm4
-  DB  197,221,253,219                     ; vpaddw        %ymm3,%ymm4,%ymm3
-  DB  197,237,253,192                     ; vpaddw        %ymm0,%ymm2,%ymm0
+  DB  196,226,125,48,249                  ; vpmovzxbw     %xmm1,%ymm7
+  DB  196,227,125,57,201,1                ; vextracti128  $0x1,%ymm1,%xmm1
+  DB  196,226,125,48,201                  ; vpmovzxbw     %xmm1,%ymm1
+  DB  196,98,125,48,197                   ; vpmovzxbw     %xmm5,%ymm8
+  DB  196,227,125,57,237,1                ; vextracti128  $0x1,%ymm5,%xmm5
+  DB  196,226,125,48,237                  ; vpmovzxbw     %xmm5,%ymm5
+  DB  196,98,125,48,204                   ; vpmovzxbw     %xmm4,%ymm9
+  DB  196,227,125,57,228,1                ; vextracti128  $0x1,%ymm4,%xmm4
+  DB  196,226,125,48,228                  ; vpmovzxbw     %xmm4,%ymm4
+  DB  197,221,213,225                     ; vpmullw       %ymm1,%ymm4,%ymm4
+  DB  197,53,213,207                      ; vpmullw       %ymm7,%ymm9,%ymm9
+  DB  197,213,213,232                     ; vpmullw       %ymm0,%ymm5,%ymm5
+  DB  197,61,213,198                      ; vpmullw       %ymm6,%ymm8,%ymm8
+  DB  197,189,253,246                     ; vpaddw        %ymm6,%ymm8,%ymm6
+  DB  197,213,253,192                     ; vpaddw        %ymm0,%ymm5,%ymm0
+  DB  197,181,253,239                     ; vpaddw        %ymm7,%ymm9,%ymm5
+  DB  197,221,253,201                     ; vpaddw        %ymm1,%ymm4,%ymm1
+  DB  197,245,113,209,8                   ; vpsrlw        $0x8,%ymm1,%ymm1
+  DB  197,221,113,213,8                   ; vpsrlw        $0x8,%ymm5,%ymm4
   DB  197,253,113,208,8                   ; vpsrlw        $0x8,%ymm0,%ymm0
-  DB  197,237,113,211,8                   ; vpsrlw        $0x8,%ymm3,%ymm2
-  DB  196,227,109,56,216,1                ; vinserti128   $0x1,%xmm0,%ymm2,%ymm3
-  DB  196,227,109,70,192,49               ; vperm2i128    $0x31,%ymm0,%ymm2,%ymm0
-  DB  197,229,103,192                     ; vpackuswb     %ymm0,%ymm3,%ymm0
+  DB  197,213,113,214,8                   ; vpsrlw        $0x8,%ymm6,%ymm5
+  DB  196,227,85,56,240,1                 ; vinserti128   $0x1,%xmm0,%ymm5,%ymm6
+  DB  196,227,85,70,192,49                ; vperm2i128    $0x31,%ymm0,%ymm5,%ymm0
+  DB  197,205,103,192                     ; vpackuswb     %ymm0,%ymm6,%ymm0
+  DB  196,227,93,56,233,1                 ; vinserti128   $0x1,%xmm1,%ymm4,%ymm5
+  DB  196,227,93,70,201,49                ; vperm2i128    $0x31,%ymm1,%ymm4,%ymm1
+  DB  197,213,103,201                     ; vpackuswb     %ymm1,%ymm5,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,7                        ; and           $0x7,%r9b
-  DB  197,233,239,210                     ; vpxor         %xmm2,%xmm2,%xmm2
+  DB  65,128,225,15                       ; and           $0xf,%r9b
+  DB  197,217,239,228                     ; vpxor         %xmm4,%xmm4,%xmm4
   DB  65,254,201                          ; dec           %r9b
-  DB  65,128,249,6                        ; cmp           $0x6,%r9b
-  DB  119,139                             ; ja            a40 <_sk_scale_u8_hsw_8bit+0x23>
+  DB  65,128,249,14                       ; cmp           $0xe,%r9b
+  DB  15,135,50,255,255,255               ; ja            170a <_sk_scale_u8_hsw_8bit+0x27>
   DB  65,15,182,193                       ; movzbl        %r9b,%eax
-  DB  72,141,13,124,0,0,0                 ; lea           0x7c(%rip),%rcx        # b3c <_sk_scale_u8_hsw_8bit+0x11f>
+  DB  72,141,13,201,0,0,0                 ; lea           0xc9(%rip),%rcx        # 18ac <_sk_scale_u8_hsw_8bit+0x1c9>
   DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
   DB  72,1,200                            ; add           %rcx,%rax
   DB  255,224                             ; jmpq          *%rax
   DB  66,15,182,4,2                       ; movzbl        (%rdx,%r8,1),%eax
-  DB  197,249,110,208                     ; vmovd         %eax,%xmm2
-  DB  233,105,255,255,255                 ; jmpq          a40 <_sk_scale_u8_hsw_8bit+0x23>
-  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
-  DB  197,233,239,210                     ; vpxor         %xmm2,%xmm2,%xmm2
-  DB  197,233,196,208,2                   ; vpinsrw       $0x2,%eax,%xmm2,%xmm2
+  DB  197,249,110,224                     ; vmovd         %eax,%xmm4
+  DB  233,16,255,255,255                  ; jmpq          170a <_sk_scale_u8_hsw_8bit+0x27>
+  DB  197,217,239,228                     ; vpxor         %xmm4,%xmm4,%xmm4
+  DB  196,163,89,32,100,2,2,2             ; vpinsrb       $0x2,0x2(%rdx,%r8,1),%xmm4,%xmm4
   DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
-  DB  197,249,110,216                     ; vmovd         %eax,%xmm3
-  DB  196,226,121,48,219                  ; vpmovzxbw     %xmm3,%xmm3
-  DB  196,227,105,2,211,1                 ; vpblendd      $0x1,%xmm3,%xmm2,%xmm2
-  DB  233,65,255,255,255                  ; jmpq          a40 <_sk_scale_u8_hsw_8bit+0x23>
-  DB  66,15,182,68,2,6                    ; movzbl        0x6(%rdx,%r8,1),%eax
-  DB  197,233,239,210                     ; vpxor         %xmm2,%xmm2,%xmm2
-  DB  197,233,196,208,6                   ; vpinsrw       $0x6,%eax,%xmm2,%xmm2
-  DB  66,15,182,68,2,5                    ; movzbl        0x5(%rdx,%r8,1),%eax
-  DB  197,233,196,208,5                   ; vpinsrw       $0x5,%eax,%xmm2,%xmm2
-  DB  66,15,182,68,2,4                    ; movzbl        0x4(%rdx,%r8,1),%eax
-  DB  197,233,196,208,4                   ; vpinsrw       $0x4,%eax,%xmm2,%xmm2
-  DB  196,161,121,110,28,2                ; vmovd         (%rdx,%r8,1),%xmm3
-  DB  196,226,121,48,219                  ; vpmovzxbw     %xmm3,%xmm3
-  DB  196,227,97,2,210,12                 ; vpblendd      $0xc,%xmm2,%xmm3,%xmm2
-  DB  233,6,255,255,255                   ; jmpq          a40 <_sk_scale_u8_hsw_8bit+0x23>
-  DB  102,144                             ; xchg          %ax,%ax
-  DB  141                                 ; (bad)
+  DB  197,249,110,232                     ; vmovd         %eax,%xmm5
+  DB  196,227,89,14,229,1                 ; vpblendw      $0x1,%xmm5,%xmm4,%xmm4
+  DB  233,240,254,255,255                 ; jmpq          170a <_sk_scale_u8_hsw_8bit+0x27>
+  DB  197,217,239,228                     ; vpxor         %xmm4,%xmm4,%xmm4
+  DB  196,163,89,32,100,2,6,6             ; vpinsrb       $0x6,0x6(%rdx,%r8,1),%xmm4,%xmm4
+  DB  196,163,89,32,100,2,5,5             ; vpinsrb       $0x5,0x5(%rdx,%r8,1),%xmm4,%xmm4
+  DB  196,163,89,32,100,2,4,4             ; vpinsrb       $0x4,0x4(%rdx,%r8,1),%xmm4,%xmm4
+  DB  196,161,121,110,44,2                ; vmovd         (%rdx,%r8,1),%xmm5
+  DB  196,227,89,2,229,1                  ; vpblendd      $0x1,%xmm5,%xmm4,%xmm4
+  DB  233,195,254,255,255                 ; jmpq          170a <_sk_scale_u8_hsw_8bit+0x27>
+  DB  197,217,239,228                     ; vpxor         %xmm4,%xmm4,%xmm4
+  DB  196,163,89,32,100,2,10,10           ; vpinsrb       $0xa,0xa(%rdx,%r8,1),%xmm4,%xmm4
+  DB  196,163,89,32,100,2,9,9             ; vpinsrb       $0x9,0x9(%rdx,%r8,1),%xmm4,%xmm4
+  DB  196,163,89,32,100,2,8,8             ; vpinsrb       $0x8,0x8(%rdx,%r8,1),%xmm4,%xmm4
+  DB  196,161,122,126,44,2                ; vmovq         (%rdx,%r8,1),%xmm5
+  DB  196,227,81,2,228,12                 ; vpblendd      $0xc,%xmm4,%xmm5,%xmm4
+  DB  233,150,254,255,255                 ; jmpq          170a <_sk_scale_u8_hsw_8bit+0x27>
+  DB  197,217,239,228                     ; vpxor         %xmm4,%xmm4,%xmm4
+  DB  196,163,89,32,100,2,14,14           ; vpinsrb       $0xe,0xe(%rdx,%r8,1),%xmm4,%xmm4
+  DB  196,163,89,32,100,2,13,13           ; vpinsrb       $0xd,0xd(%rdx,%r8,1),%xmm4,%xmm4
+  DB  196,163,89,32,100,2,12,12           ; vpinsrb       $0xc,0xc(%rdx,%r8,1),%xmm4,%xmm4
+  DB  196,161,122,126,44,2                ; vmovq         (%rdx,%r8,1),%xmm5
+  DB  196,163,81,34,108,2,8,2             ; vpinsrd       $0x2,0x8(%rdx,%r8,1),%xmm5,%xmm5
+  DB  196,227,81,2,228,8                  ; vpblendd      $0x8,%xmm4,%xmm5,%xmm4
+  DB  233,97,254,255,255                  ; jmpq          170a <_sk_scale_u8_hsw_8bit+0x27>
+  DB  15,31,0                             ; nopl          (%rax)
+  DB  64,255                              ; rex           (bad)
+  DB  255                                 ; (bad)
+  DB  255,90,255                          ; lcall         *-0x1(%rdx)
+  DB  255                                 ; (bad)
+  DB  255,78,255                          ; decl          -0x1(%rsi)
+  DB  255                                 ; (bad)
+  DB  255,138,255,255,255,130             ; decl          -0x7d000001(%rdx)
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
-  DB  255,170,255,255,255,155             ; ljmp          *-0x64000001(%rdx)
+  DB  255                                 ; (bad)
+  DB  122,255                             ; jp            18c1 <_sk_scale_u8_hsw_8bit+0x1de>
+  DB  255                                 ; (bad)
+  DB  255,110,255                         ; ljmp          *-0x1(%rsi)
+  DB  255                                 ; (bad)
+  DB  255,183,255,255,255,175             ; pushq         -0x50000001(%rdi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,167,255,255,255,155             ; jmpq          *-0x64000001(%rdi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,228                             ; jmpq          *%rsp
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
-  DB  232,255,255,255,221                 ; callq         ffffffffde000b4c <_sk_xor__hsw_8bit+0xffffffffddfff851>
+  DB  220,255                             ; fdivr         %st,%st(7)
+  DB  255                                 ; (bad)
+  DB  255,212                             ; callq         *%rsp
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
-  DB  255,210                             ; callq         *%rdx
-  DB  255                                 ; (bad)
-  DB  255                                 ; (bad)
-  DB  255,195                             ; inc           %ebx
+  DB  255,200                             ; dec           %eax
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
   DB  255                                 ; .byte         0xff
@@ -39260,42 +40108,67 @@ _sk_scale_u8_hsw_8bit LABEL PROC
 PUBLIC _sk_lerp_1_float_hsw_8bit
 _sk_lerp_1_float_hsw_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  197,250,16,16                       ; vmovss        (%rax),%xmm2
-  DB  197,234,89,21,106,8,0,0             ; vmulss        0x86a(%rip),%xmm2,%xmm2        # 13d0 <_sk_xor__hsw_8bit+0xd5>
-  DB  197,250,44,194                      ; vcvttss2si    %xmm2,%eax
-  DB  197,249,110,208                     ; vmovd         %eax,%xmm2
-  DB  196,226,125,120,210                 ; vpbroadcastb  %xmm2,%ymm2
-  DB  196,226,125,48,216                  ; vpmovzxbw     %xmm0,%ymm3
+  DB  197,250,16,32                       ; vmovss        (%rax),%xmm4
+  DB  197,218,89,37,230,15,0,0            ; vmulss        0xfe6(%rip),%xmm4,%xmm4        # 28dc <_sk_xor__hsw_8bit+0x18b>
+  DB  197,250,44,196                      ; vcvttss2si    %xmm4,%eax
+  DB  197,249,110,224                     ; vmovd         %eax,%xmm4
+  DB  196,226,125,120,228                 ; vpbroadcastb  %xmm4,%ymm4
+  DB  196,226,125,48,232                  ; vpmovzxbw     %xmm0,%ymm5
   DB  196,227,125,57,192,1                ; vextracti128  $0x1,%ymm0,%xmm0
   DB  196,226,125,48,192                  ; vpmovzxbw     %xmm0,%ymm0
-  DB  197,237,219,37,181,9,0,0            ; vpand         0x9b5(%rip),%ymm2,%ymm4        # 1540 <_sk_xor__hsw_8bit+0x245>
-  DB  197,221,213,232                     ; vpmullw       %ymm0,%ymm4,%ymm5
-  DB  197,221,213,227                     ; vpmullw       %ymm3,%ymm4,%ymm4
-  DB  197,221,253,219                     ; vpaddw        %ymm3,%ymm4,%ymm3
-  DB  197,213,253,192                     ; vpaddw        %ymm0,%ymm5,%ymm0
+  DB  196,226,125,48,241                  ; vpmovzxbw     %xmm1,%ymm6
+  DB  196,227,125,57,201,1                ; vextracti128  $0x1,%ymm1,%xmm1
+  DB  196,226,125,48,201                  ; vpmovzxbw     %xmm1,%ymm1
+  DB  197,221,219,61,53,17,0,0            ; vpand         0x1135(%rip),%ymm4,%ymm7        # 2a60 <_sk_xor__hsw_8bit+0x30f>
+  DB  197,69,213,193                      ; vpmullw       %ymm1,%ymm7,%ymm8
+  DB  197,69,213,206                      ; vpmullw       %ymm6,%ymm7,%ymm9
+  DB  197,69,213,208                      ; vpmullw       %ymm0,%ymm7,%ymm10
+  DB  197,197,213,253                     ; vpmullw       %ymm5,%ymm7,%ymm7
+  DB  197,197,253,237                     ; vpaddw        %ymm5,%ymm7,%ymm5
+  DB  197,173,253,192                     ; vpaddw        %ymm0,%ymm10,%ymm0
+  DB  197,181,253,246                     ; vpaddw        %ymm6,%ymm9,%ymm6
+  DB  197,189,253,201                     ; vpaddw        %ymm1,%ymm8,%ymm1
+  DB  197,245,113,209,8                   ; vpsrlw        $0x8,%ymm1,%ymm1
+  DB  197,205,113,214,8                   ; vpsrlw        $0x8,%ymm6,%ymm6
   DB  197,253,113,208,8                   ; vpsrlw        $0x8,%ymm0,%ymm0
-  DB  197,229,113,211,8                   ; vpsrlw        $0x8,%ymm3,%ymm3
-  DB  196,227,101,56,224,1                ; vinserti128   $0x1,%xmm0,%ymm3,%ymm4
-  DB  196,227,101,70,192,49               ; vperm2i128    $0x31,%ymm0,%ymm3,%ymm0
-  DB  197,221,103,192                     ; vpackuswb     %ymm0,%ymm4,%ymm0
-  DB  197,229,118,219                     ; vpcmpeqd      %ymm3,%ymm3,%ymm3
-  DB  197,237,239,211                     ; vpxor         %ymm3,%ymm2,%ymm2
-  DB  196,226,125,48,217                  ; vpmovzxbw     %xmm1,%ymm3
-  DB  196,227,125,57,204,1                ; vextracti128  $0x1,%ymm1,%xmm4
-  DB  196,226,125,48,228                  ; vpmovzxbw     %xmm4,%ymm4
+  DB  197,213,113,213,8                   ; vpsrlw        $0x8,%ymm5,%ymm5
+  DB  196,227,85,56,248,1                 ; vinserti128   $0x1,%xmm0,%ymm5,%ymm7
+  DB  196,227,85,70,192,49                ; vperm2i128    $0x31,%ymm0,%ymm5,%ymm0
+  DB  197,69,103,192                      ; vpackuswb     %ymm0,%ymm7,%ymm8
+  DB  196,227,77,56,233,1                 ; vinserti128   $0x1,%xmm1,%ymm6,%ymm5
+  DB  196,227,77,70,201,49                ; vperm2i128    $0x31,%ymm1,%ymm6,%ymm1
+  DB  197,213,103,201                     ; vpackuswb     %ymm1,%ymm5,%ymm1
+  DB  197,213,118,237                     ; vpcmpeqd      %ymm5,%ymm5,%ymm5
+  DB  197,221,239,229                     ; vpxor         %ymm5,%ymm4,%ymm4
   DB  196,226,125,48,234                  ; vpmovzxbw     %xmm2,%ymm5
-  DB  196,227,125,57,210,1                ; vextracti128  $0x1,%ymm2,%xmm2
-  DB  196,226,125,48,210                  ; vpmovzxbw     %xmm2,%ymm2
-  DB  197,237,213,212                     ; vpmullw       %ymm4,%ymm2,%ymm2
-  DB  197,213,213,235                     ; vpmullw       %ymm3,%ymm5,%ymm5
-  DB  197,213,253,219                     ; vpaddw        %ymm3,%ymm5,%ymm3
-  DB  197,237,253,212                     ; vpaddw        %ymm4,%ymm2,%ymm2
-  DB  197,237,113,210,8                   ; vpsrlw        $0x8,%ymm2,%ymm2
-  DB  197,229,113,211,8                   ; vpsrlw        $0x8,%ymm3,%ymm3
-  DB  196,227,101,56,226,1                ; vinserti128   $0x1,%xmm2,%ymm3,%ymm4
-  DB  196,227,101,70,210,49               ; vperm2i128    $0x31,%ymm2,%ymm3,%ymm2
-  DB  197,221,103,210                     ; vpackuswb     %ymm2,%ymm4,%ymm2
-  DB  197,237,252,192                     ; vpaddb        %ymm0,%ymm2,%ymm0
+  DB  196,227,125,57,214,1                ; vextracti128  $0x1,%ymm2,%xmm6
+  DB  196,226,125,48,246                  ; vpmovzxbw     %xmm6,%ymm6
+  DB  196,226,125,48,251                  ; vpmovzxbw     %xmm3,%ymm7
+  DB  196,227,125,57,216,1                ; vextracti128  $0x1,%ymm3,%xmm0
+  DB  196,226,125,48,192                  ; vpmovzxbw     %xmm0,%ymm0
+  DB  196,98,125,48,204                   ; vpmovzxbw     %xmm4,%ymm9
+  DB  196,227,125,57,228,1                ; vextracti128  $0x1,%ymm4,%xmm4
+  DB  196,226,125,48,228                  ; vpmovzxbw     %xmm4,%ymm4
+  DB  197,93,213,208                      ; vpmullw       %ymm0,%ymm4,%ymm10
+  DB  197,53,213,223                      ; vpmullw       %ymm7,%ymm9,%ymm11
+  DB  197,221,213,230                     ; vpmullw       %ymm6,%ymm4,%ymm4
+  DB  197,53,213,205                      ; vpmullw       %ymm5,%ymm9,%ymm9
+  DB  197,181,253,237                     ; vpaddw        %ymm5,%ymm9,%ymm5
+  DB  197,221,253,230                     ; vpaddw        %ymm6,%ymm4,%ymm4
+  DB  197,165,253,247                     ; vpaddw        %ymm7,%ymm11,%ymm6
+  DB  197,173,253,192                     ; vpaddw        %ymm0,%ymm10,%ymm0
+  DB  197,253,113,208,8                   ; vpsrlw        $0x8,%ymm0,%ymm0
+  DB  197,205,113,214,8                   ; vpsrlw        $0x8,%ymm6,%ymm6
+  DB  197,221,113,212,8                   ; vpsrlw        $0x8,%ymm4,%ymm4
+  DB  197,213,113,213,8                   ; vpsrlw        $0x8,%ymm5,%ymm5
+  DB  196,227,85,56,252,1                 ; vinserti128   $0x1,%xmm4,%ymm5,%ymm7
+  DB  196,227,85,70,228,49                ; vperm2i128    $0x31,%ymm4,%ymm5,%ymm4
+  DB  197,197,103,228                     ; vpackuswb     %ymm4,%ymm7,%ymm4
+  DB  196,227,77,56,232,1                 ; vinserti128   $0x1,%xmm0,%ymm6,%ymm5
+  DB  196,227,77,70,192,49                ; vperm2i128    $0x31,%ymm0,%ymm6,%ymm0
+  DB  197,213,103,232                     ; vpackuswb     %ymm0,%ymm5,%ymm5
+  DB  196,193,93,252,192                  ; vpaddb        %ymm8,%ymm4,%ymm0
+  DB  197,213,252,201                     ; vpaddb        %ymm1,%ymm5,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
@@ -39309,93 +40182,153 @@ _sk_lerp_u8_hsw_8bit LABEL PROC
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  15,133,192,0,0,0                    ; jne           cf0 <_sk_lerp_u8_hsw_8bit+0xe1>
-  DB  196,162,121,48,20,2                 ; vpmovzxbw     (%rdx,%r8,1),%xmm2
-  DB  197,233,219,21,2,11,0,0             ; vpand         0xb02(%rip),%xmm2,%xmm2        # 1740 <_sk_xor__hsw_8bit+0x445>
-  DB  196,226,125,51,210                  ; vpmovzxwd     %xmm2,%ymm2
-  DB  196,226,109,0,21,20,9,0,0           ; vpshufb       0x914(%rip),%ymm2,%ymm2        # 1560 <_sk_xor__hsw_8bit+0x265>
-  DB  196,226,125,48,216                  ; vpmovzxbw     %xmm0,%ymm3
+  DB  15,133,106,1,0,0                    ; jne           1ba3 <_sk_lerp_u8_hsw_8bit+0x18b>
+  DB  196,161,122,111,36,2                ; vmovdqu       (%rdx,%r8,1),%xmm4
+  DB  196,226,125,49,236                  ; vpmovzxbd     %xmm4,%ymm5
+  DB  197,249,112,228,78                  ; vpshufd       $0x4e,%xmm4,%xmm4
+  DB  196,226,125,49,228                  ; vpmovzxbd     %xmm4,%ymm4
+  DB  197,253,111,53,42,16,0,0            ; vmovdqa       0x102a(%rip),%ymm6        # 2a80 <_sk_xor__hsw_8bit+0x32f>
+  DB  196,98,93,0,206                     ; vpshufb       %ymm6,%ymm4,%ymm9
+  DB  196,98,85,0,222                     ; vpshufb       %ymm6,%ymm5,%ymm11
+  DB  196,226,125,48,240                  ; vpmovzxbw     %xmm0,%ymm6
   DB  196,227,125,57,192,1                ; vextracti128  $0x1,%ymm0,%xmm0
   DB  196,226,125,48,192                  ; vpmovzxbw     %xmm0,%ymm0
-  DB  196,226,125,48,226                  ; vpmovzxbw     %xmm2,%ymm4
-  DB  196,227,125,57,213,1                ; vextracti128  $0x1,%ymm2,%xmm5
+  DB  196,226,125,48,249                  ; vpmovzxbw     %xmm1,%ymm7
+  DB  196,227,125,57,201,1                ; vextracti128  $0x1,%ymm1,%xmm1
+  DB  196,226,125,48,201                  ; vpmovzxbw     %xmm1,%ymm1
+  DB  196,66,125,48,195                   ; vpmovzxbw     %xmm11,%ymm8
+  DB  196,99,125,57,220,1                 ; vextracti128  $0x1,%ymm11,%xmm4
+  DB  196,226,125,48,228                  ; vpmovzxbw     %xmm4,%ymm4
+  DB  196,66,125,48,209                   ; vpmovzxbw     %xmm9,%ymm10
+  DB  196,99,125,57,205,1                 ; vextracti128  $0x1,%ymm9,%xmm5
+  DB  196,226,125,48,237                  ; vpmovzxbw     %xmm5,%ymm5
+  DB  197,213,213,233                     ; vpmullw       %ymm1,%ymm5,%ymm5
+  DB  197,45,213,215                      ; vpmullw       %ymm7,%ymm10,%ymm10
+  DB  197,221,213,224                     ; vpmullw       %ymm0,%ymm4,%ymm4
+  DB  197,61,213,198                      ; vpmullw       %ymm6,%ymm8,%ymm8
+  DB  197,189,253,246                     ; vpaddw        %ymm6,%ymm8,%ymm6
+  DB  197,221,253,192                     ; vpaddw        %ymm0,%ymm4,%ymm0
+  DB  197,173,253,231                     ; vpaddw        %ymm7,%ymm10,%ymm4
+  DB  197,213,253,201                     ; vpaddw        %ymm1,%ymm5,%ymm1
+  DB  197,245,113,209,8                   ; vpsrlw        $0x8,%ymm1,%ymm1
+  DB  197,221,113,212,8                   ; vpsrlw        $0x8,%ymm4,%ymm4
+  DB  197,253,113,208,8                   ; vpsrlw        $0x8,%ymm0,%ymm0
+  DB  197,213,113,214,8                   ; vpsrlw        $0x8,%ymm6,%ymm5
+  DB  196,227,85,56,240,1                 ; vinserti128   $0x1,%xmm0,%ymm5,%ymm6
+  DB  196,227,85,70,192,49                ; vperm2i128    $0x31,%ymm0,%ymm5,%ymm0
+  DB  197,77,103,208                      ; vpackuswb     %ymm0,%ymm6,%ymm10
+  DB  196,227,93,56,233,1                 ; vinserti128   $0x1,%xmm1,%ymm4,%ymm5
+  DB  196,227,93,70,201,49                ; vperm2i128    $0x31,%ymm1,%ymm4,%ymm1
+  DB  197,213,103,201                     ; vpackuswb     %ymm1,%ymm5,%ymm1
+  DB  197,221,118,228                     ; vpcmpeqd      %ymm4,%ymm4,%ymm4
+  DB  197,181,239,236                     ; vpxor         %ymm4,%ymm9,%ymm5
+  DB  197,165,239,228                     ; vpxor         %ymm4,%ymm11,%ymm4
+  DB  196,226,125,48,242                  ; vpmovzxbw     %xmm2,%ymm6
+  DB  196,227,125,57,215,1                ; vextracti128  $0x1,%ymm2,%xmm7
+  DB  196,226,125,48,255                  ; vpmovzxbw     %xmm7,%ymm7
+  DB  196,98,125,48,195                   ; vpmovzxbw     %xmm3,%ymm8
+  DB  196,227,125,57,216,1                ; vextracti128  $0x1,%ymm3,%xmm0
+  DB  196,226,125,48,192                  ; vpmovzxbw     %xmm0,%ymm0
+  DB  196,98,125,48,204                   ; vpmovzxbw     %xmm4,%ymm9
+  DB  196,227,125,57,228,1                ; vextracti128  $0x1,%ymm4,%xmm4
+  DB  196,226,125,48,228                  ; vpmovzxbw     %xmm4,%ymm4
+  DB  196,98,125,48,221                   ; vpmovzxbw     %xmm5,%ymm11
+  DB  196,227,125,57,237,1                ; vextracti128  $0x1,%ymm5,%xmm5
   DB  196,226,125,48,237                  ; vpmovzxbw     %xmm5,%ymm5
   DB  197,213,213,232                     ; vpmullw       %ymm0,%ymm5,%ymm5
-  DB  197,221,213,227                     ; vpmullw       %ymm3,%ymm4,%ymm4
-  DB  197,221,253,219                     ; vpaddw        %ymm3,%ymm4,%ymm3
+  DB  196,65,37,213,216                   ; vpmullw       %ymm8,%ymm11,%ymm11
+  DB  197,221,213,231                     ; vpmullw       %ymm7,%ymm4,%ymm4
+  DB  197,53,213,206                      ; vpmullw       %ymm6,%ymm9,%ymm9
+  DB  197,181,253,246                     ; vpaddw        %ymm6,%ymm9,%ymm6
+  DB  197,221,253,231                     ; vpaddw        %ymm7,%ymm4,%ymm4
+  DB  196,193,37,253,248                  ; vpaddw        %ymm8,%ymm11,%ymm7
   DB  197,213,253,192                     ; vpaddw        %ymm0,%ymm5,%ymm0
   DB  197,253,113,208,8                   ; vpsrlw        $0x8,%ymm0,%ymm0
-  DB  197,229,113,211,8                   ; vpsrlw        $0x8,%ymm3,%ymm3
-  DB  196,227,101,56,224,1                ; vinserti128   $0x1,%xmm0,%ymm3,%ymm4
-  DB  196,227,101,70,192,49               ; vperm2i128    $0x31,%ymm0,%ymm3,%ymm0
-  DB  197,221,103,192                     ; vpackuswb     %ymm0,%ymm4,%ymm0
-  DB  197,229,118,219                     ; vpcmpeqd      %ymm3,%ymm3,%ymm3
-  DB  197,237,239,211                     ; vpxor         %ymm3,%ymm2,%ymm2
-  DB  196,226,125,48,217                  ; vpmovzxbw     %xmm1,%ymm3
-  DB  196,227,125,57,204,1                ; vextracti128  $0x1,%ymm1,%xmm4
-  DB  196,226,125,48,228                  ; vpmovzxbw     %xmm4,%ymm4
-  DB  196,226,125,48,234                  ; vpmovzxbw     %xmm2,%ymm5
-  DB  196,227,125,57,210,1                ; vextracti128  $0x1,%ymm2,%xmm2
-  DB  196,226,125,48,210                  ; vpmovzxbw     %xmm2,%ymm2
-  DB  197,237,213,212                     ; vpmullw       %ymm4,%ymm2,%ymm2
-  DB  197,213,213,235                     ; vpmullw       %ymm3,%ymm5,%ymm5
-  DB  197,213,253,219                     ; vpaddw        %ymm3,%ymm5,%ymm3
-  DB  197,237,253,212                     ; vpaddw        %ymm4,%ymm2,%ymm2
-  DB  197,237,113,210,8                   ; vpsrlw        $0x8,%ymm2,%ymm2
-  DB  197,229,113,211,8                   ; vpsrlw        $0x8,%ymm3,%ymm3
-  DB  196,227,101,56,226,1                ; vinserti128   $0x1,%xmm2,%ymm3,%ymm4
-  DB  196,227,101,70,210,49               ; vperm2i128    $0x31,%ymm2,%ymm3,%ymm2
-  DB  197,221,103,210                     ; vpackuswb     %ymm2,%ymm4,%ymm2
-  DB  197,237,252,192                     ; vpaddb        %ymm0,%ymm2,%ymm0
+  DB  197,213,113,215,8                   ; vpsrlw        $0x8,%ymm7,%ymm5
+  DB  197,221,113,212,8                   ; vpsrlw        $0x8,%ymm4,%ymm4
+  DB  197,205,113,214,8                   ; vpsrlw        $0x8,%ymm6,%ymm6
+  DB  196,227,77,56,252,1                 ; vinserti128   $0x1,%xmm4,%ymm6,%ymm7
+  DB  196,227,77,70,228,49                ; vperm2i128    $0x31,%ymm4,%ymm6,%ymm4
+  DB  197,197,103,228                     ; vpackuswb     %ymm4,%ymm7,%ymm4
+  DB  196,227,85,56,240,1                 ; vinserti128   $0x1,%xmm0,%ymm5,%ymm6
+  DB  196,227,85,70,192,49                ; vperm2i128    $0x31,%ymm0,%ymm5,%ymm0
+  DB  197,205,103,232                     ; vpackuswb     %ymm0,%ymm6,%ymm5
+  DB  196,193,93,252,194                  ; vpaddb        %ymm10,%ymm4,%ymm0
+  DB  197,213,252,201                     ; vpaddb        %ymm1,%ymm5,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,7                        ; and           $0x7,%r9b
-  DB  197,233,239,210                     ; vpxor         %xmm2,%xmm2,%xmm2
+  DB  65,128,225,15                       ; and           $0xf,%r9b
+  DB  197,217,239,228                     ; vpxor         %xmm4,%xmm4,%xmm4
   DB  65,254,201                          ; dec           %r9b
-  DB  65,128,249,6                        ; cmp           $0x6,%r9b
-  DB  15,135,49,255,255,255               ; ja            c36 <_sk_lerp_u8_hsw_8bit+0x27>
+  DB  65,128,249,14                       ; cmp           $0xe,%r9b
+  DB  15,135,135,254,255,255              ; ja            1a3f <_sk_lerp_u8_hsw_8bit+0x27>
   DB  65,15,182,193                       ; movzbl        %r9b,%eax
-  DB  72,141,13,124,0,0,0                 ; lea           0x7c(%rip),%rcx        # d8c <_sk_lerp_u8_hsw_8bit+0x17d>
+  DB  72,141,13,201,0,0,0                 ; lea           0xc9(%rip),%rcx        # 1c8c <_sk_lerp_u8_hsw_8bit+0x274>
   DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
   DB  72,1,200                            ; add           %rcx,%rax
   DB  255,224                             ; jmpq          *%rax
   DB  66,15,182,4,2                       ; movzbl        (%rdx,%r8,1),%eax
-  DB  197,249,110,208                     ; vmovd         %eax,%xmm2
-  DB  233,15,255,255,255                  ; jmpq          c36 <_sk_lerp_u8_hsw_8bit+0x27>
-  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
-  DB  197,233,239,210                     ; vpxor         %xmm2,%xmm2,%xmm2
-  DB  197,233,196,208,2                   ; vpinsrw       $0x2,%eax,%xmm2,%xmm2
+  DB  197,249,110,224                     ; vmovd         %eax,%xmm4
+  DB  233,101,254,255,255                 ; jmpq          1a3f <_sk_lerp_u8_hsw_8bit+0x27>
+  DB  197,217,239,228                     ; vpxor         %xmm4,%xmm4,%xmm4
+  DB  196,163,89,32,100,2,2,2             ; vpinsrb       $0x2,0x2(%rdx,%r8,1),%xmm4,%xmm4
   DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
-  DB  197,249,110,216                     ; vmovd         %eax,%xmm3
-  DB  196,226,121,48,219                  ; vpmovzxbw     %xmm3,%xmm3
-  DB  196,227,105,2,211,1                 ; vpblendd      $0x1,%xmm3,%xmm2,%xmm2
-  DB  233,231,254,255,255                 ; jmpq          c36 <_sk_lerp_u8_hsw_8bit+0x27>
-  DB  66,15,182,68,2,6                    ; movzbl        0x6(%rdx,%r8,1),%eax
-  DB  197,233,239,210                     ; vpxor         %xmm2,%xmm2,%xmm2
-  DB  197,233,196,208,6                   ; vpinsrw       $0x6,%eax,%xmm2,%xmm2
-  DB  66,15,182,68,2,5                    ; movzbl        0x5(%rdx,%r8,1),%eax
-  DB  197,233,196,208,5                   ; vpinsrw       $0x5,%eax,%xmm2,%xmm2
-  DB  66,15,182,68,2,4                    ; movzbl        0x4(%rdx,%r8,1),%eax
-  DB  197,233,196,208,4                   ; vpinsrw       $0x4,%eax,%xmm2,%xmm2
-  DB  196,161,121,110,28,2                ; vmovd         (%rdx,%r8,1),%xmm3
-  DB  196,226,121,48,219                  ; vpmovzxbw     %xmm3,%xmm3
-  DB  196,227,97,2,210,12                 ; vpblendd      $0xc,%xmm2,%xmm3,%xmm2
-  DB  233,172,254,255,255                 ; jmpq          c36 <_sk_lerp_u8_hsw_8bit+0x27>
-  DB  102,144                             ; xchg          %ax,%ax
-  DB  141                                 ; (bad)
+  DB  197,249,110,232                     ; vmovd         %eax,%xmm5
+  DB  196,227,89,14,229,1                 ; vpblendw      $0x1,%xmm5,%xmm4,%xmm4
+  DB  233,69,254,255,255                  ; jmpq          1a3f <_sk_lerp_u8_hsw_8bit+0x27>
+  DB  197,217,239,228                     ; vpxor         %xmm4,%xmm4,%xmm4
+  DB  196,163,89,32,100,2,6,6             ; vpinsrb       $0x6,0x6(%rdx,%r8,1),%xmm4,%xmm4
+  DB  196,163,89,32,100,2,5,5             ; vpinsrb       $0x5,0x5(%rdx,%r8,1),%xmm4,%xmm4
+  DB  196,163,89,32,100,2,4,4             ; vpinsrb       $0x4,0x4(%rdx,%r8,1),%xmm4,%xmm4
+  DB  196,161,121,110,44,2                ; vmovd         (%rdx,%r8,1),%xmm5
+  DB  196,227,89,2,229,1                  ; vpblendd      $0x1,%xmm5,%xmm4,%xmm4
+  DB  233,24,254,255,255                  ; jmpq          1a3f <_sk_lerp_u8_hsw_8bit+0x27>
+  DB  197,217,239,228                     ; vpxor         %xmm4,%xmm4,%xmm4
+  DB  196,163,89,32,100,2,10,10           ; vpinsrb       $0xa,0xa(%rdx,%r8,1),%xmm4,%xmm4
+  DB  196,163,89,32,100,2,9,9             ; vpinsrb       $0x9,0x9(%rdx,%r8,1),%xmm4,%xmm4
+  DB  196,163,89,32,100,2,8,8             ; vpinsrb       $0x8,0x8(%rdx,%r8,1),%xmm4,%xmm4
+  DB  196,161,122,126,44,2                ; vmovq         (%rdx,%r8,1),%xmm5
+  DB  196,227,81,2,228,12                 ; vpblendd      $0xc,%xmm4,%xmm5,%xmm4
+  DB  233,235,253,255,255                 ; jmpq          1a3f <_sk_lerp_u8_hsw_8bit+0x27>
+  DB  197,217,239,228                     ; vpxor         %xmm4,%xmm4,%xmm4
+  DB  196,163,89,32,100,2,14,14           ; vpinsrb       $0xe,0xe(%rdx,%r8,1),%xmm4,%xmm4
+  DB  196,163,89,32,100,2,13,13           ; vpinsrb       $0xd,0xd(%rdx,%r8,1),%xmm4,%xmm4
+  DB  196,163,89,32,100,2,12,12           ; vpinsrb       $0xc,0xc(%rdx,%r8,1),%xmm4,%xmm4
+  DB  196,161,122,126,44,2                ; vmovq         (%rdx,%r8,1),%xmm5
+  DB  196,163,81,34,108,2,8,2             ; vpinsrd       $0x2,0x8(%rdx,%r8,1),%xmm5,%xmm5
+  DB  196,227,81,2,228,8                  ; vpblendd      $0x8,%xmm4,%xmm5,%xmm4
+  DB  233,182,253,255,255                 ; jmpq          1a3f <_sk_lerp_u8_hsw_8bit+0x27>
+  DB  15,31,0                             ; nopl          (%rax)
+  DB  64,255                              ; rex           (bad)
+  DB  255                                 ; (bad)
+  DB  255,90,255                          ; lcall         *-0x1(%rdx)
+  DB  255                                 ; (bad)
+  DB  255,78,255                          ; decl          -0x1(%rsi)
+  DB  255                                 ; (bad)
+  DB  255,138,255,255,255,130             ; decl          -0x7d000001(%rdx)
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
-  DB  255,170,255,255,255,155             ; ljmp          *-0x64000001(%rdx)
+  DB  255                                 ; (bad)
+  DB  122,255                             ; jp            1ca1 <_sk_lerp_u8_hsw_8bit+0x289>
+  DB  255                                 ; (bad)
+  DB  255,110,255                         ; ljmp          *-0x1(%rsi)
+  DB  255                                 ; (bad)
+  DB  255,183,255,255,255,175             ; pushq         -0x50000001(%rdi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,167,255,255,255,155             ; jmpq          *-0x64000001(%rdi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,228                             ; jmpq          *%rsp
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
-  DB  232,255,255,255,221                 ; callq         ffffffffde000d9c <_sk_xor__hsw_8bit+0xffffffffddfffaa1>
+  DB  220,255                             ; fdivr         %st,%st(7)
+  DB  255                                 ; (bad)
+  DB  255,212                             ; callq         *%rsp
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
-  DB  255,210                             ; callq         *%rdx
-  DB  255                                 ; (bad)
-  DB  255                                 ; (bad)
-  DB  255,195                             ; inc           %ebx
+  DB  255,200                             ; dec           %eax
   DB  255                                 ; (bad)
   DB  255                                 ; (bad)
   DB  255                                 ; .byte         0xff
@@ -39403,389 +40336,689 @@ _sk_lerp_u8_hsw_8bit LABEL PROC
 PUBLIC _sk_move_src_dst_hsw_8bit
 _sk_move_src_dst_hsw_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  197,252,40,200                      ; vmovaps       %ymm0,%ymm1
+  DB  197,252,40,208                      ; vmovaps       %ymm0,%ymm2
+  DB  197,252,40,217                      ; vmovaps       %ymm1,%ymm3
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_move_dst_src_hsw_8bit
 _sk_move_dst_src_hsw_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  197,252,40,193                      ; vmovaps       %ymm1,%ymm0
+  DB  197,252,40,194                      ; vmovaps       %ymm2,%ymm0
+  DB  197,252,40,203                      ; vmovaps       %ymm3,%ymm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_black_color_hsw_8bit
 _sk_black_color_hsw_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  196,226,125,25,5,141,9,0,0          ; vbroadcastsd  0x98d(%rip),%ymm0        # 1750 <_sk_xor__hsw_8bit+0x455>
+  DB  196,226,125,24,5,245,11,0,0         ; vbroadcastss  0xbf5(%rip),%ymm0        # 28e0 <_sk_xor__hsw_8bit+0x18f>
+  DB  197,252,40,200                      ; vmovaps       %ymm0,%ymm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_white_color_hsw_8bit
 _sk_white_color_hsw_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  197,253,118,192                     ; vpcmpeqd      %ymm0,%ymm0,%ymm0
+  DB  197,245,118,201                     ; vpcmpeqd      %ymm1,%ymm1,%ymm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_clear_hsw_8bit
 _sk_clear_hsw_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  197,252,87,192                      ; vxorps        %ymm0,%ymm0,%ymm0
+  DB  197,244,87,201                      ; vxorps        %ymm1,%ymm1,%ymm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_srcatop_hsw_8bit
 _sk_srcatop_hsw_8bit LABEL PROC
-  DB  197,253,111,21,163,7,0,0            ; vmovdqa       0x7a3(%rip),%ymm2        # 1580 <_sk_xor__hsw_8bit+0x285>
-  DB  196,226,117,0,218                   ; vpshufb       %ymm2,%ymm1,%ymm3
-  DB  196,226,125,48,224                  ; vpmovzxbw     %xmm0,%ymm4
-  DB  196,227,125,57,197,1                ; vextracti128  $0x1,%ymm0,%xmm5
+  DB  197,125,111,5,143,13,0,0            ; vmovdqa       0xd8f(%rip),%ymm8        # 2aa0 <_sk_xor__hsw_8bit+0x34f>
+  DB  196,194,101,0,224                   ; vpshufb       %ymm8,%ymm3,%ymm4
+  DB  196,194,109,0,232                   ; vpshufb       %ymm8,%ymm2,%ymm5
+  DB  196,98,125,48,208                   ; vpmovzxbw     %xmm0,%ymm10
+  DB  196,227,125,57,198,1                ; vextracti128  $0x1,%ymm0,%xmm6
+  DB  196,226,125,48,246                  ; vpmovzxbw     %xmm6,%ymm6
+  DB  196,98,125,48,201                   ; vpmovzxbw     %xmm1,%ymm9
+  DB  196,227,125,57,207,1                ; vextracti128  $0x1,%ymm1,%xmm7
+  DB  196,226,125,48,255                  ; vpmovzxbw     %xmm7,%ymm7
+  DB  196,98,125,48,221                   ; vpmovzxbw     %xmm5,%ymm11
+  DB  196,227,125,57,237,1                ; vextracti128  $0x1,%ymm5,%xmm5
   DB  196,226,125,48,237                  ; vpmovzxbw     %xmm5,%ymm5
-  DB  196,226,125,48,243                  ; vpmovzxbw     %xmm3,%ymm6
-  DB  196,227,125,57,219,1                ; vextracti128  $0x1,%ymm3,%xmm3
-  DB  196,226,125,48,219                  ; vpmovzxbw     %xmm3,%ymm3
-  DB  197,229,213,221                     ; vpmullw       %ymm5,%ymm3,%ymm3
-  DB  197,205,213,244                     ; vpmullw       %ymm4,%ymm6,%ymm6
-  DB  197,205,253,228                     ; vpaddw        %ymm4,%ymm6,%ymm4
-  DB  197,229,253,221                     ; vpaddw        %ymm5,%ymm3,%ymm3
-  DB  197,229,113,211,8                   ; vpsrlw        $0x8,%ymm3,%ymm3
-  DB  197,221,113,212,8                   ; vpsrlw        $0x8,%ymm4,%ymm4
-  DB  196,227,93,56,235,1                 ; vinserti128   $0x1,%xmm3,%ymm4,%ymm5
-  DB  196,227,93,70,219,49                ; vperm2i128    $0x31,%ymm3,%ymm4,%ymm3
-  DB  197,213,103,219                     ; vpackuswb     %ymm3,%ymm5,%ymm3
-  DB  196,226,125,0,194                   ; vpshufb       %ymm2,%ymm0,%ymm0
-  DB  197,237,118,210                     ; vpcmpeqd      %ymm2,%ymm2,%ymm2
-  DB  197,253,239,194                     ; vpxor         %ymm2,%ymm0,%ymm0
-  DB  196,226,125,48,209                  ; vpmovzxbw     %xmm1,%ymm2
-  DB  196,227,125,57,204,1                ; vextracti128  $0x1,%ymm1,%xmm4
+  DB  196,98,125,48,228                   ; vpmovzxbw     %xmm4,%ymm12
+  DB  196,227,125,57,228,1                ; vextracti128  $0x1,%ymm4,%xmm4
   DB  196,226,125,48,228                  ; vpmovzxbw     %xmm4,%ymm4
-  DB  196,226,125,48,232                  ; vpmovzxbw     %xmm0,%ymm5
+  DB  197,221,213,231                     ; vpmullw       %ymm7,%ymm4,%ymm4
+  DB  196,65,29,213,225                   ; vpmullw       %ymm9,%ymm12,%ymm12
+  DB  197,213,213,238                     ; vpmullw       %ymm6,%ymm5,%ymm5
+  DB  196,65,37,213,218                   ; vpmullw       %ymm10,%ymm11,%ymm11
+  DB  196,65,37,253,210                   ; vpaddw        %ymm10,%ymm11,%ymm10
+  DB  197,213,253,238                     ; vpaddw        %ymm6,%ymm5,%ymm5
+  DB  196,193,29,253,241                  ; vpaddw        %ymm9,%ymm12,%ymm6
+  DB  197,221,253,231                     ; vpaddw        %ymm7,%ymm4,%ymm4
+  DB  197,197,113,212,8                   ; vpsrlw        $0x8,%ymm4,%ymm7
+  DB  197,205,113,214,8                   ; vpsrlw        $0x8,%ymm6,%ymm6
+  DB  197,221,113,213,8                   ; vpsrlw        $0x8,%ymm5,%ymm4
+  DB  196,193,85,113,210,8                ; vpsrlw        $0x8,%ymm10,%ymm5
+  DB  196,99,85,56,204,1                  ; vinserti128   $0x1,%xmm4,%ymm5,%ymm9
+  DB  196,227,85,70,228,49                ; vperm2i128    $0x31,%ymm4,%ymm5,%ymm4
+  DB  197,53,103,204                      ; vpackuswb     %ymm4,%ymm9,%ymm9
+  DB  196,227,77,56,239,1                 ; vinserti128   $0x1,%xmm7,%ymm6,%ymm5
+  DB  196,227,77,70,247,49                ; vperm2i128    $0x31,%ymm7,%ymm6,%ymm6
+  DB  197,213,103,238                     ; vpackuswb     %ymm6,%ymm5,%ymm5
+  DB  196,194,125,0,192                   ; vpshufb       %ymm8,%ymm0,%ymm0
+  DB  196,194,117,0,200                   ; vpshufb       %ymm8,%ymm1,%ymm1
+  DB  197,205,118,246                     ; vpcmpeqd      %ymm6,%ymm6,%ymm6
+  DB  197,245,239,206                     ; vpxor         %ymm6,%ymm1,%ymm1
+  DB  197,253,239,198                     ; vpxor         %ymm6,%ymm0,%ymm0
+  DB  196,226,125,48,242                  ; vpmovzxbw     %xmm2,%ymm6
+  DB  196,227,125,57,215,1                ; vextracti128  $0x1,%ymm2,%xmm7
+  DB  196,226,125,48,255                  ; vpmovzxbw     %xmm7,%ymm7
+  DB  196,98,125,48,195                   ; vpmovzxbw     %xmm3,%ymm8
+  DB  196,227,125,57,220,1                ; vextracti128  $0x1,%ymm3,%xmm4
+  DB  196,226,125,48,228                  ; vpmovzxbw     %xmm4,%ymm4
+  DB  196,98,125,48,208                   ; vpmovzxbw     %xmm0,%ymm10
   DB  196,227,125,57,192,1                ; vextracti128  $0x1,%ymm0,%xmm0
   DB  196,226,125,48,192                  ; vpmovzxbw     %xmm0,%ymm0
-  DB  197,253,213,196                     ; vpmullw       %ymm4,%ymm0,%ymm0
-  DB  197,213,213,234                     ; vpmullw       %ymm2,%ymm5,%ymm5
-  DB  197,213,253,210                     ; vpaddw        %ymm2,%ymm5,%ymm2
-  DB  197,253,253,196                     ; vpaddw        %ymm4,%ymm0,%ymm0
+  DB  196,98,125,48,217                   ; vpmovzxbw     %xmm1,%ymm11
+  DB  196,227,125,57,201,1                ; vextracti128  $0x1,%ymm1,%xmm1
+  DB  196,226,125,48,201                  ; vpmovzxbw     %xmm1,%ymm1
+  DB  197,221,213,201                     ; vpmullw       %ymm1,%ymm4,%ymm1
+  DB  196,65,61,213,219                   ; vpmullw       %ymm11,%ymm8,%ymm11
+  DB  197,197,213,192                     ; vpmullw       %ymm0,%ymm7,%ymm0
+  DB  196,65,77,213,210                   ; vpmullw       %ymm10,%ymm6,%ymm10
+  DB  197,173,253,246                     ; vpaddw        %ymm6,%ymm10,%ymm6
+  DB  197,253,253,199                     ; vpaddw        %ymm7,%ymm0,%ymm0
+  DB  196,193,37,253,248                  ; vpaddw        %ymm8,%ymm11,%ymm7
+  DB  197,245,253,204                     ; vpaddw        %ymm4,%ymm1,%ymm1
+  DB  197,245,113,209,8                   ; vpsrlw        $0x8,%ymm1,%ymm1
+  DB  197,221,113,215,8                   ; vpsrlw        $0x8,%ymm7,%ymm4
   DB  197,253,113,208,8                   ; vpsrlw        $0x8,%ymm0,%ymm0
-  DB  197,237,113,210,8                   ; vpsrlw        $0x8,%ymm2,%ymm2
-  DB  196,227,109,56,224,1                ; vinserti128   $0x1,%xmm0,%ymm2,%ymm4
-  DB  196,227,109,70,192,49               ; vperm2i128    $0x31,%ymm0,%ymm2,%ymm0
-  DB  197,221,103,192                     ; vpackuswb     %ymm0,%ymm4,%ymm0
-  DB  197,253,252,195                     ; vpaddb        %ymm3,%ymm0,%ymm0
+  DB  197,205,113,214,8                   ; vpsrlw        $0x8,%ymm6,%ymm6
+  DB  196,227,77,56,248,1                 ; vinserti128   $0x1,%xmm0,%ymm6,%ymm7
+  DB  196,227,77,70,192,49                ; vperm2i128    $0x31,%ymm0,%ymm6,%ymm0
+  DB  197,197,103,192                     ; vpackuswb     %ymm0,%ymm7,%ymm0
+  DB  196,227,93,56,241,1                 ; vinserti128   $0x1,%xmm1,%ymm4,%ymm6
+  DB  196,227,93,70,201,49                ; vperm2i128    $0x31,%ymm1,%ymm4,%ymm1
+  DB  197,205,103,201                     ; vpackuswb     %ymm1,%ymm6,%ymm1
+  DB  196,193,125,252,193                 ; vpaddb        %ymm9,%ymm0,%ymm0
+  DB  197,245,252,205                     ; vpaddb        %ymm5,%ymm1,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_dstatop_hsw_8bit
 _sk_dstatop_hsw_8bit LABEL PROC
-  DB  197,253,111,21,13,7,0,0             ; vmovdqa       0x70d(%rip),%ymm2        # 15a0 <_sk_xor__hsw_8bit+0x2a5>
-  DB  196,226,125,0,218                   ; vpshufb       %ymm2,%ymm0,%ymm3
-  DB  196,226,125,48,225                  ; vpmovzxbw     %xmm1,%ymm4
-  DB  196,227,125,57,205,1                ; vextracti128  $0x1,%ymm1,%xmm5
+  DB  197,125,111,5,74,12,0,0             ; vmovdqa       0xc4a(%rip),%ymm8        # 2ac0 <_sk_xor__hsw_8bit+0x36f>
+  DB  196,194,117,0,224                   ; vpshufb       %ymm8,%ymm1,%ymm4
+  DB  196,194,125,0,232                   ; vpshufb       %ymm8,%ymm0,%ymm5
+  DB  196,98,125,48,210                   ; vpmovzxbw     %xmm2,%ymm10
+  DB  196,227,125,57,214,1                ; vextracti128  $0x1,%ymm2,%xmm6
+  DB  196,226,125,48,246                  ; vpmovzxbw     %xmm6,%ymm6
+  DB  196,98,125,48,203                   ; vpmovzxbw     %xmm3,%ymm9
+  DB  196,227,125,57,223,1                ; vextracti128  $0x1,%ymm3,%xmm7
+  DB  196,226,125,48,255                  ; vpmovzxbw     %xmm7,%ymm7
+  DB  196,98,125,48,221                   ; vpmovzxbw     %xmm5,%ymm11
+  DB  196,227,125,57,237,1                ; vextracti128  $0x1,%ymm5,%xmm5
   DB  196,226,125,48,237                  ; vpmovzxbw     %xmm5,%ymm5
-  DB  196,226,125,48,243                  ; vpmovzxbw     %xmm3,%ymm6
-  DB  196,227,125,57,219,1                ; vextracti128  $0x1,%ymm3,%xmm3
-  DB  196,226,125,48,219                  ; vpmovzxbw     %xmm3,%ymm3
-  DB  197,229,213,221                     ; vpmullw       %ymm5,%ymm3,%ymm3
-  DB  197,205,213,244                     ; vpmullw       %ymm4,%ymm6,%ymm6
-  DB  197,205,253,228                     ; vpaddw        %ymm4,%ymm6,%ymm4
-  DB  197,229,253,221                     ; vpaddw        %ymm5,%ymm3,%ymm3
-  DB  197,229,113,211,8                   ; vpsrlw        $0x8,%ymm3,%ymm3
-  DB  197,221,113,212,8                   ; vpsrlw        $0x8,%ymm4,%ymm4
-  DB  196,227,93,56,235,1                 ; vinserti128   $0x1,%xmm3,%ymm4,%ymm5
-  DB  196,227,93,70,219,49                ; vperm2i128    $0x31,%ymm3,%ymm4,%ymm3
-  DB  197,213,103,219                     ; vpackuswb     %ymm3,%ymm5,%ymm3
-  DB  196,226,117,0,210                   ; vpshufb       %ymm2,%ymm1,%ymm2
-  DB  197,221,118,228                     ; vpcmpeqd      %ymm4,%ymm4,%ymm4
-  DB  197,237,239,212                     ; vpxor         %ymm4,%ymm2,%ymm2
-  DB  196,226,125,48,224                  ; vpmovzxbw     %xmm0,%ymm4
+  DB  196,98,125,48,228                   ; vpmovzxbw     %xmm4,%ymm12
+  DB  196,227,125,57,228,1                ; vextracti128  $0x1,%ymm4,%xmm4
+  DB  196,226,125,48,228                  ; vpmovzxbw     %xmm4,%ymm4
+  DB  197,197,213,228                     ; vpmullw       %ymm4,%ymm7,%ymm4
+  DB  196,65,53,213,228                   ; vpmullw       %ymm12,%ymm9,%ymm12
+  DB  197,205,213,237                     ; vpmullw       %ymm5,%ymm6,%ymm5
+  DB  196,65,45,213,219                   ; vpmullw       %ymm11,%ymm10,%ymm11
+  DB  196,65,37,253,210                   ; vpaddw        %ymm10,%ymm11,%ymm10
+  DB  197,213,253,238                     ; vpaddw        %ymm6,%ymm5,%ymm5
+  DB  196,193,29,253,241                  ; vpaddw        %ymm9,%ymm12,%ymm6
+  DB  197,221,253,231                     ; vpaddw        %ymm7,%ymm4,%ymm4
+  DB  197,197,113,212,8                   ; vpsrlw        $0x8,%ymm4,%ymm7
+  DB  197,205,113,214,8                   ; vpsrlw        $0x8,%ymm6,%ymm6
+  DB  197,221,113,213,8                   ; vpsrlw        $0x8,%ymm5,%ymm4
+  DB  196,193,85,113,210,8                ; vpsrlw        $0x8,%ymm10,%ymm5
+  DB  196,99,85,56,204,1                  ; vinserti128   $0x1,%xmm4,%ymm5,%ymm9
+  DB  196,227,85,70,228,49                ; vperm2i128    $0x31,%ymm4,%ymm5,%ymm4
+  DB  197,181,103,228                     ; vpackuswb     %ymm4,%ymm9,%ymm4
+  DB  196,227,77,56,239,1                 ; vinserti128   $0x1,%xmm7,%ymm6,%ymm5
+  DB  196,227,77,70,247,49                ; vperm2i128    $0x31,%ymm7,%ymm6,%ymm6
+  DB  197,213,103,238                     ; vpackuswb     %ymm6,%ymm5,%ymm5
+  DB  196,194,109,0,240                   ; vpshufb       %ymm8,%ymm2,%ymm6
+  DB  196,194,101,0,248                   ; vpshufb       %ymm8,%ymm3,%ymm7
+  DB  196,65,61,118,192                   ; vpcmpeqd      %ymm8,%ymm8,%ymm8
+  DB  196,193,69,239,248                  ; vpxor         %ymm8,%ymm7,%ymm7
+  DB  196,193,77,239,240                  ; vpxor         %ymm8,%ymm6,%ymm6
+  DB  196,98,125,48,192                   ; vpmovzxbw     %xmm0,%ymm8
   DB  196,227,125,57,192,1                ; vextracti128  $0x1,%ymm0,%xmm0
   DB  196,226,125,48,192                  ; vpmovzxbw     %xmm0,%ymm0
-  DB  196,226,125,48,234                  ; vpmovzxbw     %xmm2,%ymm5
-  DB  196,227,125,57,210,1                ; vextracti128  $0x1,%ymm2,%xmm2
-  DB  196,226,125,48,210                  ; vpmovzxbw     %xmm2,%ymm2
-  DB  197,237,213,208                     ; vpmullw       %ymm0,%ymm2,%ymm2
-  DB  197,213,213,236                     ; vpmullw       %ymm4,%ymm5,%ymm5
-  DB  197,213,253,228                     ; vpaddw        %ymm4,%ymm5,%ymm4
-  DB  197,237,253,192                     ; vpaddw        %ymm0,%ymm2,%ymm0
+  DB  196,98,125,48,201                   ; vpmovzxbw     %xmm1,%ymm9
+  DB  196,227,125,57,201,1                ; vextracti128  $0x1,%ymm1,%xmm1
+  DB  196,226,125,48,201                  ; vpmovzxbw     %xmm1,%ymm1
+  DB  196,98,125,48,214                   ; vpmovzxbw     %xmm6,%ymm10
+  DB  196,227,125,57,246,1                ; vextracti128  $0x1,%ymm6,%xmm6
+  DB  196,226,125,48,246                  ; vpmovzxbw     %xmm6,%ymm6
+  DB  196,98,125,48,223                   ; vpmovzxbw     %xmm7,%ymm11
+  DB  196,227,125,57,255,1                ; vextracti128  $0x1,%ymm7,%xmm7
+  DB  196,226,125,48,255                  ; vpmovzxbw     %xmm7,%ymm7
+  DB  197,197,213,249                     ; vpmullw       %ymm1,%ymm7,%ymm7
+  DB  196,65,37,213,217                   ; vpmullw       %ymm9,%ymm11,%ymm11
+  DB  197,205,213,240                     ; vpmullw       %ymm0,%ymm6,%ymm6
+  DB  196,65,45,213,208                   ; vpmullw       %ymm8,%ymm10,%ymm10
+  DB  196,65,45,253,192                   ; vpaddw        %ymm8,%ymm10,%ymm8
+  DB  197,205,253,192                     ; vpaddw        %ymm0,%ymm6,%ymm0
+  DB  196,193,37,253,241                  ; vpaddw        %ymm9,%ymm11,%ymm6
+  DB  197,197,253,201                     ; vpaddw        %ymm1,%ymm7,%ymm1
+  DB  197,245,113,209,8                   ; vpsrlw        $0x8,%ymm1,%ymm1
+  DB  197,205,113,214,8                   ; vpsrlw        $0x8,%ymm6,%ymm6
   DB  197,253,113,208,8                   ; vpsrlw        $0x8,%ymm0,%ymm0
-  DB  197,237,113,212,8                   ; vpsrlw        $0x8,%ymm4,%ymm2
-  DB  196,227,109,56,224,1                ; vinserti128   $0x1,%xmm0,%ymm2,%ymm4
-  DB  196,227,109,70,192,49               ; vperm2i128    $0x31,%ymm0,%ymm2,%ymm0
-  DB  197,221,103,192                     ; vpackuswb     %ymm0,%ymm4,%ymm0
-  DB  197,253,252,195                     ; vpaddb        %ymm3,%ymm0,%ymm0
+  DB  196,193,69,113,208,8                ; vpsrlw        $0x8,%ymm8,%ymm7
+  DB  196,99,69,56,192,1                  ; vinserti128   $0x1,%xmm0,%ymm7,%ymm8
+  DB  196,227,69,70,192,49                ; vperm2i128    $0x31,%ymm0,%ymm7,%ymm0
+  DB  197,189,103,192                     ; vpackuswb     %ymm0,%ymm8,%ymm0
+  DB  196,227,77,56,249,1                 ; vinserti128   $0x1,%xmm1,%ymm6,%ymm7
+  DB  196,227,77,70,201,49                ; vperm2i128    $0x31,%ymm1,%ymm6,%ymm1
+  DB  197,197,103,201                     ; vpackuswb     %ymm1,%ymm7,%ymm1
+  DB  197,253,252,196                     ; vpaddb        %ymm4,%ymm0,%ymm0
+  DB  197,245,252,205                     ; vpaddb        %ymm5,%ymm1,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_srcin_hsw_8bit
 _sk_srcin_hsw_8bit LABEL PROC
-  DB  196,226,117,0,21,118,6,0,0          ; vpshufb       0x676(%rip),%ymm1,%ymm2        # 15c0 <_sk_xor__hsw_8bit+0x2c5>
-  DB  196,226,125,48,216                  ; vpmovzxbw     %xmm0,%ymm3
+  DB  197,253,111,37,1,11,0,0             ; vmovdqa       0xb01(%rip),%ymm4        # 2ae0 <_sk_xor__hsw_8bit+0x38f>
+  DB  196,226,101,0,236                   ; vpshufb       %ymm4,%ymm3,%ymm5
+  DB  196,226,109,0,228                   ; vpshufb       %ymm4,%ymm2,%ymm4
+  DB  196,226,125,48,240                  ; vpmovzxbw     %xmm0,%ymm6
   DB  196,227,125,57,192,1                ; vextracti128  $0x1,%ymm0,%xmm0
   DB  196,226,125,48,192                  ; vpmovzxbw     %xmm0,%ymm0
-  DB  196,226,125,48,226                  ; vpmovzxbw     %xmm2,%ymm4
-  DB  196,227,125,57,210,1                ; vextracti128  $0x1,%ymm2,%xmm2
-  DB  196,226,125,48,210                  ; vpmovzxbw     %xmm2,%ymm2
-  DB  197,237,213,208                     ; vpmullw       %ymm0,%ymm2,%ymm2
-  DB  197,221,213,227                     ; vpmullw       %ymm3,%ymm4,%ymm4
-  DB  197,221,253,219                     ; vpaddw        %ymm3,%ymm4,%ymm3
-  DB  197,237,253,192                     ; vpaddw        %ymm0,%ymm2,%ymm0
+  DB  196,226,125,48,249                  ; vpmovzxbw     %xmm1,%ymm7
+  DB  196,227,125,57,201,1                ; vextracti128  $0x1,%ymm1,%xmm1
+  DB  196,226,125,48,201                  ; vpmovzxbw     %xmm1,%ymm1
+  DB  196,98,125,48,196                   ; vpmovzxbw     %xmm4,%ymm8
+  DB  196,227,125,57,228,1                ; vextracti128  $0x1,%ymm4,%xmm4
+  DB  196,226,125,48,228                  ; vpmovzxbw     %xmm4,%ymm4
+  DB  196,98,125,48,205                   ; vpmovzxbw     %xmm5,%ymm9
+  DB  196,227,125,57,237,1                ; vextracti128  $0x1,%ymm5,%xmm5
+  DB  196,226,125,48,237                  ; vpmovzxbw     %xmm5,%ymm5
+  DB  197,213,213,233                     ; vpmullw       %ymm1,%ymm5,%ymm5
+  DB  197,53,213,207                      ; vpmullw       %ymm7,%ymm9,%ymm9
+  DB  197,221,213,224                     ; vpmullw       %ymm0,%ymm4,%ymm4
+  DB  197,61,213,198                      ; vpmullw       %ymm6,%ymm8,%ymm8
+  DB  197,189,253,246                     ; vpaddw        %ymm6,%ymm8,%ymm6
+  DB  197,221,253,192                     ; vpaddw        %ymm0,%ymm4,%ymm0
+  DB  197,181,253,231                     ; vpaddw        %ymm7,%ymm9,%ymm4
+  DB  197,213,253,201                     ; vpaddw        %ymm1,%ymm5,%ymm1
+  DB  197,245,113,209,8                   ; vpsrlw        $0x8,%ymm1,%ymm1
+  DB  197,221,113,212,8                   ; vpsrlw        $0x8,%ymm4,%ymm4
   DB  197,253,113,208,8                   ; vpsrlw        $0x8,%ymm0,%ymm0
-  DB  197,237,113,211,8                   ; vpsrlw        $0x8,%ymm3,%ymm2
-  DB  196,227,109,56,216,1                ; vinserti128   $0x1,%xmm0,%ymm2,%ymm3
-  DB  196,227,109,70,192,49               ; vperm2i128    $0x31,%ymm0,%ymm2,%ymm0
-  DB  197,229,103,192                     ; vpackuswb     %ymm0,%ymm3,%ymm0
+  DB  197,213,113,214,8                   ; vpsrlw        $0x8,%ymm6,%ymm5
+  DB  196,227,85,56,240,1                 ; vinserti128   $0x1,%xmm0,%ymm5,%ymm6
+  DB  196,227,85,70,192,49                ; vperm2i128    $0x31,%ymm0,%ymm5,%ymm0
+  DB  197,205,103,192                     ; vpackuswb     %ymm0,%ymm6,%ymm0
+  DB  196,227,93,56,233,1                 ; vinserti128   $0x1,%xmm1,%ymm4,%ymm5
+  DB  196,227,93,70,201,49                ; vperm2i128    $0x31,%ymm1,%ymm4,%ymm1
+  DB  197,213,103,201                     ; vpackuswb     %ymm1,%ymm5,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_dstin_hsw_8bit
 _sk_dstin_hsw_8bit LABEL PROC
-  DB  196,226,125,0,5,63,6,0,0            ; vpshufb       0x63f(%rip),%ymm0,%ymm0        # 15e0 <_sk_xor__hsw_8bit+0x2e5>
-  DB  196,226,125,48,209                  ; vpmovzxbw     %xmm1,%ymm2
-  DB  196,227,125,57,203,1                ; vextracti128  $0x1,%ymm1,%xmm3
-  DB  196,226,125,48,219                  ; vpmovzxbw     %xmm3,%ymm3
-  DB  196,226,125,48,224                  ; vpmovzxbw     %xmm0,%ymm4
+  DB  197,253,111,37,119,10,0,0           ; vmovdqa       0xa77(%rip),%ymm4        # 2b00 <_sk_xor__hsw_8bit+0x3af>
+  DB  196,226,117,0,204                   ; vpshufb       %ymm4,%ymm1,%ymm1
+  DB  196,226,125,0,196                   ; vpshufb       %ymm4,%ymm0,%ymm0
+  DB  196,226,125,48,226                  ; vpmovzxbw     %xmm2,%ymm4
+  DB  196,227,125,57,213,1                ; vextracti128  $0x1,%ymm2,%xmm5
+  DB  196,226,125,48,237                  ; vpmovzxbw     %xmm5,%ymm5
+  DB  196,226,125,48,243                  ; vpmovzxbw     %xmm3,%ymm6
+  DB  196,227,125,57,223,1                ; vextracti128  $0x1,%ymm3,%xmm7
+  DB  196,226,125,48,255                  ; vpmovzxbw     %xmm7,%ymm7
+  DB  196,98,125,48,192                   ; vpmovzxbw     %xmm0,%ymm8
   DB  196,227,125,57,192,1                ; vextracti128  $0x1,%ymm0,%xmm0
   DB  196,226,125,48,192                  ; vpmovzxbw     %xmm0,%ymm0
-  DB  197,253,213,195                     ; vpmullw       %ymm3,%ymm0,%ymm0
-  DB  197,221,213,226                     ; vpmullw       %ymm2,%ymm4,%ymm4
-  DB  197,221,253,210                     ; vpaddw        %ymm2,%ymm4,%ymm2
-  DB  197,253,253,195                     ; vpaddw        %ymm3,%ymm0,%ymm0
+  DB  196,98,125,48,201                   ; vpmovzxbw     %xmm1,%ymm9
+  DB  196,227,125,57,201,1                ; vextracti128  $0x1,%ymm1,%xmm1
+  DB  196,226,125,48,201                  ; vpmovzxbw     %xmm1,%ymm1
+  DB  197,197,213,201                     ; vpmullw       %ymm1,%ymm7,%ymm1
+  DB  196,65,77,213,201                   ; vpmullw       %ymm9,%ymm6,%ymm9
+  DB  197,213,213,192                     ; vpmullw       %ymm0,%ymm5,%ymm0
+  DB  196,65,93,213,192                   ; vpmullw       %ymm8,%ymm4,%ymm8
+  DB  197,189,253,228                     ; vpaddw        %ymm4,%ymm8,%ymm4
+  DB  197,253,253,197                     ; vpaddw        %ymm5,%ymm0,%ymm0
+  DB  197,181,253,238                     ; vpaddw        %ymm6,%ymm9,%ymm5
+  DB  197,245,253,207                     ; vpaddw        %ymm7,%ymm1,%ymm1
+  DB  197,245,113,209,8                   ; vpsrlw        $0x8,%ymm1,%ymm1
+  DB  197,213,113,213,8                   ; vpsrlw        $0x8,%ymm5,%ymm5
   DB  197,253,113,208,8                   ; vpsrlw        $0x8,%ymm0,%ymm0
-  DB  197,237,113,210,8                   ; vpsrlw        $0x8,%ymm2,%ymm2
-  DB  196,227,109,56,216,1                ; vinserti128   $0x1,%xmm0,%ymm2,%ymm3
-  DB  196,227,109,70,192,49               ; vperm2i128    $0x31,%ymm0,%ymm2,%ymm0
-  DB  197,229,103,192                     ; vpackuswb     %ymm0,%ymm3,%ymm0
+  DB  197,221,113,212,8                   ; vpsrlw        $0x8,%ymm4,%ymm4
+  DB  196,227,93,56,240,1                 ; vinserti128   $0x1,%xmm0,%ymm4,%ymm6
+  DB  196,227,93,70,192,49                ; vperm2i128    $0x31,%ymm0,%ymm4,%ymm0
+  DB  197,205,103,192                     ; vpackuswb     %ymm0,%ymm6,%ymm0
+  DB  196,227,85,56,225,1                 ; vinserti128   $0x1,%xmm1,%ymm5,%ymm4
+  DB  196,227,85,70,201,49                ; vperm2i128    $0x31,%ymm1,%ymm5,%ymm1
+  DB  197,221,103,201                     ; vpackuswb     %ymm1,%ymm4,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_srcout_hsw_8bit
 _sk_srcout_hsw_8bit LABEL PROC
-  DB  196,226,117,0,21,8,6,0,0            ; vpshufb       0x608(%rip),%ymm1,%ymm2        # 1600 <_sk_xor__hsw_8bit+0x305>
-  DB  197,229,118,219                     ; vpcmpeqd      %ymm3,%ymm3,%ymm3
-  DB  197,237,239,211                     ; vpxor         %ymm3,%ymm2,%ymm2
-  DB  196,226,125,48,216                  ; vpmovzxbw     %xmm0,%ymm3
+  DB  197,253,111,37,235,9,0,0            ; vmovdqa       0x9eb(%rip),%ymm4        # 2b20 <_sk_xor__hsw_8bit+0x3cf>
+  DB  196,226,109,0,236                   ; vpshufb       %ymm4,%ymm2,%ymm5
+  DB  196,226,101,0,228                   ; vpshufb       %ymm4,%ymm3,%ymm4
+  DB  197,205,118,246                     ; vpcmpeqd      %ymm6,%ymm6,%ymm6
+  DB  197,221,239,230                     ; vpxor         %ymm6,%ymm4,%ymm4
+  DB  197,213,239,238                     ; vpxor         %ymm6,%ymm5,%ymm5
+  DB  196,226,125,48,240                  ; vpmovzxbw     %xmm0,%ymm6
   DB  196,227,125,57,192,1                ; vextracti128  $0x1,%ymm0,%xmm0
   DB  196,226,125,48,192                  ; vpmovzxbw     %xmm0,%ymm0
-  DB  196,226,125,48,226                  ; vpmovzxbw     %xmm2,%ymm4
-  DB  196,227,125,57,210,1                ; vextracti128  $0x1,%ymm2,%xmm2
-  DB  196,226,125,48,210                  ; vpmovzxbw     %xmm2,%ymm2
-  DB  197,237,213,208                     ; vpmullw       %ymm0,%ymm2,%ymm2
-  DB  197,221,213,227                     ; vpmullw       %ymm3,%ymm4,%ymm4
-  DB  197,221,253,219                     ; vpaddw        %ymm3,%ymm4,%ymm3
-  DB  197,237,253,192                     ; vpaddw        %ymm0,%ymm2,%ymm0
+  DB  196,226,125,48,249                  ; vpmovzxbw     %xmm1,%ymm7
+  DB  196,227,125,57,201,1                ; vextracti128  $0x1,%ymm1,%xmm1
+  DB  196,226,125,48,201                  ; vpmovzxbw     %xmm1,%ymm1
+  DB  196,98,125,48,197                   ; vpmovzxbw     %xmm5,%ymm8
+  DB  196,227,125,57,237,1                ; vextracti128  $0x1,%ymm5,%xmm5
+  DB  196,226,125,48,237                  ; vpmovzxbw     %xmm5,%ymm5
+  DB  196,98,125,48,204                   ; vpmovzxbw     %xmm4,%ymm9
+  DB  196,227,125,57,228,1                ; vextracti128  $0x1,%ymm4,%xmm4
+  DB  196,226,125,48,228                  ; vpmovzxbw     %xmm4,%ymm4
+  DB  197,221,213,225                     ; vpmullw       %ymm1,%ymm4,%ymm4
+  DB  197,53,213,207                      ; vpmullw       %ymm7,%ymm9,%ymm9
+  DB  197,213,213,232                     ; vpmullw       %ymm0,%ymm5,%ymm5
+  DB  197,61,213,198                      ; vpmullw       %ymm6,%ymm8,%ymm8
+  DB  197,189,253,246                     ; vpaddw        %ymm6,%ymm8,%ymm6
+  DB  197,213,253,192                     ; vpaddw        %ymm0,%ymm5,%ymm0
+  DB  197,181,253,239                     ; vpaddw        %ymm7,%ymm9,%ymm5
+  DB  197,221,253,201                     ; vpaddw        %ymm1,%ymm4,%ymm1
+  DB  197,245,113,209,8                   ; vpsrlw        $0x8,%ymm1,%ymm1
+  DB  197,221,113,213,8                   ; vpsrlw        $0x8,%ymm5,%ymm4
   DB  197,253,113,208,8                   ; vpsrlw        $0x8,%ymm0,%ymm0
-  DB  197,237,113,211,8                   ; vpsrlw        $0x8,%ymm3,%ymm2
-  DB  196,227,109,56,216,1                ; vinserti128   $0x1,%xmm0,%ymm2,%ymm3
-  DB  196,227,109,70,192,49               ; vperm2i128    $0x31,%ymm0,%ymm2,%ymm0
-  DB  197,229,103,192                     ; vpackuswb     %ymm0,%ymm3,%ymm0
+  DB  197,213,113,214,8                   ; vpsrlw        $0x8,%ymm6,%ymm5
+  DB  196,227,85,56,240,1                 ; vinserti128   $0x1,%xmm0,%ymm5,%ymm6
+  DB  196,227,85,70,192,49                ; vperm2i128    $0x31,%ymm0,%ymm5,%ymm0
+  DB  197,205,103,192                     ; vpackuswb     %ymm0,%ymm6,%ymm0
+  DB  196,227,93,56,233,1                 ; vinserti128   $0x1,%xmm1,%ymm4,%ymm5
+  DB  196,227,93,70,201,49                ; vperm2i128    $0x31,%ymm1,%ymm4,%ymm1
+  DB  197,213,103,201                     ; vpackuswb     %ymm1,%ymm5,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_dstout_hsw_8bit
 _sk_dstout_hsw_8bit LABEL PROC
-  DB  196,226,125,0,5,201,5,0,0           ; vpshufb       0x5c9(%rip),%ymm0,%ymm0        # 1620 <_sk_xor__hsw_8bit+0x325>
-  DB  197,237,118,210                     ; vpcmpeqd      %ymm2,%ymm2,%ymm2
-  DB  197,253,239,194                     ; vpxor         %ymm2,%ymm0,%ymm0
-  DB  196,226,125,48,209                  ; vpmovzxbw     %xmm1,%ymm2
-  DB  196,227,125,57,203,1                ; vextracti128  $0x1,%ymm1,%xmm3
-  DB  196,226,125,48,219                  ; vpmovzxbw     %xmm3,%ymm3
-  DB  196,226,125,48,224                  ; vpmovzxbw     %xmm0,%ymm4
+  DB  197,253,111,37,85,9,0,0             ; vmovdqa       0x955(%rip),%ymm4        # 2b40 <_sk_xor__hsw_8bit+0x3ef>
+  DB  196,226,125,0,196                   ; vpshufb       %ymm4,%ymm0,%ymm0
+  DB  196,226,117,0,204                   ; vpshufb       %ymm4,%ymm1,%ymm1
+  DB  197,221,118,228                     ; vpcmpeqd      %ymm4,%ymm4,%ymm4
+  DB  197,245,239,204                     ; vpxor         %ymm4,%ymm1,%ymm1
+  DB  197,253,239,196                     ; vpxor         %ymm4,%ymm0,%ymm0
+  DB  196,226,125,48,226                  ; vpmovzxbw     %xmm2,%ymm4
+  DB  196,227,125,57,213,1                ; vextracti128  $0x1,%ymm2,%xmm5
+  DB  196,226,125,48,237                  ; vpmovzxbw     %xmm5,%ymm5
+  DB  196,226,125,48,243                  ; vpmovzxbw     %xmm3,%ymm6
+  DB  196,227,125,57,223,1                ; vextracti128  $0x1,%ymm3,%xmm7
+  DB  196,226,125,48,255                  ; vpmovzxbw     %xmm7,%ymm7
+  DB  196,98,125,48,192                   ; vpmovzxbw     %xmm0,%ymm8
   DB  196,227,125,57,192,1                ; vextracti128  $0x1,%ymm0,%xmm0
   DB  196,226,125,48,192                  ; vpmovzxbw     %xmm0,%ymm0
-  DB  197,253,213,195                     ; vpmullw       %ymm3,%ymm0,%ymm0
-  DB  197,221,213,226                     ; vpmullw       %ymm2,%ymm4,%ymm4
-  DB  197,221,253,210                     ; vpaddw        %ymm2,%ymm4,%ymm2
-  DB  197,253,253,195                     ; vpaddw        %ymm3,%ymm0,%ymm0
+  DB  196,98,125,48,201                   ; vpmovzxbw     %xmm1,%ymm9
+  DB  196,227,125,57,201,1                ; vextracti128  $0x1,%ymm1,%xmm1
+  DB  196,226,125,48,201                  ; vpmovzxbw     %xmm1,%ymm1
+  DB  197,197,213,201                     ; vpmullw       %ymm1,%ymm7,%ymm1
+  DB  196,65,77,213,201                   ; vpmullw       %ymm9,%ymm6,%ymm9
+  DB  197,213,213,192                     ; vpmullw       %ymm0,%ymm5,%ymm0
+  DB  196,65,93,213,192                   ; vpmullw       %ymm8,%ymm4,%ymm8
+  DB  197,189,253,228                     ; vpaddw        %ymm4,%ymm8,%ymm4
+  DB  197,253,253,197                     ; vpaddw        %ymm5,%ymm0,%ymm0
+  DB  197,181,253,238                     ; vpaddw        %ymm6,%ymm9,%ymm5
+  DB  197,245,253,207                     ; vpaddw        %ymm7,%ymm1,%ymm1
+  DB  197,245,113,209,8                   ; vpsrlw        $0x8,%ymm1,%ymm1
+  DB  197,213,113,213,8                   ; vpsrlw        $0x8,%ymm5,%ymm5
   DB  197,253,113,208,8                   ; vpsrlw        $0x8,%ymm0,%ymm0
-  DB  197,237,113,210,8                   ; vpsrlw        $0x8,%ymm2,%ymm2
-  DB  196,227,109,56,216,1                ; vinserti128   $0x1,%xmm0,%ymm2,%ymm3
-  DB  196,227,109,70,192,49               ; vperm2i128    $0x31,%ymm0,%ymm2,%ymm0
-  DB  197,229,103,192                     ; vpackuswb     %ymm0,%ymm3,%ymm0
+  DB  197,221,113,212,8                   ; vpsrlw        $0x8,%ymm4,%ymm4
+  DB  196,227,93,56,240,1                 ; vinserti128   $0x1,%xmm0,%ymm4,%ymm6
+  DB  196,227,93,70,192,49                ; vperm2i128    $0x31,%ymm0,%ymm4,%ymm0
+  DB  197,205,103,192                     ; vpackuswb     %ymm0,%ymm6,%ymm0
+  DB  196,227,85,56,225,1                 ; vinserti128   $0x1,%xmm1,%ymm5,%ymm4
+  DB  196,227,85,70,201,49                ; vperm2i128    $0x31,%ymm1,%ymm5,%ymm1
+  DB  197,221,103,201                     ; vpackuswb     %ymm1,%ymm4,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_srcover_hsw_8bit
 _sk_srcover_hsw_8bit LABEL PROC
-  DB  196,226,125,0,21,138,5,0,0          ; vpshufb       0x58a(%rip),%ymm0,%ymm2        # 1640 <_sk_xor__hsw_8bit+0x345>
-  DB  196,226,125,48,217                  ; vpmovzxbw     %xmm1,%ymm3
-  DB  196,227,125,57,204,1                ; vextracti128  $0x1,%ymm1,%xmm4
+  DB  197,253,111,37,189,8,0,0            ; vmovdqa       0x8bd(%rip),%ymm4        # 2b60 <_sk_xor__hsw_8bit+0x40f>
+  DB  196,226,117,0,236                   ; vpshufb       %ymm4,%ymm1,%ymm5
+  DB  196,226,125,0,228                   ; vpshufb       %ymm4,%ymm0,%ymm4
+  DB  196,98,125,48,202                   ; vpmovzxbw     %xmm2,%ymm9
+  DB  196,227,125,57,215,1                ; vextracti128  $0x1,%ymm2,%xmm7
+  DB  196,226,125,48,255                  ; vpmovzxbw     %xmm7,%ymm7
+  DB  196,98,125,48,195                   ; vpmovzxbw     %xmm3,%ymm8
+  DB  196,227,125,57,222,1                ; vextracti128  $0x1,%ymm3,%xmm6
+  DB  196,226,125,48,246                  ; vpmovzxbw     %xmm6,%ymm6
+  DB  196,98,125,48,212                   ; vpmovzxbw     %xmm4,%ymm10
+  DB  196,227,125,57,228,1                ; vextracti128  $0x1,%ymm4,%xmm4
   DB  196,226,125,48,228                  ; vpmovzxbw     %xmm4,%ymm4
-  DB  196,226,125,48,234                  ; vpmovzxbw     %xmm2,%ymm5
-  DB  196,227,125,57,210,1                ; vextracti128  $0x1,%ymm2,%xmm2
-  DB  196,226,125,48,210                  ; vpmovzxbw     %xmm2,%ymm2
-  DB  197,237,213,212                     ; vpmullw       %ymm4,%ymm2,%ymm2
-  DB  197,213,213,235                     ; vpmullw       %ymm3,%ymm5,%ymm5
-  DB  197,213,253,219                     ; vpaddw        %ymm3,%ymm5,%ymm3
-  DB  197,237,253,212                     ; vpaddw        %ymm4,%ymm2,%ymm2
-  DB  197,237,113,210,8                   ; vpsrlw        $0x8,%ymm2,%ymm2
-  DB  197,229,113,211,8                   ; vpsrlw        $0x8,%ymm3,%ymm3
-  DB  196,227,101,56,226,1                ; vinserti128   $0x1,%xmm2,%ymm3,%ymm4
-  DB  196,227,101,70,210,49               ; vperm2i128    $0x31,%ymm2,%ymm3,%ymm2
-  DB  197,221,103,210                     ; vpackuswb     %ymm2,%ymm4,%ymm2
-  DB  197,245,252,192                     ; vpaddb        %ymm0,%ymm1,%ymm0
-  DB  197,253,248,194                     ; vpsubb        %ymm2,%ymm0,%ymm0
+  DB  196,98,125,48,221                   ; vpmovzxbw     %xmm5,%ymm11
+  DB  196,227,125,57,237,1                ; vextracti128  $0x1,%ymm5,%xmm5
+  DB  196,226,125,48,237                  ; vpmovzxbw     %xmm5,%ymm5
+  DB  197,205,213,237                     ; vpmullw       %ymm5,%ymm6,%ymm5
+  DB  196,65,61,213,219                   ; vpmullw       %ymm11,%ymm8,%ymm11
+  DB  197,197,213,228                     ; vpmullw       %ymm4,%ymm7,%ymm4
+  DB  196,65,53,213,210                   ; vpmullw       %ymm10,%ymm9,%ymm10
+  DB  196,65,45,253,201                   ; vpaddw        %ymm9,%ymm10,%ymm9
+  DB  197,221,253,231                     ; vpaddw        %ymm7,%ymm4,%ymm4
+  DB  196,193,37,253,248                  ; vpaddw        %ymm8,%ymm11,%ymm7
+  DB  197,213,253,238                     ; vpaddw        %ymm6,%ymm5,%ymm5
+  DB  197,213,113,213,8                   ; vpsrlw        $0x8,%ymm5,%ymm5
+  DB  197,205,113,215,8                   ; vpsrlw        $0x8,%ymm7,%ymm6
+  DB  197,221,113,212,8                   ; vpsrlw        $0x8,%ymm4,%ymm4
+  DB  196,193,69,113,209,8                ; vpsrlw        $0x8,%ymm9,%ymm7
+  DB  196,99,69,56,196,1                  ; vinserti128   $0x1,%xmm4,%ymm7,%ymm8
+  DB  196,227,69,70,228,49                ; vperm2i128    $0x31,%ymm4,%ymm7,%ymm4
+  DB  197,189,103,228                     ; vpackuswb     %ymm4,%ymm8,%ymm4
+  DB  196,227,77,56,253,1                 ; vinserti128   $0x1,%xmm5,%ymm6,%ymm7
+  DB  196,227,77,70,237,49                ; vperm2i128    $0x31,%ymm5,%ymm6,%ymm5
+  DB  197,197,103,237                     ; vpackuswb     %ymm5,%ymm7,%ymm5
+  DB  197,229,252,201                     ; vpaddb        %ymm1,%ymm3,%ymm1
+  DB  197,237,252,192                     ; vpaddb        %ymm0,%ymm2,%ymm0
+  DB  197,253,248,196                     ; vpsubb        %ymm4,%ymm0,%ymm0
+  DB  197,245,248,205                     ; vpsubb        %ymm5,%ymm1,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_dstover_hsw_8bit
 _sk_dstover_hsw_8bit LABEL PROC
-  DB  196,226,117,0,21,75,5,0,0           ; vpshufb       0x54b(%rip),%ymm1,%ymm2        # 1660 <_sk_xor__hsw_8bit+0x365>
-  DB  196,226,125,48,216                  ; vpmovzxbw     %xmm0,%ymm3
-  DB  196,227,125,57,196,1                ; vextracti128  $0x1,%ymm0,%xmm4
+  DB  197,253,111,37,30,8,0,0             ; vmovdqa       0x81e(%rip),%ymm4        # 2b80 <_sk_xor__hsw_8bit+0x42f>
+  DB  196,226,101,0,236                   ; vpshufb       %ymm4,%ymm3,%ymm5
+  DB  196,226,109,0,228                   ; vpshufb       %ymm4,%ymm2,%ymm4
+  DB  196,98,125,48,200                   ; vpmovzxbw     %xmm0,%ymm9
+  DB  196,227,125,57,199,1                ; vextracti128  $0x1,%ymm0,%xmm7
+  DB  196,226,125,48,255                  ; vpmovzxbw     %xmm7,%ymm7
+  DB  196,98,125,48,193                   ; vpmovzxbw     %xmm1,%ymm8
+  DB  196,227,125,57,206,1                ; vextracti128  $0x1,%ymm1,%xmm6
+  DB  196,226,125,48,246                  ; vpmovzxbw     %xmm6,%ymm6
+  DB  196,98,125,48,212                   ; vpmovzxbw     %xmm4,%ymm10
+  DB  196,227,125,57,228,1                ; vextracti128  $0x1,%ymm4,%xmm4
   DB  196,226,125,48,228                  ; vpmovzxbw     %xmm4,%ymm4
-  DB  196,226,125,48,234                  ; vpmovzxbw     %xmm2,%ymm5
-  DB  196,227,125,57,210,1                ; vextracti128  $0x1,%ymm2,%xmm2
-  DB  196,226,125,48,210                  ; vpmovzxbw     %xmm2,%ymm2
-  DB  197,237,213,212                     ; vpmullw       %ymm4,%ymm2,%ymm2
-  DB  197,213,213,235                     ; vpmullw       %ymm3,%ymm5,%ymm5
-  DB  197,213,253,219                     ; vpaddw        %ymm3,%ymm5,%ymm3
-  DB  197,237,253,212                     ; vpaddw        %ymm4,%ymm2,%ymm2
-  DB  197,237,113,210,8                   ; vpsrlw        $0x8,%ymm2,%ymm2
-  DB  197,229,113,211,8                   ; vpsrlw        $0x8,%ymm3,%ymm3
-  DB  196,227,101,56,226,1                ; vinserti128   $0x1,%xmm2,%ymm3,%ymm4
-  DB  196,227,101,70,210,49               ; vperm2i128    $0x31,%ymm2,%ymm3,%ymm2
-  DB  197,221,103,210                     ; vpackuswb     %ymm2,%ymm4,%ymm2
-  DB  197,245,252,192                     ; vpaddb        %ymm0,%ymm1,%ymm0
-  DB  197,253,248,194                     ; vpsubb        %ymm2,%ymm0,%ymm0
+  DB  196,98,125,48,221                   ; vpmovzxbw     %xmm5,%ymm11
+  DB  196,227,125,57,237,1                ; vextracti128  $0x1,%ymm5,%xmm5
+  DB  196,226,125,48,237                  ; vpmovzxbw     %xmm5,%ymm5
+  DB  197,213,213,238                     ; vpmullw       %ymm6,%ymm5,%ymm5
+  DB  196,65,37,213,216                   ; vpmullw       %ymm8,%ymm11,%ymm11
+  DB  197,221,213,231                     ; vpmullw       %ymm7,%ymm4,%ymm4
+  DB  196,65,45,213,209                   ; vpmullw       %ymm9,%ymm10,%ymm10
+  DB  196,65,45,253,201                   ; vpaddw        %ymm9,%ymm10,%ymm9
+  DB  197,221,253,231                     ; vpaddw        %ymm7,%ymm4,%ymm4
+  DB  196,193,37,253,248                  ; vpaddw        %ymm8,%ymm11,%ymm7
+  DB  197,213,253,238                     ; vpaddw        %ymm6,%ymm5,%ymm5
+  DB  197,213,113,213,8                   ; vpsrlw        $0x8,%ymm5,%ymm5
+  DB  197,205,113,215,8                   ; vpsrlw        $0x8,%ymm7,%ymm6
+  DB  197,221,113,212,8                   ; vpsrlw        $0x8,%ymm4,%ymm4
+  DB  196,193,69,113,209,8                ; vpsrlw        $0x8,%ymm9,%ymm7
+  DB  196,99,69,56,196,1                  ; vinserti128   $0x1,%xmm4,%ymm7,%ymm8
+  DB  196,227,69,70,228,49                ; vperm2i128    $0x31,%ymm4,%ymm7,%ymm4
+  DB  197,189,103,228                     ; vpackuswb     %ymm4,%ymm8,%ymm4
+  DB  196,227,77,56,253,1                 ; vinserti128   $0x1,%xmm5,%ymm6,%ymm7
+  DB  196,227,77,70,237,49                ; vperm2i128    $0x31,%ymm5,%ymm6,%ymm5
+  DB  197,197,103,237                     ; vpackuswb     %ymm5,%ymm7,%ymm5
+  DB  197,229,252,201                     ; vpaddb        %ymm1,%ymm3,%ymm1
+  DB  197,237,252,192                     ; vpaddb        %ymm0,%ymm2,%ymm0
+  DB  197,253,248,196                     ; vpsubb        %ymm4,%ymm0,%ymm0
+  DB  197,245,248,205                     ; vpsubb        %ymm5,%ymm1,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_modulate_hsw_8bit
 _sk_modulate_hsw_8bit LABEL PROC
-  DB  196,226,125,48,208                  ; vpmovzxbw     %xmm0,%ymm2
+  DB  196,226,125,48,224                  ; vpmovzxbw     %xmm0,%ymm4
   DB  196,227,125,57,192,1                ; vextracti128  $0x1,%ymm0,%xmm0
   DB  196,226,125,48,192                  ; vpmovzxbw     %xmm0,%ymm0
-  DB  196,226,125,48,217                  ; vpmovzxbw     %xmm1,%ymm3
-  DB  196,227,125,57,204,1                ; vextracti128  $0x1,%ymm1,%xmm4
-  DB  196,226,125,48,228                  ; vpmovzxbw     %xmm4,%ymm4
-  DB  197,221,213,224                     ; vpmullw       %ymm0,%ymm4,%ymm4
-  DB  197,229,213,218                     ; vpmullw       %ymm2,%ymm3,%ymm3
-  DB  197,229,253,210                     ; vpaddw        %ymm2,%ymm3,%ymm2
-  DB  197,221,253,192                     ; vpaddw        %ymm0,%ymm4,%ymm0
+  DB  196,226,125,48,233                  ; vpmovzxbw     %xmm1,%ymm5
+  DB  196,227,125,57,201,1                ; vextracti128  $0x1,%ymm1,%xmm1
+  DB  196,226,125,48,201                  ; vpmovzxbw     %xmm1,%ymm1
+  DB  196,98,125,48,202                   ; vpmovzxbw     %xmm2,%ymm9
+  DB  196,227,125,57,215,1                ; vextracti128  $0x1,%ymm2,%xmm7
+  DB  196,226,125,48,255                  ; vpmovzxbw     %xmm7,%ymm7
+  DB  196,98,125,48,195                   ; vpmovzxbw     %xmm3,%ymm8
+  DB  196,227,125,57,222,1                ; vextracti128  $0x1,%ymm3,%xmm6
+  DB  196,226,125,48,246                  ; vpmovzxbw     %xmm6,%ymm6
+  DB  197,205,213,241                     ; vpmullw       %ymm1,%ymm6,%ymm6
+  DB  197,61,213,197                      ; vpmullw       %ymm5,%ymm8,%ymm8
+  DB  197,197,213,248                     ; vpmullw       %ymm0,%ymm7,%ymm7
+  DB  197,53,213,204                      ; vpmullw       %ymm4,%ymm9,%ymm9
+  DB  197,181,253,228                     ; vpaddw        %ymm4,%ymm9,%ymm4
+  DB  197,197,253,192                     ; vpaddw        %ymm0,%ymm7,%ymm0
+  DB  197,189,253,237                     ; vpaddw        %ymm5,%ymm8,%ymm5
+  DB  197,205,253,201                     ; vpaddw        %ymm1,%ymm6,%ymm1
+  DB  197,245,113,209,8                   ; vpsrlw        $0x8,%ymm1,%ymm1
+  DB  197,213,113,213,8                   ; vpsrlw        $0x8,%ymm5,%ymm5
   DB  197,253,113,208,8                   ; vpsrlw        $0x8,%ymm0,%ymm0
-  DB  197,237,113,210,8                   ; vpsrlw        $0x8,%ymm2,%ymm2
-  DB  196,227,109,56,216,1                ; vinserti128   $0x1,%xmm0,%ymm2,%ymm3
-  DB  196,227,109,70,192,49               ; vperm2i128    $0x31,%ymm0,%ymm2,%ymm0
-  DB  197,229,103,192                     ; vpackuswb     %ymm0,%ymm3,%ymm0
+  DB  197,221,113,212,8                   ; vpsrlw        $0x8,%ymm4,%ymm4
+  DB  196,227,93,56,240,1                 ; vinserti128   $0x1,%xmm0,%ymm4,%ymm6
+  DB  196,227,93,70,192,49                ; vperm2i128    $0x31,%ymm0,%ymm4,%ymm0
+  DB  197,205,103,192                     ; vpackuswb     %ymm0,%ymm6,%ymm0
+  DB  196,227,85,56,225,1                 ; vinserti128   $0x1,%xmm1,%ymm5,%ymm4
+  DB  196,227,85,70,201,49                ; vperm2i128    $0x31,%ymm1,%ymm5,%ymm1
+  DB  197,221,103,201                     ; vpackuswb     %ymm1,%ymm4,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_multiply_hsw_8bit
 _sk_multiply_hsw_8bit LABEL PROC
-  DB  197,253,111,37,191,4,0,0            ; vmovdqa       0x4bf(%rip),%ymm4        # 1680 <_sk_xor__hsw_8bit+0x385>
-  DB  196,226,117,0,212                   ; vpshufb       %ymm4,%ymm1,%ymm2
-  DB  197,213,118,237                     ; vpcmpeqd      %ymm5,%ymm5,%ymm5
-  DB  197,237,239,245                     ; vpxor         %ymm5,%ymm2,%ymm6
-  DB  196,226,125,48,208                  ; vpmovzxbw     %xmm0,%ymm2
-  DB  196,227,125,57,195,1                ; vextracti128  $0x1,%ymm0,%xmm3
-  DB  196,226,125,48,219                  ; vpmovzxbw     %xmm3,%ymm3
-  DB  196,226,125,48,254                  ; vpmovzxbw     %xmm6,%ymm7
-  DB  196,227,125,57,246,1                ; vextracti128  $0x1,%ymm6,%xmm6
-  DB  196,226,125,48,246                  ; vpmovzxbw     %xmm6,%ymm6
-  DB  197,205,213,243                     ; vpmullw       %ymm3,%ymm6,%ymm6
-  DB  197,197,213,250                     ; vpmullw       %ymm2,%ymm7,%ymm7
-  DB  197,197,253,250                     ; vpaddw        %ymm2,%ymm7,%ymm7
-  DB  197,205,253,243                     ; vpaddw        %ymm3,%ymm6,%ymm6
-  DB  197,205,113,214,8                   ; vpsrlw        $0x8,%ymm6,%ymm6
-  DB  197,197,113,215,8                   ; vpsrlw        $0x8,%ymm7,%ymm7
-  DB  196,99,69,56,198,1                  ; vinserti128   $0x1,%xmm6,%ymm7,%ymm8
-  DB  196,227,69,70,246,49                ; vperm2i128    $0x31,%ymm6,%ymm7,%ymm6
-  DB  197,189,103,246                     ; vpackuswb     %ymm6,%ymm8,%ymm6
-  DB  196,226,125,0,196                   ; vpshufb       %ymm4,%ymm0,%ymm0
-  DB  197,253,239,197                     ; vpxor         %ymm5,%ymm0,%ymm0
-  DB  196,226,125,48,225                  ; vpmovzxbw     %xmm1,%ymm4
-  DB  196,227,125,57,205,1                ; vextracti128  $0x1,%ymm1,%xmm5
+  DB  72,131,236,56                       ; sub           $0x38,%rsp
+  DB  197,253,111,243                     ; vmovdqa       %ymm3,%ymm6
+  DB  197,253,111,218                     ; vmovdqa       %ymm2,%ymm3
+  DB  197,125,111,13,219,6,0,0            ; vmovdqa       0x6db(%rip),%ymm9        # 2ba0 <_sk_xor__hsw_8bit+0x44f>
+  DB  196,194,101,0,225                   ; vpshufb       %ymm9,%ymm3,%ymm4
+  DB  196,194,77,0,233                    ; vpshufb       %ymm9,%ymm6,%ymm5
+  DB  196,65,45,118,210                   ; vpcmpeqd      %ymm10,%ymm10,%ymm10
+  DB  196,65,85,239,194                   ; vpxor         %ymm10,%ymm5,%ymm8
+  DB  196,65,93,239,218                   ; vpxor         %ymm10,%ymm4,%ymm11
+  DB  196,98,125,48,232                   ; vpmovzxbw     %xmm0,%ymm13
+  DB  196,227,125,57,197,1                ; vextracti128  $0x1,%ymm0,%xmm5
+  DB  196,98,125,48,245                   ; vpmovzxbw     %xmm5,%ymm14
+  DB  196,226,125,48,209                  ; vpmovzxbw     %xmm1,%ymm2
+  DB  196,227,125,57,207,1                ; vextracti128  $0x1,%ymm1,%xmm7
+  DB  196,226,125,48,255                  ; vpmovzxbw     %xmm7,%ymm7
+  DB  196,66,125,48,227                   ; vpmovzxbw     %xmm11,%ymm12
+  DB  196,99,125,57,220,1                 ; vextracti128  $0x1,%ymm11,%xmm4
+  DB  196,226,125,48,228                  ; vpmovzxbw     %xmm4,%ymm4
+  DB  196,66,125,48,216                   ; vpmovzxbw     %xmm8,%ymm11
+  DB  196,99,125,57,197,1                 ; vextracti128  $0x1,%ymm8,%xmm5
   DB  196,226,125,48,237                  ; vpmovzxbw     %xmm5,%ymm5
-  DB  196,226,125,48,248                  ; vpmovzxbw     %xmm0,%ymm7
-  DB  196,227,125,57,192,1                ; vextracti128  $0x1,%ymm0,%xmm0
-  DB  196,226,125,48,192                  ; vpmovzxbw     %xmm0,%ymm0
-  DB  197,253,213,197                     ; vpmullw       %ymm5,%ymm0,%ymm0
-  DB  197,197,213,252                     ; vpmullw       %ymm4,%ymm7,%ymm7
-  DB  197,197,253,252                     ; vpaddw        %ymm4,%ymm7,%ymm7
-  DB  197,253,253,197                     ; vpaddw        %ymm5,%ymm0,%ymm0
+  DB  197,213,213,239                     ; vpmullw       %ymm7,%ymm5,%ymm5
+  DB  197,37,213,194                      ; vpmullw       %ymm2,%ymm11,%ymm8
+  DB  196,193,93,213,230                  ; vpmullw       %ymm14,%ymm4,%ymm4
+  DB  196,65,29,213,221                   ; vpmullw       %ymm13,%ymm12,%ymm11
+  DB  196,65,37,253,221                   ; vpaddw        %ymm13,%ymm11,%ymm11
+  DB  196,193,93,253,230                  ; vpaddw        %ymm14,%ymm4,%ymm4
+  DB  197,61,253,194                      ; vpaddw        %ymm2,%ymm8,%ymm8
+  DB  197,213,253,239                     ; vpaddw        %ymm7,%ymm5,%ymm5
+  DB  197,213,113,213,8                   ; vpsrlw        $0x8,%ymm5,%ymm5
+  DB  196,193,29,113,208,8                ; vpsrlw        $0x8,%ymm8,%ymm12
+  DB  197,221,113,212,8                   ; vpsrlw        $0x8,%ymm4,%ymm4
+  DB  196,193,61,113,211,8                ; vpsrlw        $0x8,%ymm11,%ymm8
+  DB  196,99,61,56,220,1                  ; vinserti128   $0x1,%xmm4,%ymm8,%ymm11
+  DB  196,227,61,70,228,49                ; vperm2i128    $0x31,%ymm4,%ymm8,%ymm4
+  DB  197,37,103,196                      ; vpackuswb     %ymm4,%ymm11,%ymm8
+  DB  196,227,29,56,229,1                 ; vinserti128   $0x1,%xmm5,%ymm12,%ymm4
+  DB  196,227,29,70,237,49                ; vperm2i128    $0x31,%ymm5,%ymm12,%ymm5
+  DB  197,93,103,221                      ; vpackuswb     %ymm5,%ymm4,%ymm11
+  DB  196,194,125,0,193                   ; vpshufb       %ymm9,%ymm0,%ymm0
+  DB  196,194,117,0,201                   ; vpshufb       %ymm9,%ymm1,%ymm1
+  DB  196,65,117,239,226                  ; vpxor         %ymm10,%ymm1,%ymm12
+  DB  196,193,125,239,226                 ; vpxor         %ymm10,%ymm0,%ymm4
+  DB  196,226,125,48,195                  ; vpmovzxbw     %xmm3,%ymm0
+  DB  196,227,125,57,217,1                ; vextracti128  $0x1,%ymm3,%xmm1
+  DB  196,226,125,48,201                  ; vpmovzxbw     %xmm1,%ymm1
+  DB  197,254,127,52,36                   ; vmovdqu       %ymm6,(%rsp)
+  DB  196,98,125,48,206                   ; vpmovzxbw     %xmm6,%ymm9
+  DB  196,227,125,57,245,1                ; vextracti128  $0x1,%ymm6,%xmm5
+  DB  196,98,125,48,213                   ; vpmovzxbw     %xmm5,%ymm10
+  DB  196,226,125,48,236                  ; vpmovzxbw     %xmm4,%ymm5
+  DB  196,227,125,57,228,1                ; vextracti128  $0x1,%ymm4,%xmm4
+  DB  196,226,125,48,228                  ; vpmovzxbw     %xmm4,%ymm4
+  DB  197,245,213,228                     ; vpmullw       %ymm4,%ymm1,%ymm4
+  DB  197,253,213,237                     ; vpmullw       %ymm5,%ymm0,%ymm5
+  DB  197,213,253,232                     ; vpaddw        %ymm0,%ymm5,%ymm5
+  DB  197,221,253,225                     ; vpaddw        %ymm1,%ymm4,%ymm4
+  DB  197,221,113,212,8                   ; vpsrlw        $0x8,%ymm4,%ymm4
+  DB  197,213,113,213,8                   ; vpsrlw        $0x8,%ymm5,%ymm5
+  DB  196,99,85,56,252,1                  ; vinserti128   $0x1,%xmm4,%ymm5,%ymm15
+  DB  196,227,85,70,228,49                ; vperm2i128    $0x31,%ymm4,%ymm5,%ymm4
+  DB  196,194,125,48,236                  ; vpmovzxbw     %xmm12,%ymm5
+  DB  196,99,125,57,230,1                 ; vextracti128  $0x1,%ymm12,%xmm6
+  DB  196,226,125,48,246                  ; vpmovzxbw     %xmm6,%ymm6
+  DB  197,173,213,246                     ; vpmullw       %ymm6,%ymm10,%ymm6
+  DB  197,181,213,237                     ; vpmullw       %ymm5,%ymm9,%ymm5
+  DB  196,193,85,253,233                  ; vpaddw        %ymm9,%ymm5,%ymm5
+  DB  196,193,77,253,242                  ; vpaddw        %ymm10,%ymm6,%ymm6
+  DB  197,205,113,214,8                   ; vpsrlw        $0x8,%ymm6,%ymm6
+  DB  197,213,113,213,8                   ; vpsrlw        $0x8,%ymm5,%ymm5
+  DB  197,133,103,228                     ; vpackuswb     %ymm4,%ymm15,%ymm4
+  DB  196,99,85,56,230,1                  ; vinserti128   $0x1,%xmm6,%ymm5,%ymm12
+  DB  196,227,85,70,238,49                ; vperm2i128    $0x31,%ymm6,%ymm5,%ymm5
+  DB  197,157,103,237                     ; vpackuswb     %ymm5,%ymm12,%ymm5
+  DB  196,193,85,252,235                  ; vpaddb        %ymm11,%ymm5,%ymm5
+  DB  196,193,93,252,224                  ; vpaddb        %ymm8,%ymm4,%ymm4
+  DB  196,193,125,213,197                 ; vpmullw       %ymm13,%ymm0,%ymm0
+  DB  196,193,125,253,197                 ; vpaddw        %ymm13,%ymm0,%ymm0
+  DB  196,193,117,213,206                 ; vpmullw       %ymm14,%ymm1,%ymm1
+  DB  196,193,117,253,206                 ; vpaddw        %ymm14,%ymm1,%ymm1
+  DB  197,181,213,242                     ; vpmullw       %ymm2,%ymm9,%ymm6
+  DB  197,205,253,210                     ; vpaddw        %ymm2,%ymm6,%ymm2
+  DB  197,173,213,247                     ; vpmullw       %ymm7,%ymm10,%ymm6
+  DB  197,205,253,247                     ; vpaddw        %ymm7,%ymm6,%ymm6
+  DB  197,245,113,209,8                   ; vpsrlw        $0x8,%ymm1,%ymm1
   DB  197,253,113,208,8                   ; vpsrlw        $0x8,%ymm0,%ymm0
-  DB  197,197,113,215,8                   ; vpsrlw        $0x8,%ymm7,%ymm7
-  DB  196,99,69,56,192,1                  ; vinserti128   $0x1,%xmm0,%ymm7,%ymm8
-  DB  196,227,69,70,192,49                ; vperm2i128    $0x31,%ymm0,%ymm7,%ymm0
-  DB  197,189,103,192                     ; vpackuswb     %ymm0,%ymm8,%ymm0
-  DB  197,253,252,198                     ; vpaddb        %ymm6,%ymm0,%ymm0
-  DB  197,213,213,235                     ; vpmullw       %ymm3,%ymm5,%ymm5
-  DB  197,221,213,226                     ; vpmullw       %ymm2,%ymm4,%ymm4
-  DB  197,221,253,210                     ; vpaddw        %ymm2,%ymm4,%ymm2
-  DB  197,213,253,219                     ; vpaddw        %ymm3,%ymm5,%ymm3
-  DB  197,229,113,211,8                   ; vpsrlw        $0x8,%ymm3,%ymm3
+  DB  196,227,125,56,249,1                ; vinserti128   $0x1,%xmm1,%ymm0,%ymm7
+  DB  196,227,125,70,193,49               ; vperm2i128    $0x31,%ymm1,%ymm0,%ymm0
+  DB  197,245,113,214,8                   ; vpsrlw        $0x8,%ymm6,%ymm1
   DB  197,237,113,210,8                   ; vpsrlw        $0x8,%ymm2,%ymm2
-  DB  196,227,109,56,227,1                ; vinserti128   $0x1,%xmm3,%ymm2,%ymm4
-  DB  196,227,109,70,211,49               ; vperm2i128    $0x31,%ymm3,%ymm2,%ymm2
-  DB  197,221,103,210                     ; vpackuswb     %ymm2,%ymm4,%ymm2
-  DB  197,253,252,194                     ; vpaddb        %ymm2,%ymm0,%ymm0
+  DB  197,197,103,192                     ; vpackuswb     %ymm0,%ymm7,%ymm0
+  DB  196,227,109,56,241,1                ; vinserti128   $0x1,%xmm1,%ymm2,%ymm6
+  DB  196,227,109,70,201,49               ; vperm2i128    $0x31,%ymm1,%ymm2,%ymm1
+  DB  197,205,103,201                     ; vpackuswb     %ymm1,%ymm6,%ymm1
+  DB  197,221,252,192                     ; vpaddb        %ymm0,%ymm4,%ymm0
+  DB  197,213,252,201                     ; vpaddb        %ymm1,%ymm5,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
+  DB  197,253,111,211                     ; vmovdqa       %ymm3,%ymm2
+  DB  197,252,16,28,36                    ; vmovups       (%rsp),%ymm3
+  DB  72,131,196,56                       ; add           $0x38,%rsp
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_screen_hsw_8bit
 _sk_screen_hsw_8bit LABEL PROC
-  DB  197,237,118,210                     ; vpcmpeqd      %ymm2,%ymm2,%ymm2
-  DB  197,253,239,210                     ; vpxor         %ymm2,%ymm0,%ymm2
-  DB  196,226,125,48,218                  ; vpmovzxbw     %xmm2,%ymm3
-  DB  196,227,125,57,210,1                ; vextracti128  $0x1,%ymm2,%xmm2
-  DB  196,226,125,48,210                  ; vpmovzxbw     %xmm2,%ymm2
-  DB  196,226,125,48,225                  ; vpmovzxbw     %xmm1,%ymm4
-  DB  196,227,125,57,205,1                ; vextracti128  $0x1,%ymm1,%xmm5
+  DB  197,221,118,228                     ; vpcmpeqd      %ymm4,%ymm4,%ymm4
+  DB  197,245,239,236                     ; vpxor         %ymm4,%ymm1,%ymm5
+  DB  197,253,239,228                     ; vpxor         %ymm4,%ymm0,%ymm4
+  DB  196,98,125,48,204                   ; vpmovzxbw     %xmm4,%ymm9
+  DB  196,227,125,57,228,1                ; vextracti128  $0x1,%ymm4,%xmm4
+  DB  196,226,125,48,228                  ; vpmovzxbw     %xmm4,%ymm4
+  DB  196,226,125,48,253                  ; vpmovzxbw     %xmm5,%ymm7
+  DB  196,227,125,57,237,1                ; vextracti128  $0x1,%ymm5,%xmm5
   DB  196,226,125,48,237                  ; vpmovzxbw     %xmm5,%ymm5
-  DB  197,213,213,234                     ; vpmullw       %ymm2,%ymm5,%ymm5
-  DB  197,221,213,227                     ; vpmullw       %ymm3,%ymm4,%ymm4
-  DB  197,221,253,219                     ; vpaddw        %ymm3,%ymm4,%ymm3
-  DB  197,213,253,210                     ; vpaddw        %ymm2,%ymm5,%ymm2
-  DB  197,237,113,210,8                   ; vpsrlw        $0x8,%ymm2,%ymm2
-  DB  197,229,113,211,8                   ; vpsrlw        $0x8,%ymm3,%ymm3
-  DB  196,227,101,56,226,1                ; vinserti128   $0x1,%xmm2,%ymm3,%ymm4
-  DB  196,227,101,70,210,49               ; vperm2i128    $0x31,%ymm2,%ymm3,%ymm2
-  DB  197,221,103,210                     ; vpackuswb     %ymm2,%ymm4,%ymm2
-  DB  197,237,252,192                     ; vpaddb        %ymm0,%ymm2,%ymm0
+  DB  196,98,125,48,194                   ; vpmovzxbw     %xmm2,%ymm8
+  DB  196,227,125,57,214,1                ; vextracti128  $0x1,%ymm2,%xmm6
+  DB  196,98,125,48,222                   ; vpmovzxbw     %xmm6,%ymm11
+  DB  196,98,125,48,211                   ; vpmovzxbw     %xmm3,%ymm10
+  DB  196,227,125,57,222,1                ; vextracti128  $0x1,%ymm3,%xmm6
+  DB  196,226,125,48,246                  ; vpmovzxbw     %xmm6,%ymm6
+  DB  197,205,213,245                     ; vpmullw       %ymm5,%ymm6,%ymm6
+  DB  197,45,213,215                      ; vpmullw       %ymm7,%ymm10,%ymm10
+  DB  197,37,213,220                      ; vpmullw       %ymm4,%ymm11,%ymm11
+  DB  196,65,61,213,193                   ; vpmullw       %ymm9,%ymm8,%ymm8
+  DB  196,65,61,253,193                   ; vpaddw        %ymm9,%ymm8,%ymm8
+  DB  197,165,253,228                     ; vpaddw        %ymm4,%ymm11,%ymm4
+  DB  197,173,253,255                     ; vpaddw        %ymm7,%ymm10,%ymm7
+  DB  197,205,253,237                     ; vpaddw        %ymm5,%ymm6,%ymm5
+  DB  197,213,113,213,8                   ; vpsrlw        $0x8,%ymm5,%ymm5
+  DB  197,205,113,215,8                   ; vpsrlw        $0x8,%ymm7,%ymm6
+  DB  197,221,113,212,8                   ; vpsrlw        $0x8,%ymm4,%ymm4
+  DB  196,193,69,113,208,8                ; vpsrlw        $0x8,%ymm8,%ymm7
+  DB  196,99,69,56,196,1                  ; vinserti128   $0x1,%xmm4,%ymm7,%ymm8
+  DB  196,227,69,70,228,49                ; vperm2i128    $0x31,%ymm4,%ymm7,%ymm4
+  DB  197,189,103,228                     ; vpackuswb     %ymm4,%ymm8,%ymm4
+  DB  196,227,77,56,253,1                 ; vinserti128   $0x1,%xmm5,%ymm6,%ymm7
+  DB  196,227,77,70,237,49                ; vperm2i128    $0x31,%ymm5,%ymm6,%ymm5
+  DB  197,197,103,237                     ; vpackuswb     %ymm5,%ymm7,%ymm5
+  DB  197,221,252,192                     ; vpaddb        %ymm0,%ymm4,%ymm0
+  DB  197,213,252,201                     ; vpaddb        %ymm1,%ymm5,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_xor__hsw_8bit
 _sk_xor__hsw_8bit LABEL PROC
-  DB  197,253,111,21,157,3,0,0            ; vmovdqa       0x39d(%rip),%ymm2        # 16a0 <_sk_xor__hsw_8bit+0x3a5>
-  DB  196,226,117,0,218                   ; vpshufb       %ymm2,%ymm1,%ymm3
-  DB  197,221,118,228                     ; vpcmpeqd      %ymm4,%ymm4,%ymm4
-  DB  197,229,239,220                     ; vpxor         %ymm4,%ymm3,%ymm3
-  DB  196,226,125,48,232                  ; vpmovzxbw     %xmm0,%ymm5
-  DB  196,227,125,57,198,1                ; vextracti128  $0x1,%ymm0,%xmm6
+  DB  197,125,111,13,103,4,0,0            ; vmovdqa       0x467(%rip),%ymm9        # 2bc0 <_sk_xor__hsw_8bit+0x46f>
+  DB  196,194,109,0,225                   ; vpshufb       %ymm9,%ymm2,%ymm4
+  DB  196,194,101,0,249                   ; vpshufb       %ymm9,%ymm3,%ymm7
+  DB  196,65,37,118,219                   ; vpcmpeqd      %ymm11,%ymm11,%ymm11
+  DB  196,193,69,239,251                  ; vpxor         %ymm11,%ymm7,%ymm7
+  DB  196,193,93,239,227                  ; vpxor         %ymm11,%ymm4,%ymm4
+  DB  196,98,125,48,192                   ; vpmovzxbw     %xmm0,%ymm8
+  DB  196,227,125,57,197,1                ; vextracti128  $0x1,%ymm0,%xmm5
+  DB  196,226,125,48,237                  ; vpmovzxbw     %xmm5,%ymm5
+  DB  196,98,125,48,209                   ; vpmovzxbw     %xmm1,%ymm10
+  DB  196,227,125,57,206,1                ; vextracti128  $0x1,%ymm1,%xmm6
   DB  196,226,125,48,246                  ; vpmovzxbw     %xmm6,%ymm6
-  DB  196,226,125,48,251                  ; vpmovzxbw     %xmm3,%ymm7
-  DB  196,227,125,57,219,1                ; vextracti128  $0x1,%ymm3,%xmm3
-  DB  196,226,125,48,219                  ; vpmovzxbw     %xmm3,%ymm3
-  DB  197,229,213,222                     ; vpmullw       %ymm6,%ymm3,%ymm3
-  DB  197,197,213,253                     ; vpmullw       %ymm5,%ymm7,%ymm7
-  DB  197,197,253,237                     ; vpaddw        %ymm5,%ymm7,%ymm5
-  DB  197,229,253,222                     ; vpaddw        %ymm6,%ymm3,%ymm3
-  DB  197,229,113,211,8                   ; vpsrlw        $0x8,%ymm3,%ymm3
-  DB  197,213,113,213,8                   ; vpsrlw        $0x8,%ymm5,%ymm5
-  DB  196,227,85,56,243,1                 ; vinserti128   $0x1,%xmm3,%ymm5,%ymm6
-  DB  196,227,85,70,219,49                ; vperm2i128    $0x31,%ymm3,%ymm5,%ymm3
-  DB  197,205,103,219                     ; vpackuswb     %ymm3,%ymm6,%ymm3
-  DB  196,226,125,0,194                   ; vpshufb       %ymm2,%ymm0,%ymm0
-  DB  197,253,239,196                     ; vpxor         %ymm4,%ymm0,%ymm0
-  DB  196,226,125,48,209                  ; vpmovzxbw     %xmm1,%ymm2
-  DB  196,227,125,57,204,1                ; vextracti128  $0x1,%ymm1,%xmm4
+  DB  196,98,125,48,228                   ; vpmovzxbw     %xmm4,%ymm12
+  DB  196,227,125,57,228,1                ; vextracti128  $0x1,%ymm4,%xmm4
   DB  196,226,125,48,228                  ; vpmovzxbw     %xmm4,%ymm4
-  DB  196,226,125,48,232                  ; vpmovzxbw     %xmm0,%ymm5
+  DB  196,98,125,48,239                   ; vpmovzxbw     %xmm7,%ymm13
+  DB  196,227,125,57,255,1                ; vextracti128  $0x1,%ymm7,%xmm7
+  DB  196,226,125,48,255                  ; vpmovzxbw     %xmm7,%ymm7
+  DB  197,197,213,254                     ; vpmullw       %ymm6,%ymm7,%ymm7
+  DB  196,65,21,213,234                   ; vpmullw       %ymm10,%ymm13,%ymm13
+  DB  197,221,213,229                     ; vpmullw       %ymm5,%ymm4,%ymm4
+  DB  196,65,29,213,224                   ; vpmullw       %ymm8,%ymm12,%ymm12
+  DB  196,65,29,253,192                   ; vpaddw        %ymm8,%ymm12,%ymm8
+  DB  197,221,253,229                     ; vpaddw        %ymm5,%ymm4,%ymm4
+  DB  196,193,21,253,234                  ; vpaddw        %ymm10,%ymm13,%ymm5
+  DB  197,197,253,246                     ; vpaddw        %ymm6,%ymm7,%ymm6
+  DB  197,205,113,214,8                   ; vpsrlw        $0x8,%ymm6,%ymm6
+  DB  197,213,113,213,8                   ; vpsrlw        $0x8,%ymm5,%ymm5
+  DB  197,221,113,212,8                   ; vpsrlw        $0x8,%ymm4,%ymm4
+  DB  196,193,69,113,208,8                ; vpsrlw        $0x8,%ymm8,%ymm7
+  DB  196,99,69,56,196,1                  ; vinserti128   $0x1,%xmm4,%ymm7,%ymm8
+  DB  196,227,69,70,228,49                ; vperm2i128    $0x31,%ymm4,%ymm7,%ymm4
+  DB  197,61,103,212                      ; vpackuswb     %ymm4,%ymm8,%ymm10
+  DB  196,227,85,56,254,1                 ; vinserti128   $0x1,%xmm6,%ymm5,%ymm7
+  DB  196,227,85,70,238,49                ; vperm2i128    $0x31,%ymm6,%ymm5,%ymm5
+  DB  197,197,103,253                     ; vpackuswb     %ymm5,%ymm7,%ymm7
+  DB  196,194,125,0,193                   ; vpshufb       %ymm9,%ymm0,%ymm0
+  DB  196,194,117,0,201                   ; vpshufb       %ymm9,%ymm1,%ymm1
+  DB  196,193,117,239,203                 ; vpxor         %ymm11,%ymm1,%ymm1
+  DB  196,193,125,239,195                 ; vpxor         %ymm11,%ymm0,%ymm0
+  DB  196,226,125,48,234                  ; vpmovzxbw     %xmm2,%ymm5
+  DB  196,227,125,57,214,1                ; vextracti128  $0x1,%ymm2,%xmm6
+  DB  196,226,125,48,246                  ; vpmovzxbw     %xmm6,%ymm6
+  DB  196,98,125,48,195                   ; vpmovzxbw     %xmm3,%ymm8
+  DB  196,227,125,57,220,1                ; vextracti128  $0x1,%ymm3,%xmm4
+  DB  196,226,125,48,228                  ; vpmovzxbw     %xmm4,%ymm4
+  DB  196,98,125,48,200                   ; vpmovzxbw     %xmm0,%ymm9
   DB  196,227,125,57,192,1                ; vextracti128  $0x1,%ymm0,%xmm0
   DB  196,226,125,48,192                  ; vpmovzxbw     %xmm0,%ymm0
-  DB  197,253,213,196                     ; vpmullw       %ymm4,%ymm0,%ymm0
-  DB  197,213,213,234                     ; vpmullw       %ymm2,%ymm5,%ymm5
-  DB  197,213,253,210                     ; vpaddw        %ymm2,%ymm5,%ymm2
-  DB  197,253,253,196                     ; vpaddw        %ymm4,%ymm0,%ymm0
+  DB  196,98,125,48,217                   ; vpmovzxbw     %xmm1,%ymm11
+  DB  196,227,125,57,201,1                ; vextracti128  $0x1,%ymm1,%xmm1
+  DB  196,226,125,48,201                  ; vpmovzxbw     %xmm1,%ymm1
+  DB  197,221,213,201                     ; vpmullw       %ymm1,%ymm4,%ymm1
+  DB  196,65,61,213,219                   ; vpmullw       %ymm11,%ymm8,%ymm11
+  DB  197,205,213,192                     ; vpmullw       %ymm0,%ymm6,%ymm0
+  DB  196,65,85,213,201                   ; vpmullw       %ymm9,%ymm5,%ymm9
+  DB  197,181,253,237                     ; vpaddw        %ymm5,%ymm9,%ymm5
+  DB  197,253,253,198                     ; vpaddw        %ymm6,%ymm0,%ymm0
+  DB  196,193,37,253,240                  ; vpaddw        %ymm8,%ymm11,%ymm6
+  DB  197,245,253,204                     ; vpaddw        %ymm4,%ymm1,%ymm1
+  DB  197,245,113,209,8                   ; vpsrlw        $0x8,%ymm1,%ymm1
+  DB  197,221,113,214,8                   ; vpsrlw        $0x8,%ymm6,%ymm4
   DB  197,253,113,208,8                   ; vpsrlw        $0x8,%ymm0,%ymm0
-  DB  197,237,113,210,8                   ; vpsrlw        $0x8,%ymm2,%ymm2
-  DB  196,227,109,56,224,1                ; vinserti128   $0x1,%xmm0,%ymm2,%ymm4
-  DB  196,227,109,70,192,49               ; vperm2i128    $0x31,%ymm0,%ymm2,%ymm0
-  DB  197,221,103,192                     ; vpackuswb     %ymm0,%ymm4,%ymm0
-  DB  197,253,252,195                     ; vpaddb        %ymm3,%ymm0,%ymm0
+  DB  197,213,113,213,8                   ; vpsrlw        $0x8,%ymm5,%ymm5
+  DB  196,227,85,56,240,1                 ; vinserti128   $0x1,%xmm0,%ymm5,%ymm6
+  DB  196,227,85,70,192,49                ; vperm2i128    $0x31,%ymm0,%ymm5,%ymm0
+  DB  197,205,103,192                     ; vpackuswb     %ymm0,%ymm6,%ymm0
+  DB  196,227,93,56,233,1                 ; vinserti128   $0x1,%xmm1,%ymm4,%ymm5
+  DB  196,227,93,70,201,49                ; vperm2i128    $0x31,%ymm1,%ymm4,%ymm1
+  DB  197,213,103,201                     ; vpackuswb     %ymm1,%ymm5,%ymm1
+  DB  196,193,125,252,194                 ; vpaddb        %ymm10,%ymm0,%ymm0
+  DB  197,245,252,207                     ; vpaddb        %ymm7,%ymm1,%ymm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 ALIGN 4
   DB  0,0                                 ; add           %al,(%rax)
-  DB  127,67                              ; jg            13ff <_sk_xor__hsw_8bit+0x104>
+  DB  127,67                              ; jg            290b <_sk_xor__hsw_8bit+0x1ba>
   DB  1,1                                 ; add           %eax,(%rcx)
   DB  1,0                                 ; add           %eax,(%rax)
   DB  0,0                                 ; add           %al,(%rax)
@@ -39795,9 +41028,11 @@ ALIGN 4
   DB  0,0                                 ; add           %al,(%rax)
   DB  0,255                               ; add           %bh,%bh
   DB  0,0                                 ; add           %al,(%rax)
-  DB  127,67                              ; jg            1413 <_sk_xor__hsw_8bit+0x118>
+  DB  127,67                              ; jg            291f <_sk_xor__hsw_8bit+0x1ce>
   DB  0,0                                 ; add           %al,(%rax)
-  DB  127,67                              ; jg            1417 <_sk_xor__hsw_8bit+0x11c>
+  DB  127,67                              ; jg            2923 <_sk_xor__hsw_8bit+0x1d2>
+  DB  0,0                                 ; add           %al,(%rax)
+  DB  0,255                               ; add           %bh,%bh
 
 ALIGN 32
   DB  0,0                                 ; add           %al,(%rax)
@@ -40235,38 +41470,6 @@ ALIGN 32
   DB  15                                  ; .byte         0xf
 
 ALIGN 16
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  0,2                                 ; add           %al,(%rdx)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,2                                 ; add           %al,(%rdx)
-  DB  4,6                                 ; add           $0x6,%al
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
   DB  0,2                                 ; add           %al,(%rdx)
   DB  4,6                                 ; add           $0x6,%al
   DB  8,10                                ; or            %cl,(%rdx)
@@ -40275,44 +41478,6 @@ ALIGN 16
   DB  0,0                                 ; add           %al,(%rax)
   DB  0,0                                 ; add           %al,(%rax)
   DB  0,0                                 ; add           %al,(%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-
-ALIGN 8
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,255                               ; add           %bh,%bh
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,255                               ; add           %bh,%bh
 ALIGN 32
 
 PUBLIC _sk_start_pipeline_sse41_8bit
@@ -40348,7 +41513,7 @@ _sk_start_pipeline_sse41_8bit LABEL PROC
   DB  77,57,207                           ; cmp           %r9,%r15
   DB  15,131,138,0,0,0                    ; jae           10b <_sk_start_pipeline_sse41_8bit+0x10b>
   DB  72,139,133,24,255,255,255           ; mov           -0xe8(%rbp),%rax
-  DB  72,141,64,4                         ; lea           0x4(%rax),%rax
+  DB  72,141,64,8                         ; lea           0x8(%rax),%rax
   DB  72,137,133,248,254,255,255          ; mov           %rax,-0x108(%rbp)
   DB  76,141,165,0,255,255,255            ; lea           -0x100(%rbp),%r12
   DB  72,57,157,248,254,255,255           ; cmp           %rbx,-0x108(%rbp)
@@ -40361,9 +41526,9 @@ _sk_start_pipeline_sse41_8bit LABEL PROC
   DB  76,137,246                          ; mov           %r14,%rsi
   DB  65,255,213                          ; callq         *%r13
   DB  72,139,141,0,255,255,255            ; mov           -0x100(%rbp),%rcx
-  DB  72,141,65,4                         ; lea           0x4(%rcx),%rax
+  DB  72,141,65,8                         ; lea           0x8(%rcx),%rax
   DB  72,137,133,0,255,255,255            ; mov           %rax,-0x100(%rbp)
-  DB  72,131,193,8                        ; add           $0x8,%rcx
+  DB  72,131,193,16                       ; add           $0x10,%rcx
   DB  72,57,217                           ; cmp           %rbx,%rcx
   DB  118,220                             ; jbe           c3 <_sk_start_pipeline_sse41_8bit+0xc3>
   DB  72,137,217                          ; mov           %rbx,%rcx
@@ -40407,62 +41572,86 @@ _sk_uniform_color_sse41_8bit LABEL PROC
   DB  102,15,110,64,16                    ; movd          0x10(%rax),%xmm0
   DB  102,15,112,192,0                    ; pshufd        $0x0,%xmm0,%xmm0
   DB  72,173                              ; lods          %ds:(%rsi),%rax
+  DB  102,15,111,200                      ; movdqa        %xmm0,%xmm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_set_rgb_sse41_8bit
 _sk_set_rgb_sse41_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  243,15,16,21,76,14,0,0              ; movss         0xe4c(%rip),%xmm2        # fc8 <_sk_xor__sse41_8bit+0xa1>
-  DB  243,15,16,24                        ; movss         (%rax),%xmm3
-  DB  243,15,89,218                       ; mulss         %xmm2,%xmm3
-  DB  243,72,15,44,203                    ; cvttss2si     %xmm3,%rcx
-  DB  243,15,16,88,4                      ; movss         0x4(%rax),%xmm3
-  DB  243,15,89,218                       ; mulss         %xmm2,%xmm3
-  DB  243,72,15,44,211                    ; cvttss2si     %xmm3,%rdx
+  DB  243,15,16,37,96,28,0,0              ; movss         0x1c60(%rip),%xmm4        # 1de0 <_sk_xor__sse41_8bit+0x148>
+  DB  243,15,16,40                        ; movss         (%rax),%xmm5
+  DB  243,15,89,236                       ; mulss         %xmm4,%xmm5
+  DB  243,72,15,44,205                    ; cvttss2si     %xmm5,%rcx
+  DB  243,15,16,104,4                     ; movss         0x4(%rax),%xmm5
+  DB  243,15,89,236                       ; mulss         %xmm4,%xmm5
+  DB  243,72,15,44,213                    ; cvttss2si     %xmm5,%rdx
   DB  193,226,8                           ; shl           $0x8,%edx
   DB  9,202                               ; or            %ecx,%edx
-  DB  243,15,89,80,8                      ; mulss         0x8(%rax),%xmm2
-  DB  243,72,15,44,194                    ; cvttss2si     %xmm2,%rax
+  DB  243,15,89,96,8                      ; mulss         0x8(%rax),%xmm4
+  DB  243,72,15,44,196                    ; cvttss2si     %xmm4,%rax
   DB  193,224,16                          ; shl           $0x10,%eax
   DB  9,208                               ; or            %edx,%eax
-  DB  102,15,110,208                      ; movd          %eax,%xmm2
-  DB  102,15,112,210,0                    ; pshufd        $0x0,%xmm2,%xmm2
-  DB  102,15,219,5,36,14,0,0              ; pand          0xe24(%rip),%xmm0        # fe0 <_sk_xor__sse41_8bit+0xb9>
-  DB  102,15,235,194                      ; por           %xmm2,%xmm0
+  DB  102,15,110,224                      ; movd          %eax,%xmm4
+  DB  102,15,112,228,0                    ; pshufd        $0x0,%xmm4,%xmm4
+  DB  102,15,111,45,48,28,0,0             ; movdqa        0x1c30(%rip),%xmm5        # 1df0 <_sk_xor__sse41_8bit+0x158>
+  DB  102,15,219,205                      ; pand          %xmm5,%xmm1
+  DB  102,15,219,197                      ; pand          %xmm5,%xmm0
+  DB  102,15,235,196                      ; por           %xmm4,%xmm0
+  DB  102,15,235,204                      ; por           %xmm4,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_premul_sse41_8bit
 _sk_premul_sse41_8bit LABEL PROC
-  DB  102,15,111,216                      ; movdqa        %xmm0,%xmm3
-  DB  102,15,56,0,29,31,14,0,0            ; pshufb        0xe1f(%rip),%xmm3        # ff0 <_sk_xor__sse41_8bit+0xc9>
-  DB  102,15,235,29,39,14,0,0             ; por           0xe27(%rip),%xmm3        # 1000 <_sk_xor__sse41_8bit+0xd9>
-  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
-  DB  102,15,56,48,232                    ; pmovzxbw      %xmm0,%xmm5
-  DB  102,15,104,196                      ; punpckhbw     %xmm4,%xmm0
-  DB  102,15,56,48,211                    ; pmovzxbw      %xmm3,%xmm2
-  DB  102,15,104,220                      ; punpckhbw     %xmm4,%xmm3
-  DB  102,15,213,216                      ; pmullw        %xmm0,%xmm3
-  DB  102,15,213,213                      ; pmullw        %xmm5,%xmm2
-  DB  102,15,253,216                      ; paddw         %xmm0,%xmm3
-  DB  102,15,253,213                      ; paddw         %xmm5,%xmm2
-  DB  102,15,113,211,8                    ; psrlw         $0x8,%xmm3
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,211                      ; packuswb      %xmm3,%xmm2
+  DB  102,15,111,225                      ; movdqa        %xmm1,%xmm4
+  DB  102,15,111,232                      ; movdqa        %xmm0,%xmm5
+  DB  102,15,111,5,28,28,0,0              ; movdqa        0x1c1c(%rip),%xmm0        # 1e00 <_sk_xor__sse41_8bit+0x168>
+  DB  102,15,111,253                      ; movdqa        %xmm5,%xmm7
+  DB  102,15,56,0,248                     ; pshufb        %xmm0,%xmm7
+  DB  102,15,111,244                      ; movdqa        %xmm4,%xmm6
+  DB  102,15,56,0,240                     ; pshufb        %xmm0,%xmm6
+  DB  102,15,111,5,18,28,0,0              ; movdqa        0x1c12(%rip),%xmm0        # 1e10 <_sk_xor__sse41_8bit+0x178>
+  DB  102,15,235,240                      ; por           %xmm0,%xmm6
+  DB  102,15,235,248                      ; por           %xmm0,%xmm7
+  DB  102,69,15,239,192                   ; pxor          %xmm8,%xmm8
+  DB  102,68,15,56,48,205                 ; pmovzxbw      %xmm5,%xmm9
+  DB  102,65,15,104,232                   ; punpckhbw     %xmm8,%xmm5
+  DB  102,68,15,56,48,212                 ; pmovzxbw      %xmm4,%xmm10
+  DB  102,65,15,104,224                   ; punpckhbw     %xmm8,%xmm4
+  DB  102,15,56,48,199                    ; pmovzxbw      %xmm7,%xmm0
+  DB  102,15,56,48,206                    ; pmovzxbw      %xmm6,%xmm1
+  DB  102,65,15,104,248                   ; punpckhbw     %xmm8,%xmm7
+  DB  102,65,15,104,240                   ; punpckhbw     %xmm8,%xmm6
+  DB  102,15,213,244                      ; pmullw        %xmm4,%xmm6
+  DB  102,15,213,253                      ; pmullw        %xmm5,%xmm7
+  DB  102,65,15,213,202                   ; pmullw        %xmm10,%xmm1
+  DB  102,65,15,213,193                   ; pmullw        %xmm9,%xmm0
+  DB  102,15,253,253                      ; paddw         %xmm5,%xmm7
+  DB  102,15,253,244                      ; paddw         %xmm4,%xmm6
+  DB  102,65,15,253,193                   ; paddw         %xmm9,%xmm0
+  DB  102,65,15,253,202                   ; paddw         %xmm10,%xmm1
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,113,209,8                    ; psrlw         $0x8,%xmm1
+  DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
+  DB  102,15,103,199                      ; packuswb      %xmm7,%xmm0
+  DB  102,15,103,206                      ; packuswb      %xmm6,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  102,15,111,194                      ; movdqa        %xmm2,%xmm0
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_swap_rb_sse41_8bit
 _sk_swap_rb_sse41_8bit LABEL PROC
-  DB  102,15,56,0,5,242,13,0,0            ; pshufb        0xdf2(%rip),%xmm0        # 1010 <_sk_xor__sse41_8bit+0xe9>
+  DB  102,15,111,37,159,27,0,0            ; movdqa        0x1b9f(%rip),%xmm4        # 1e20 <_sk_xor__sse41_8bit+0x188>
+  DB  102,15,56,0,196                     ; pshufb        %xmm4,%xmm0
+  DB  102,15,56,0,204                     ; pshufb        %xmm4,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_invert_sse41_8bit
 _sk_invert_sse41_8bit LABEL PROC
-  DB  102,15,118,210                      ; pcmpeqd       %xmm2,%xmm2
-  DB  102,15,239,194                      ; pxor          %xmm2,%xmm0
+  DB  102,15,118,228                      ; pcmpeqd       %xmm4,%xmm4
+  DB  102,15,239,196                      ; pxor          %xmm4,%xmm0
+  DB  102,15,239,204                      ; pxor          %xmm4,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
@@ -40477,25 +41666,51 @@ _sk_load_8888_sse41_8bit LABEL PROC
   DB  72,193,226,2                        ; shl           $0x2,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,10                              ; jne           259 <_sk_load_8888_sse41_8bit+0x2b>
+  DB  117,17                              ; jne           2d1 <_sk_load_8888_sse41_8bit+0x32>
+  DB  243,66,15,111,76,130,16             ; movdqu        0x10(%rdx,%r8,4),%xmm1
   DB  243,66,15,111,4,130                 ; movdqu        (%rdx,%r8,4),%xmm0
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,42                              ; je            28d <_sk_load_8888_sse41_8bit+0x5f>
+  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  102,15,239,201                      ; pxor          %xmm1,%xmm1
   DB  102,15,239,192                      ; pxor          %xmm0,%xmm0
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,18                              ; je            27f <_sk_load_8888_sse41_8bit+0x51>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,226                             ; jne           255 <_sk_load_8888_sse41_8bit+0x27>
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  119,231                             ; ja            2cd <_sk_load_8888_sse41_8bit+0x2e>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,75,0,0,0                  ; lea           0x4b(%rip),%rcx        # 33c <_sk_load_8888_sse41_8bit+0x9d>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  102,66,15,110,4,130                 ; movd          (%rdx,%r8,4),%xmm0
+  DB  235,203                             ; jmp           2cd <_sk_load_8888_sse41_8bit+0x2e>
   DB  102,66,15,110,68,130,8              ; movd          0x8(%rdx,%r8,4),%xmm0
   DB  102,15,112,192,69                   ; pshufd        $0x45,%xmm0,%xmm0
-  DB  243,66,15,126,20,130                ; movq          (%rdx,%r8,4),%xmm2
-  DB  102,15,58,14,194,15                 ; pblendw       $0xf,%xmm2,%xmm0
-  DB  235,200                             ; jmp           255 <_sk_load_8888_sse41_8bit+0x27>
-  DB  102,66,15,110,4,130                 ; movd          (%rdx,%r8,4),%xmm0
-  DB  235,192                             ; jmp           255 <_sk_load_8888_sse41_8bit+0x27>
+  DB  243,66,15,126,36,130                ; movq          (%rdx,%r8,4),%xmm4
+  DB  102,15,58,14,196,15                 ; pblendw       $0xf,%xmm4,%xmm0
+  DB  235,177                             ; jmp           2cd <_sk_load_8888_sse41_8bit+0x2e>
+  DB  102,66,15,110,68,130,24             ; movd          0x18(%rdx,%r8,4),%xmm0
+  DB  102,15,112,200,69                   ; pshufd        $0x45,%xmm0,%xmm1
+  DB  102,66,15,58,34,76,130,20,1         ; pinsrd        $0x1,0x14(%rdx,%r8,4),%xmm1
+  DB  102,66,15,58,34,76,130,16,0         ; pinsrd        $0x0,0x10(%rdx,%r8,4),%xmm1
+  DB  235,139                             ; jmp           2c7 <_sk_load_8888_sse41_8bit+0x28>
+  DB  190,255,255,255,210                 ; mov           $0xd2ffffff,%esi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,198                             ; inc           %esi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,139,255,255,255,245             ; decl          -0xa000001(%rbx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  236                                 ; in            (%dx),%al
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,224                             ; jmpq          *%rax
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_load_8888_dst_sse41_8bit
 _sk_load_8888_dst_sse41_8bit LABEL PROC
@@ -40508,53 +41723,109 @@ _sk_load_8888_dst_sse41_8bit LABEL PROC
   DB  72,193,226,2                        ; shl           $0x2,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,10                              ; jne           2c0 <_sk_load_8888_dst_sse41_8bit+0x2b>
-  DB  243,66,15,111,12,130                ; movdqu        (%rdx,%r8,4),%xmm1
+  DB  117,17                              ; jne           38a <_sk_load_8888_dst_sse41_8bit+0x32>
+  DB  243,66,15,111,92,130,16             ; movdqu        0x10(%rdx,%r8,4),%xmm3
+  DB  243,66,15,111,20,130                ; movdqu        (%rdx,%r8,4),%xmm2
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,42                              ; je            2f4 <_sk_load_8888_dst_sse41_8bit+0x5f>
-  DB  102,15,239,201                      ; pxor          %xmm1,%xmm1
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,18                              ; je            2e6 <_sk_load_8888_dst_sse41_8bit+0x51>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,226                             ; jne           2bc <_sk_load_8888_dst_sse41_8bit+0x27>
-  DB  102,66,15,110,76,130,8              ; movd          0x8(%rdx,%r8,4),%xmm1
-  DB  102,15,112,201,69                   ; pshufd        $0x45,%xmm1,%xmm1
-  DB  243,66,15,126,20,130                ; movq          (%rdx,%r8,4),%xmm2
-  DB  102,15,58,14,202,15                 ; pblendw       $0xf,%xmm2,%xmm1
-  DB  235,200                             ; jmp           2bc <_sk_load_8888_dst_sse41_8bit+0x27>
-  DB  102,66,15,110,12,130                ; movd          (%rdx,%r8,4),%xmm1
-  DB  235,192                             ; jmp           2bc <_sk_load_8888_dst_sse41_8bit+0x27>
+  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
+  DB  102,15,239,210                      ; pxor          %xmm2,%xmm2
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  119,231                             ; ja            386 <_sk_load_8888_dst_sse41_8bit+0x2e>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,78,0,0,0                  ; lea           0x4e(%rip),%rcx        # 3f8 <_sk_load_8888_dst_sse41_8bit+0xa0>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  102,66,15,110,20,130                ; movd          (%rdx,%r8,4),%xmm2
+  DB  235,203                             ; jmp           386 <_sk_load_8888_dst_sse41_8bit+0x2e>
+  DB  102,66,15,110,84,130,8              ; movd          0x8(%rdx,%r8,4),%xmm2
+  DB  102,15,112,210,69                   ; pshufd        $0x45,%xmm2,%xmm2
+  DB  243,66,15,126,36,130                ; movq          (%rdx,%r8,4),%xmm4
+  DB  102,15,58,14,212,15                 ; pblendw       $0xf,%xmm4,%xmm2
+  DB  235,177                             ; jmp           386 <_sk_load_8888_dst_sse41_8bit+0x2e>
+  DB  102,66,15,110,84,130,24             ; movd          0x18(%rdx,%r8,4),%xmm2
+  DB  102,15,112,218,69                   ; pshufd        $0x45,%xmm2,%xmm3
+  DB  102,66,15,58,34,92,130,20,1         ; pinsrd        $0x1,0x14(%rdx,%r8,4),%xmm3
+  DB  102,66,15,58,34,92,130,16,0         ; pinsrd        $0x0,0x10(%rdx,%r8,4),%xmm3
+  DB  235,139                             ; jmp           380 <_sk_load_8888_dst_sse41_8bit+0x28>
+  DB  15,31,0                             ; nopl          (%rax)
+  DB  187,255,255,255,207                 ; mov           $0xcfffffff,%ebx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,195                             ; inc           %ebx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,136,255,255,255,242             ; decl          -0xd000001(%rax)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  233,255,255,255,221                 ; jmpq          ffffffffde000410 <_sk_xor__sse41_8bit+0xffffffffddffe778>
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_store_8888_sse41_8bit
 _sk_store_8888_sse41_8bit LABEL PROC
-  DB  76,99,7                             ; movslq        (%rdi),%r8
-  DB  76,139,79,16                        ; mov           0x10(%rdi),%r9
+  DB  76,99,15                            ; movslq        (%rdi),%r9
+  DB  76,139,71,16                        ; mov           0x10(%rdi),%r8
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  72,99,72,8                          ; movslq        0x8(%rax),%rcx
   DB  72,99,87,8                          ; movslq        0x8(%rdi),%rdx
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,193,226,2                        ; shl           $0x2,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
-  DB  77,133,201                          ; test          %r9,%r9
-  DB  117,10                              ; jne           327 <_sk_store_8888_sse41_8bit+0x2b>
-  DB  243,66,15,127,4,130                 ; movdqu        %xmm0,(%rdx,%r8,4)
+  DB  77,133,192                          ; test          %r8,%r8
+  DB  117,17                              ; jne           446 <_sk_store_8888_sse41_8bit+0x32>
+  DB  243,66,15,127,4,138                 ; movdqu        %xmm0,(%rdx,%r9,4)
+  DB  243,66,15,127,76,138,16             ; movdqu        %xmm1,0x10(%rdx,%r9,4)
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,29                              ; je            34e <_sk_store_8888_sse41_8bit+0x52>
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,15                              ; je            346 <_sk_store_8888_sse41_8bit+0x4a>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,230                             ; jne           323 <_sk_store_8888_sse41_8bit+0x27>
-  DB  102,66,15,58,22,68,130,8,2          ; pextrd        $0x2,%xmm0,0x8(%rdx,%r8,4)
-  DB  102,66,15,214,4,130                 ; movq          %xmm0,(%rdx,%r8,4)
-  DB  235,213                             ; jmp           323 <_sk_store_8888_sse41_8bit+0x27>
-  DB  102,66,15,126,4,130                 ; movd          %xmm0,(%rdx,%r8,4)
-  DB  235,205                             ; jmp           323 <_sk_store_8888_sse41_8bit+0x27>
+  DB  65,128,224,7                        ; and           $0x7,%r8b
+  DB  65,254,200                          ; dec           %r8b
+  DB  65,128,248,6                        ; cmp           $0x6,%r8b
+  DB  119,239                             ; ja            442 <_sk_store_8888_sse41_8bit+0x2e>
+  DB  65,15,182,192                       ; movzbl        %r8b,%eax
+  DB  72,141,13,70,0,0,0                  ; lea           0x46(%rip),%rcx        # 4a4 <_sk_store_8888_sse41_8bit+0x90>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  102,66,15,126,4,138                 ; movd          %xmm0,(%rdx,%r9,4)
+  DB  235,211                             ; jmp           442 <_sk_store_8888_sse41_8bit+0x2e>
+  DB  102,66,15,58,22,68,138,8,2          ; pextrd        $0x2,%xmm0,0x8(%rdx,%r9,4)
+  DB  102,66,15,214,4,138                 ; movq          %xmm0,(%rdx,%r9,4)
+  DB  235,194                             ; jmp           442 <_sk_store_8888_sse41_8bit+0x2e>
+  DB  102,66,15,58,22,76,138,24,2         ; pextrd        $0x2,%xmm1,0x18(%rdx,%r9,4)
+  DB  102,66,15,58,22,76,138,20,1         ; pextrd        $0x1,%xmm1,0x14(%rdx,%r9,4)
+  DB  102,66,15,126,76,138,16             ; movd          %xmm1,0x10(%rdx,%r9,4)
+  DB  243,66,15,127,4,138                 ; movdqu        %xmm0,(%rdx,%r9,4)
+  DB  235,161                             ; jmp           442 <_sk_store_8888_sse41_8bit+0x2e>
+  DB  15,31,0                             ; nopl          (%rax)
+  DB  195                                 ; retq
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,212                             ; callq         *%rsp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,203                             ; dec           %ebx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,245                             ; push          %rbp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  238                                 ; out           %al,(%dx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,229                             ; jmpq          *%rbp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  220,255                             ; fdivr         %st,%st(7)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_load_bgra_sse41_8bit
 _sk_load_bgra_sse41_8bit LABEL PROC
@@ -40567,26 +41838,55 @@ _sk_load_bgra_sse41_8bit LABEL PROC
   DB  72,193,226,2                        ; shl           $0x2,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,19                              ; jne           38a <_sk_load_bgra_sse41_8bit+0x34>
+  DB  117,35                              ; jne           504 <_sk_load_bgra_sse41_8bit+0x44>
+  DB  243,66,15,111,76,130,16             ; movdqu        0x10(%rdx,%r8,4),%xmm1
   DB  243,66,15,111,4,130                 ; movdqu        (%rdx,%r8,4),%xmm0
-  DB  102,15,56,0,5,154,12,0,0            ; pshufb        0xc9a(%rip),%xmm0        # 1020 <_sk_xor__sse41_8bit+0xf9>
+  DB  102,15,111,37,58,25,0,0             ; movdqa        0x193a(%rip),%xmm4        # 1e30 <_sk_xor__sse41_8bit+0x198>
+  DB  102,15,56,0,196                     ; pshufb        %xmm4,%xmm0
+  DB  102,15,56,0,204                     ; pshufb        %xmm4,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,42                              ; je            3be <_sk_load_bgra_sse41_8bit+0x68>
+  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  102,15,239,201                      ; pxor          %xmm1,%xmm1
   DB  102,15,239,192                      ; pxor          %xmm0,%xmm0
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,18                              ; je            3b0 <_sk_load_bgra_sse41_8bit+0x5a>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,217                             ; jne           37d <_sk_load_bgra_sse41_8bit+0x27>
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  119,213                             ; ja            4ee <_sk_load_bgra_sse41_8bit+0x2e>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,80,0,0,0                  ; lea           0x50(%rip),%rcx        # 574 <_sk_load_bgra_sse41_8bit+0xb4>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  102,66,15,110,4,130                 ; movd          (%rdx,%r8,4),%xmm0
+  DB  235,185                             ; jmp           4ee <_sk_load_bgra_sse41_8bit+0x2e>
   DB  102,66,15,110,68,130,8              ; movd          0x8(%rdx,%r8,4),%xmm0
   DB  102,15,112,192,69                   ; pshufd        $0x45,%xmm0,%xmm0
-  DB  243,66,15,126,20,130                ; movq          (%rdx,%r8,4),%xmm2
-  DB  102,15,58,14,194,15                 ; pblendw       $0xf,%xmm2,%xmm0
-  DB  235,191                             ; jmp           37d <_sk_load_bgra_sse41_8bit+0x27>
-  DB  102,66,15,110,4,130                 ; movd          (%rdx,%r8,4),%xmm0
-  DB  235,183                             ; jmp           37d <_sk_load_bgra_sse41_8bit+0x27>
+  DB  243,66,15,126,36,130                ; movq          (%rdx,%r8,4),%xmm4
+  DB  102,15,58,14,196,15                 ; pblendw       $0xf,%xmm4,%xmm0
+  DB  235,159                             ; jmp           4ee <_sk_load_bgra_sse41_8bit+0x2e>
+  DB  102,66,15,110,68,130,24             ; movd          0x18(%rdx,%r8,4),%xmm0
+  DB  102,15,112,200,69                   ; pshufd        $0x45,%xmm0,%xmm1
+  DB  102,66,15,58,34,76,130,20,1         ; pinsrd        $0x1,0x14(%rdx,%r8,4),%xmm1
+  DB  102,66,15,58,34,76,130,16,0         ; pinsrd        $0x0,0x10(%rdx,%r8,4),%xmm1
+  DB  233,118,255,255,255                 ; jmpq          4e8 <_sk_load_bgra_sse41_8bit+0x28>
+  DB  102,144                             ; xchg          %ax,%ax
+  DB  185,255,255,255,205                 ; mov           $0xcdffffff,%ecx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,193                             ; inc           %ecx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,116,255,255                     ; pushq         -0x1(%rdi,%rdi,8)
+  DB  255,240                             ; push          %rax
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,231                             ; jmpq          *%rdi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  219,255                             ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_load_bgra_dst_sse41_8bit
 _sk_load_bgra_dst_sse41_8bit LABEL PROC
@@ -40599,56 +41899,117 @@ _sk_load_bgra_dst_sse41_8bit LABEL PROC
   DB  72,193,226,2                        ; shl           $0x2,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,19                              ; jne           3fa <_sk_load_bgra_dst_sse41_8bit+0x34>
-  DB  243,66,15,111,12,130                ; movdqu        (%rdx,%r8,4),%xmm1
-  DB  102,15,56,0,13,58,12,0,0            ; pshufb        0xc3a(%rip),%xmm1        # 1030 <_sk_xor__sse41_8bit+0x109>
+  DB  117,35                              ; jne           5d4 <_sk_load_bgra_dst_sse41_8bit+0x44>
+  DB  243,66,15,111,92,130,16             ; movdqu        0x10(%rdx,%r8,4),%xmm3
+  DB  243,66,15,111,20,130                ; movdqu        (%rdx,%r8,4),%xmm2
+  DB  102,15,111,37,122,24,0,0            ; movdqa        0x187a(%rip),%xmm4        # 1e40 <_sk_xor__sse41_8bit+0x1a8>
+  DB  102,15,56,0,212                     ; pshufb        %xmm4,%xmm2
+  DB  102,15,56,0,220                     ; pshufb        %xmm4,%xmm3
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,42                              ; je            42e <_sk_load_bgra_dst_sse41_8bit+0x68>
-  DB  102,15,239,201                      ; pxor          %xmm1,%xmm1
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,18                              ; je            420 <_sk_load_bgra_dst_sse41_8bit+0x5a>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,217                             ; jne           3ed <_sk_load_bgra_dst_sse41_8bit+0x27>
-  DB  102,66,15,110,76,130,8              ; movd          0x8(%rdx,%r8,4),%xmm1
-  DB  102,15,112,201,69                   ; pshufd        $0x45,%xmm1,%xmm1
-  DB  243,66,15,126,20,130                ; movq          (%rdx,%r8,4),%xmm2
-  DB  102,15,58,14,202,15                 ; pblendw       $0xf,%xmm2,%xmm1
-  DB  235,191                             ; jmp           3ed <_sk_load_bgra_dst_sse41_8bit+0x27>
-  DB  102,66,15,110,12,130                ; movd          (%rdx,%r8,4),%xmm1
-  DB  235,183                             ; jmp           3ed <_sk_load_bgra_dst_sse41_8bit+0x27>
+  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
+  DB  102,15,239,210                      ; pxor          %xmm2,%xmm2
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  119,213                             ; ja            5be <_sk_load_bgra_dst_sse41_8bit+0x2e>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,80,0,0,0                  ; lea           0x50(%rip),%rcx        # 644 <_sk_load_bgra_dst_sse41_8bit+0xb4>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  102,66,15,110,20,130                ; movd          (%rdx,%r8,4),%xmm2
+  DB  235,185                             ; jmp           5be <_sk_load_bgra_dst_sse41_8bit+0x2e>
+  DB  102,66,15,110,84,130,8              ; movd          0x8(%rdx,%r8,4),%xmm2
+  DB  102,15,112,210,69                   ; pshufd        $0x45,%xmm2,%xmm2
+  DB  243,66,15,126,36,130                ; movq          (%rdx,%r8,4),%xmm4
+  DB  102,15,58,14,212,15                 ; pblendw       $0xf,%xmm4,%xmm2
+  DB  235,159                             ; jmp           5be <_sk_load_bgra_dst_sse41_8bit+0x2e>
+  DB  102,66,15,110,84,130,24             ; movd          0x18(%rdx,%r8,4),%xmm2
+  DB  102,15,112,218,69                   ; pshufd        $0x45,%xmm2,%xmm3
+  DB  102,66,15,58,34,92,130,20,1         ; pinsrd        $0x1,0x14(%rdx,%r8,4),%xmm3
+  DB  102,66,15,58,34,92,130,16,0         ; pinsrd        $0x0,0x10(%rdx,%r8,4),%xmm3
+  DB  233,118,255,255,255                 ; jmpq          5b8 <_sk_load_bgra_dst_sse41_8bit+0x28>
+  DB  102,144                             ; xchg          %ax,%ax
+  DB  185,255,255,255,205                 ; mov           $0xcdffffff,%ecx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,193                             ; inc           %ecx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,116,255,255                     ; pushq         -0x1(%rdi,%rdi,8)
+  DB  255,240                             ; push          %rax
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,231                             ; jmpq          *%rdi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  219,255                             ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_store_bgra_sse41_8bit
 _sk_store_bgra_sse41_8bit LABEL PROC
-  DB  76,99,7                             ; movslq        (%rdi),%r8
-  DB  76,139,79,16                        ; mov           0x10(%rdi),%r9
+  DB  76,99,15                            ; movslq        (%rdi),%r9
+  DB  76,139,71,16                        ; mov           0x10(%rdi),%r8
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  72,99,72,8                          ; movslq        0x8(%rax),%rcx
   DB  72,99,87,8                          ; movslq        0x8(%rdi),%rdx
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,193,226,2                        ; shl           $0x2,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
-  DB  102,15,111,208                      ; movdqa        %xmm0,%xmm2
-  DB  102,15,56,0,21,225,11,0,0           ; pshufb        0xbe1(%rip),%xmm2        # 1040 <_sk_xor__sse41_8bit+0x119>
-  DB  77,133,201                          ; test          %r9,%r9
-  DB  117,10                              ; jne           46e <_sk_store_bgra_sse41_8bit+0x38>
-  DB  243,66,15,127,20,130                ; movdqu        %xmm2,(%rdx,%r8,4)
+  DB  102,15,111,53,204,23,0,0            ; movdqa        0x17cc(%rip),%xmm6        # 1e50 <_sk_xor__sse41_8bit+0x1b8>
+  DB  102,15,111,233                      ; movdqa        %xmm1,%xmm5
+  DB  102,15,56,0,238                     ; pshufb        %xmm6,%xmm5
+  DB  102,15,111,224                      ; movdqa        %xmm0,%xmm4
+  DB  102,15,56,0,230                     ; pshufb        %xmm6,%xmm4
+  DB  77,133,192                          ; test          %r8,%r8
+  DB  117,17                              ; jne           6ac <_sk_store_bgra_sse41_8bit+0x4c>
+  DB  243,66,15,127,36,138                ; movdqu        %xmm4,(%rdx,%r9,4)
+  DB  243,66,15,127,108,138,16            ; movdqu        %xmm5,0x10(%rdx,%r9,4)
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,29                              ; je            495 <_sk_store_bgra_sse41_8bit+0x5f>
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,15                              ; je            48d <_sk_store_bgra_sse41_8bit+0x57>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,230                             ; jne           46a <_sk_store_bgra_sse41_8bit+0x34>
-  DB  102,66,15,58,22,84,130,8,2          ; pextrd        $0x2,%xmm2,0x8(%rdx,%r8,4)
-  DB  102,66,15,214,20,130                ; movq          %xmm2,(%rdx,%r8,4)
-  DB  235,213                             ; jmp           46a <_sk_store_bgra_sse41_8bit+0x34>
-  DB  102,66,15,126,20,130                ; movd          %xmm2,(%rdx,%r8,4)
-  DB  235,205                             ; jmp           46a <_sk_store_bgra_sse41_8bit+0x34>
+  DB  65,128,224,7                        ; and           $0x7,%r8b
+  DB  65,254,200                          ; dec           %r8b
+  DB  65,128,248,6                        ; cmp           $0x6,%r8b
+  DB  119,239                             ; ja            6a8 <_sk_store_bgra_sse41_8bit+0x48>
+  DB  65,15,182,192                       ; movzbl        %r8b,%eax
+  DB  72,141,13,68,0,0,0                  ; lea           0x44(%rip),%rcx        # 708 <_sk_store_bgra_sse41_8bit+0xa8>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  102,66,15,126,36,138                ; movd          %xmm4,(%rdx,%r9,4)
+  DB  235,211                             ; jmp           6a8 <_sk_store_bgra_sse41_8bit+0x48>
+  DB  102,66,15,58,22,100,138,8,2         ; pextrd        $0x2,%xmm4,0x8(%rdx,%r9,4)
+  DB  102,66,15,214,36,138                ; movq          %xmm4,(%rdx,%r9,4)
+  DB  235,194                             ; jmp           6a8 <_sk_store_bgra_sse41_8bit+0x48>
+  DB  102,66,15,58,22,108,138,24,2        ; pextrd        $0x2,%xmm5,0x18(%rdx,%r9,4)
+  DB  102,66,15,58,22,108,138,20,1        ; pextrd        $0x1,%xmm5,0x14(%rdx,%r9,4)
+  DB  102,66,15,126,108,138,16            ; movd          %xmm5,0x10(%rdx,%r9,4)
+  DB  243,66,15,127,36,138                ; movdqu        %xmm4,(%rdx,%r9,4)
+  DB  235,161                             ; jmp           6a8 <_sk_store_bgra_sse41_8bit+0x48>
+  DB  144                                 ; nop
+  DB  197,255,255                         ; (bad)
+  DB  255,214                             ; callq         *%rsi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,205                             ; dec           %ebp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,247                             ; push          %rdi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,240                             ; push          %rax
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,231                             ; jmpq          *%rdi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  222,255                             ; fdivrp        %st,%st(7)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_load_a8_sse41_8bit
 _sk_load_a8_sse41_8bit LABEL PROC
@@ -40660,30 +42021,66 @@ _sk_load_a8_sse41_8bit LABEL PROC
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,16                              ; jne           4ca <_sk_load_a8_sse41_8bit+0x2d>
-  DB  102,66,15,56,49,4,2                 ; pmovzxbd      (%rdx,%r8,1),%xmm0
+  DB  117,42                              ; jne           76b <_sk_load_a8_sse41_8bit+0x47>
+  DB  102,66,15,56,48,12,2                ; pmovzxbw      (%rdx,%r8,1),%xmm1
+  DB  102,15,219,13,16,23,0,0             ; pand          0x1710(%rip),%xmm1        # 1e60 <_sk_xor__sse41_8bit+0x1c8>
+  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
+  DB  102,15,56,51,193                    ; pmovzxwd      %xmm1,%xmm0
+  DB  102,15,105,204                      ; punpckhwd     %xmm4,%xmm1
+  DB  102,15,114,241,24                   ; pslld         $0x18,%xmm1
   DB  102,15,114,240,24                   ; pslld         $0x18,%xmm0
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,53                              ; je            509 <_sk_load_a8_sse41_8bit+0x6c>
-  DB  102,15,239,192                      ; pxor          %xmm0,%xmm0
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,21                              ; je            4f3 <_sk_load_a8_sse41_8bit+0x56>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,221                             ; jne           4c1 <_sk_load_a8_sse41_8bit+0x24>
-  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
-  DB  102,15,110,192                      ; movd          %eax,%xmm0
-  DB  102,15,112,192,69                   ; pshufd        $0x45,%xmm0,%xmm0
-  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
-  DB  102,15,110,208                      ; movd          %eax,%xmm2
-  DB  102,15,56,49,210                    ; pmovzxbd      %xmm2,%xmm2
-  DB  102,15,58,14,194,15                 ; pblendw       $0xf,%xmm2,%xmm0
-  DB  235,184                             ; jmp           4c1 <_sk_load_a8_sse41_8bit+0x24>
+  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  102,15,239,201                      ; pxor          %xmm1,%xmm1
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  119,204                             ; ja            748 <_sk_load_a8_sse41_8bit+0x24>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,117,0,0,0                 ; lea           0x75(%rip),%rcx        # 7fc <_sk_load_a8_sse41_8bit+0xd8>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
   DB  66,15,182,4,2                       ; movzbl        (%rdx,%r8,1),%eax
+  DB  102,15,110,200                      ; movd          %eax,%xmm1
+  DB  235,173                             ; jmp           748 <_sk_load_a8_sse41_8bit+0x24>
+  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
+  DB  102,15,239,201                      ; pxor          %xmm1,%xmm1
+  DB  102,15,196,200,2                    ; pinsrw        $0x2,%eax,%xmm1
+  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
   DB  102,15,110,192                      ; movd          %eax,%xmm0
-  DB  235,173                             ; jmp           4c1 <_sk_load_a8_sse41_8bit+0x24>
+  DB  102,15,56,48,192                    ; pmovzxbw      %xmm0,%xmm0
+  DB  102,15,58,14,200,3                  ; pblendw       $0x3,%xmm0,%xmm1
+  DB  235,136                             ; jmp           748 <_sk_load_a8_sse41_8bit+0x24>
+  DB  66,15,182,68,2,6                    ; movzbl        0x6(%rdx,%r8,1),%eax
+  DB  102,15,239,201                      ; pxor          %xmm1,%xmm1
+  DB  102,15,196,200,6                    ; pinsrw        $0x6,%eax,%xmm1
+  DB  66,15,182,68,2,5                    ; movzbl        0x5(%rdx,%r8,1),%eax
+  DB  102,15,196,200,5                    ; pinsrw        $0x5,%eax,%xmm1
+  DB  66,15,182,68,2,4                    ; movzbl        0x4(%rdx,%r8,1),%eax
+  DB  102,15,196,200,4                    ; pinsrw        $0x4,%eax,%xmm1
+  DB  102,66,15,110,4,2                   ; movd          (%rdx,%r8,1),%xmm0
+  DB  102,15,56,48,192                    ; pmovzxbw      %xmm0,%xmm0
+  DB  102,15,58,14,200,15                 ; pblendw       $0xf,%xmm0,%xmm1
+  DB  233,77,255,255,255                  ; jmpq          748 <_sk_load_a8_sse41_8bit+0x24>
+  DB  144                                 ; nop
+  DB  148                                 ; xchg          %eax,%esp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,174,255,255,255,159             ; ljmp          *-0x60000001(%rsi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  233,255,255,255,222                 ; jmpq          ffffffffdf00080c <_sk_xor__sse41_8bit+0xffffffffdeffeb74>
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,211                             ; callq         *%rbx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,196                             ; inc           %esp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_load_a8_dst_sse41_8bit
 _sk_load_a8_dst_sse41_8bit LABEL PROC
@@ -40695,30 +42092,66 @@ _sk_load_a8_dst_sse41_8bit LABEL PROC
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,16                              ; jne           541 <_sk_load_a8_dst_sse41_8bit+0x2d>
-  DB  102,66,15,56,49,12,2                ; pmovzxbd      (%rdx,%r8,1),%xmm1
-  DB  102,15,114,241,24                   ; pslld         $0x18,%xmm1
+  DB  117,42                              ; jne           85f <_sk_load_a8_dst_sse41_8bit+0x47>
+  DB  102,66,15,56,48,28,2                ; pmovzxbw      (%rdx,%r8,1),%xmm3
+  DB  102,15,219,29,44,22,0,0             ; pand          0x162c(%rip),%xmm3        # 1e70 <_sk_xor__sse41_8bit+0x1d8>
+  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
+  DB  102,15,56,51,211                    ; pmovzxwd      %xmm3,%xmm2
+  DB  102,15,105,220                      ; punpckhwd     %xmm4,%xmm3
+  DB  102,15,114,243,24                   ; pslld         $0x18,%xmm3
+  DB  102,15,114,242,24                   ; pslld         $0x18,%xmm2
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,53                              ; je            580 <_sk_load_a8_dst_sse41_8bit+0x6c>
-  DB  102,15,239,201                      ; pxor          %xmm1,%xmm1
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,21                              ; je            56a <_sk_load_a8_dst_sse41_8bit+0x56>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,221                             ; jne           538 <_sk_load_a8_dst_sse41_8bit+0x24>
+  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  119,204                             ; ja            83c <_sk_load_a8_dst_sse41_8bit+0x24>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,117,0,0,0                 ; lea           0x75(%rip),%rcx        # 8f0 <_sk_load_a8_dst_sse41_8bit+0xd8>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  66,15,182,4,2                       ; movzbl        (%rdx,%r8,1),%eax
+  DB  102,15,110,216                      ; movd          %eax,%xmm3
+  DB  235,173                             ; jmp           83c <_sk_load_a8_dst_sse41_8bit+0x24>
   DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
-  DB  102,15,110,200                      ; movd          %eax,%xmm1
-  DB  102,15,112,201,69                   ; pshufd        $0x45,%xmm1,%xmm1
+  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
+  DB  102,15,196,216,2                    ; pinsrw        $0x2,%eax,%xmm3
   DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
   DB  102,15,110,208                      ; movd          %eax,%xmm2
-  DB  102,15,56,49,210                    ; pmovzxbd      %xmm2,%xmm2
-  DB  102,15,58,14,202,15                 ; pblendw       $0xf,%xmm2,%xmm1
-  DB  235,184                             ; jmp           538 <_sk_load_a8_dst_sse41_8bit+0x24>
-  DB  66,15,182,4,2                       ; movzbl        (%rdx,%r8,1),%eax
-  DB  102,15,110,200                      ; movd          %eax,%xmm1
-  DB  235,173                             ; jmp           538 <_sk_load_a8_dst_sse41_8bit+0x24>
+  DB  102,15,56,48,210                    ; pmovzxbw      %xmm2,%xmm2
+  DB  102,15,58,14,218,3                  ; pblendw       $0x3,%xmm2,%xmm3
+  DB  235,136                             ; jmp           83c <_sk_load_a8_dst_sse41_8bit+0x24>
+  DB  66,15,182,68,2,6                    ; movzbl        0x6(%rdx,%r8,1),%eax
+  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
+  DB  102,15,196,216,6                    ; pinsrw        $0x6,%eax,%xmm3
+  DB  66,15,182,68,2,5                    ; movzbl        0x5(%rdx,%r8,1),%eax
+  DB  102,15,196,216,5                    ; pinsrw        $0x5,%eax,%xmm3
+  DB  66,15,182,68,2,4                    ; movzbl        0x4(%rdx,%r8,1),%eax
+  DB  102,15,196,216,4                    ; pinsrw        $0x4,%eax,%xmm3
+  DB  102,66,15,110,20,2                  ; movd          (%rdx,%r8,1),%xmm2
+  DB  102,15,56,48,210                    ; pmovzxbw      %xmm2,%xmm2
+  DB  102,15,58,14,218,15                 ; pblendw       $0xf,%xmm2,%xmm3
+  DB  233,77,255,255,255                  ; jmpq          83c <_sk_load_a8_dst_sse41_8bit+0x24>
+  DB  144                                 ; nop
+  DB  148                                 ; xchg          %eax,%esp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,174,255,255,255,159             ; ljmp          *-0x60000001(%rsi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  233,255,255,255,222                 ; jmpq          ffffffffdf000900 <_sk_xor__sse41_8bit+0xffffffffdeffec68>
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,211                             ; callq         *%rbx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,196                             ; inc           %esp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_store_a8_sse41_8bit
 _sk_store_a8_sse41_8bit LABEL PROC
@@ -40729,27 +42162,61 @@ _sk_store_a8_sse41_8bit LABEL PROC
   DB  72,99,87,8                          ; movslq        0x8(%rdi),%rdx
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
-  DB  102,15,111,208                      ; movdqa        %xmm0,%xmm2
-  DB  102,15,114,210,24                   ; psrld         $0x18,%xmm2
+  DB  102,15,111,45,84,21,0,0             ; movdqa        0x1554(%rip),%xmm5        # 1e80 <_sk_xor__sse41_8bit+0x1e8>
+  DB  102,15,111,241                      ; movdqa        %xmm1,%xmm6
+  DB  102,15,56,0,245                     ; pshufb        %xmm5,%xmm6
+  DB  102,15,111,224                      ; movdqa        %xmm0,%xmm4
+  DB  102,15,56,0,229                     ; pshufb        %xmm5,%xmm4
+  DB  102,15,108,230                      ; punpcklqdq    %xmm6,%xmm4
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,19                              ; jne           5c4 <_sk_store_a8_sse41_8bit+0x39>
-  DB  102,15,56,0,21,166,10,0,0           ; pshufb        0xaa6(%rip),%xmm2        # 1060 <_sk_xor__sse41_8bit+0x139>
-  DB  102,66,15,126,20,2                  ; movd          %xmm2,(%rdx,%r8,1)
+  DB  117,19                              ; jne           95a <_sk_store_a8_sse41_8bit+0x4e>
+  DB  102,15,56,0,37,96,21,0,0            ; pshufb        0x1560(%rip),%xmm4        # 1eb0 <_sk_xor__sse41_8bit+0x218>
+  DB  102,66,15,214,36,2                  ; movq          %xmm4,(%rdx,%r8,1)
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,40                              ; je            5f6 <_sk_store_a8_sse41_8bit+0x6b>
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,15                              ; je            5e3 <_sk_store_a8_sse41_8bit+0x58>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,230                             ; jne           5c0 <_sk_store_a8_sse41_8bit+0x35>
-  DB  102,66,15,58,20,84,2,2,8            ; pextrb        $0x8,%xmm2,0x2(%rdx,%r8,1)
-  DB  102,15,56,0,21,100,10,0,0           ; pshufb        0xa64(%rip),%xmm2        # 1050 <_sk_xor__sse41_8bit+0x129>
-  DB  102,66,15,58,21,20,2,0              ; pextrw        $0x0,%xmm2,(%rdx,%r8,1)
-  DB  235,202                             ; jmp           5c0 <_sk_store_a8_sse41_8bit+0x35>
-  DB  102,66,15,58,20,20,2,0              ; pextrb        $0x0,%xmm2,(%rdx,%r8,1)
-  DB  235,192                             ; jmp           5c0 <_sk_store_a8_sse41_8bit+0x35>
+  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  119,239                             ; ja            956 <_sk_store_a8_sse41_8bit+0x4a>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,94,0,0,0                  ; lea           0x5e(%rip),%rcx        # 9d0 <_sk_store_a8_sse41_8bit+0xc4>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  102,66,15,58,20,36,2,0              ; pextrb        $0x0,%xmm4,(%rdx,%r8,1)
+  DB  235,209                             ; jmp           956 <_sk_store_a8_sse41_8bit+0x4a>
+  DB  102,66,15,58,20,100,2,2,4           ; pextrb        $0x4,%xmm4,0x2(%rdx,%r8,1)
+  DB  102,15,56,0,37,9,21,0,0             ; pshufb        0x1509(%rip),%xmm4        # 1ea0 <_sk_xor__sse41_8bit+0x208>
+  DB  102,66,15,58,21,36,2,0              ; pextrw        $0x0,%xmm4,(%rdx,%r8,1)
+  DB  235,181                             ; jmp           956 <_sk_store_a8_sse41_8bit+0x4a>
+  DB  102,66,15,58,20,100,2,6,12          ; pextrb        $0xc,%xmm4,0x6(%rdx,%r8,1)
+  DB  102,66,15,58,20,100,2,5,10          ; pextrb        $0xa,%xmm4,0x5(%rdx,%r8,1)
+  DB  102,66,15,58,20,100,2,4,8           ; pextrb        $0x8,%xmm4,0x4(%rdx,%r8,1)
+  DB  102,15,56,0,37,203,20,0,0           ; pshufb        0x14cb(%rip),%xmm4        # 1e90 <_sk_xor__sse41_8bit+0x1f8>
+  DB  102,66,15,126,36,2                  ; movd          %xmm4,(%rdx,%r8,1)
+  DB  235,137                             ; jmp           956 <_sk_store_a8_sse41_8bit+0x4a>
+  DB  15,31,0                             ; nopl          (%rax)
+  DB  171                                 ; stos          %eax,%es:(%rdi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  190,255,255,255,181                 ; mov           $0xb5ffffff,%esi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  236                                 ; in            (%dx),%al
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,227                             ; jmpq          *%rbx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  218,255                             ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,209                             ; callq         *%rcx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_load_g8_sse41_8bit
 _sk_load_g8_sse41_8bit LABEL PROC
@@ -40761,32 +42228,70 @@ _sk_load_g8_sse41_8bit LABEL PROC
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,36                              ; jne           641 <_sk_load_g8_sse41_8bit+0x41>
-  DB  102,66,15,56,49,4,2                 ; pmovzxbd      (%rdx,%r8,1),%xmm0
-  DB  102,15,219,5,68,10,0,0              ; pand          0xa44(%rip),%xmm0        # 1070 <_sk_xor__sse41_8bit+0x149>
-  DB  102,15,56,64,5,75,10,0,0            ; pmulld        0xa4b(%rip),%xmm0        # 1080 <_sk_xor__sse41_8bit+0x159>
-  DB  102,15,235,5,83,10,0,0              ; por           0xa53(%rip),%xmm0        # 1090 <_sk_xor__sse41_8bit+0x169>
+  DB  117,66                              ; jne           a4b <_sk_load_g8_sse41_8bit+0x5f>
+  DB  102,66,15,56,48,12,2                ; pmovzxbw      (%rdx,%r8,1),%xmm1
+  DB  102,15,219,13,168,20,0,0            ; pand          0x14a8(%rip),%xmm1        # 1ec0 <_sk_xor__sse41_8bit+0x228>
+  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
+  DB  102,15,56,51,193                    ; pmovzxwd      %xmm1,%xmm0
+  DB  102,15,105,204                      ; punpckhwd     %xmm4,%xmm1
+  DB  102,15,111,37,163,20,0,0            ; movdqa        0x14a3(%rip),%xmm4        # 1ed0 <_sk_xor__sse41_8bit+0x238>
+  DB  102,15,56,64,204                    ; pmulld        %xmm4,%xmm1
+  DB  102,15,56,64,196                    ; pmulld        %xmm4,%xmm0
+  DB  102,15,111,37,161,20,0,0            ; movdqa        0x14a1(%rip),%xmm4        # 1ee0 <_sk_xor__sse41_8bit+0x248>
+  DB  102,15,235,196                      ; por           %xmm4,%xmm0
+  DB  102,15,235,204                      ; por           %xmm4,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,53                              ; je            680 <_sk_load_g8_sse41_8bit+0x80>
-  DB  102,15,239,192                      ; pxor          %xmm0,%xmm0
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,21                              ; je            66a <_sk_load_g8_sse41_8bit+0x6a>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,201                             ; jne           624 <_sk_load_g8_sse41_8bit+0x24>
-  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
-  DB  102,15,110,192                      ; movd          %eax,%xmm0
-  DB  102,15,112,192,69                   ; pshufd        $0x45,%xmm0,%xmm0
-  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
-  DB  102,15,110,208                      ; movd          %eax,%xmm2
-  DB  102,15,56,49,210                    ; pmovzxbd      %xmm2,%xmm2
-  DB  102,15,58,14,194,15                 ; pblendw       $0xf,%xmm2,%xmm0
-  DB  235,164                             ; jmp           624 <_sk_load_g8_sse41_8bit+0x24>
+  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  102,15,239,201                      ; pxor          %xmm1,%xmm1
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  119,180                             ; ja            a10 <_sk_load_g8_sse41_8bit+0x24>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,121,0,0,0                 ; lea           0x79(%rip),%rcx        # ae0 <_sk_load_g8_sse41_8bit+0xf4>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
   DB  66,15,182,4,2                       ; movzbl        (%rdx,%r8,1),%eax
+  DB  102,15,110,200                      ; movd          %eax,%xmm1
+  DB  235,149                             ; jmp           a10 <_sk_load_g8_sse41_8bit+0x24>
+  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
+  DB  102,15,239,201                      ; pxor          %xmm1,%xmm1
+  DB  102,15,196,200,2                    ; pinsrw        $0x2,%eax,%xmm1
+  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
   DB  102,15,110,192                      ; movd          %eax,%xmm0
-  DB  235,153                             ; jmp           624 <_sk_load_g8_sse41_8bit+0x24>
+  DB  102,15,56,48,192                    ; pmovzxbw      %xmm0,%xmm0
+  DB  102,15,58,14,200,3                  ; pblendw       $0x3,%xmm0,%xmm1
+  DB  233,109,255,255,255                 ; jmpq          a10 <_sk_load_g8_sse41_8bit+0x24>
+  DB  66,15,182,68,2,6                    ; movzbl        0x6(%rdx,%r8,1),%eax
+  DB  102,15,239,201                      ; pxor          %xmm1,%xmm1
+  DB  102,15,196,200,6                    ; pinsrw        $0x6,%eax,%xmm1
+  DB  66,15,182,68,2,5                    ; movzbl        0x5(%rdx,%r8,1),%eax
+  DB  102,15,196,200,5                    ; pinsrw        $0x5,%eax,%xmm1
+  DB  66,15,182,68,2,4                    ; movzbl        0x4(%rdx,%r8,1),%eax
+  DB  102,15,196,200,4                    ; pinsrw        $0x4,%eax,%xmm1
+  DB  102,66,15,110,4,2                   ; movd          (%rdx,%r8,1),%xmm0
+  DB  102,15,56,48,192                    ; pmovzxbw      %xmm0,%xmm0
+  DB  102,15,58,14,200,15                 ; pblendw       $0xf,%xmm0,%xmm1
+  DB  233,50,255,255,255                  ; jmpq          a10 <_sk_load_g8_sse41_8bit+0x24>
+  DB  102,144                             ; xchg          %ax,%ax
+  DB  144                                 ; nop
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,170,255,255,255,155             ; ljmp          *-0x64000001(%rdx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  232,255,255,255,221                 ; callq         ffffffffde000af0 <_sk_xor__sse41_8bit+0xffffffffddffee58>
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,210                             ; callq         *%rdx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,195                             ; inc           %ebx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_load_g8_dst_sse41_8bit
 _sk_load_g8_dst_sse41_8bit LABEL PROC
@@ -40798,118 +42303,233 @@ _sk_load_g8_dst_sse41_8bit LABEL PROC
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,36                              ; jne           6cc <_sk_load_g8_dst_sse41_8bit+0x41>
-  DB  102,66,15,56,49,12,2                ; pmovzxbd      (%rdx,%r8,1),%xmm1
-  DB  102,15,219,13,233,9,0,0             ; pand          0x9e9(%rip),%xmm1        # 10a0 <_sk_xor__sse41_8bit+0x179>
-  DB  102,15,56,64,13,240,9,0,0           ; pmulld        0x9f0(%rip),%xmm1        # 10b0 <_sk_xor__sse41_8bit+0x189>
-  DB  102,15,235,13,248,9,0,0             ; por           0x9f8(%rip),%xmm1        # 10c0 <_sk_xor__sse41_8bit+0x199>
+  DB  117,66                              ; jne           b5b <_sk_load_g8_dst_sse41_8bit+0x5f>
+  DB  102,66,15,56,48,28,2                ; pmovzxbw      (%rdx,%r8,1),%xmm3
+  DB  102,15,219,29,200,19,0,0            ; pand          0x13c8(%rip),%xmm3        # 1ef0 <_sk_xor__sse41_8bit+0x258>
+  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
+  DB  102,15,56,51,211                    ; pmovzxwd      %xmm3,%xmm2
+  DB  102,15,105,220                      ; punpckhwd     %xmm4,%xmm3
+  DB  102,15,111,37,195,19,0,0            ; movdqa        0x13c3(%rip),%xmm4        # 1f00 <_sk_xor__sse41_8bit+0x268>
+  DB  102,15,56,64,220                    ; pmulld        %xmm4,%xmm3
+  DB  102,15,56,64,212                    ; pmulld        %xmm4,%xmm2
+  DB  102,15,111,37,193,19,0,0            ; movdqa        0x13c1(%rip),%xmm4        # 1f10 <_sk_xor__sse41_8bit+0x278>
+  DB  102,15,235,212                      ; por           %xmm4,%xmm2
+  DB  102,15,235,220                      ; por           %xmm4,%xmm3
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,53                              ; je            70b <_sk_load_g8_dst_sse41_8bit+0x80>
-  DB  102,15,239,201                      ; pxor          %xmm1,%xmm1
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,21                              ; je            6f5 <_sk_load_g8_dst_sse41_8bit+0x6a>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,201                             ; jne           6af <_sk_load_g8_dst_sse41_8bit+0x24>
+  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  119,180                             ; ja            b20 <_sk_load_g8_dst_sse41_8bit+0x24>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,121,0,0,0                 ; lea           0x79(%rip),%rcx        # bf0 <_sk_load_g8_dst_sse41_8bit+0xf4>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  66,15,182,4,2                       ; movzbl        (%rdx,%r8,1),%eax
+  DB  102,15,110,216                      ; movd          %eax,%xmm3
+  DB  235,149                             ; jmp           b20 <_sk_load_g8_dst_sse41_8bit+0x24>
   DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
-  DB  102,15,110,200                      ; movd          %eax,%xmm1
-  DB  102,15,112,201,69                   ; pshufd        $0x45,%xmm1,%xmm1
+  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
+  DB  102,15,196,216,2                    ; pinsrw        $0x2,%eax,%xmm3
   DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
   DB  102,15,110,208                      ; movd          %eax,%xmm2
-  DB  102,15,56,49,210                    ; pmovzxbd      %xmm2,%xmm2
-  DB  102,15,58,14,202,15                 ; pblendw       $0xf,%xmm2,%xmm1
-  DB  235,164                             ; jmp           6af <_sk_load_g8_dst_sse41_8bit+0x24>
-  DB  66,15,182,4,2                       ; movzbl        (%rdx,%r8,1),%eax
-  DB  102,15,110,200                      ; movd          %eax,%xmm1
-  DB  235,153                             ; jmp           6af <_sk_load_g8_dst_sse41_8bit+0x24>
+  DB  102,15,56,48,210                    ; pmovzxbw      %xmm2,%xmm2
+  DB  102,15,58,14,218,3                  ; pblendw       $0x3,%xmm2,%xmm3
+  DB  233,109,255,255,255                 ; jmpq          b20 <_sk_load_g8_dst_sse41_8bit+0x24>
+  DB  66,15,182,68,2,6                    ; movzbl        0x6(%rdx,%r8,1),%eax
+  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
+  DB  102,15,196,216,6                    ; pinsrw        $0x6,%eax,%xmm3
+  DB  66,15,182,68,2,5                    ; movzbl        0x5(%rdx,%r8,1),%eax
+  DB  102,15,196,216,5                    ; pinsrw        $0x5,%eax,%xmm3
+  DB  66,15,182,68,2,4                    ; movzbl        0x4(%rdx,%r8,1),%eax
+  DB  102,15,196,216,4                    ; pinsrw        $0x4,%eax,%xmm3
+  DB  102,66,15,110,20,2                  ; movd          (%rdx,%r8,1),%xmm2
+  DB  102,15,56,48,210                    ; pmovzxbw      %xmm2,%xmm2
+  DB  102,15,58,14,218,15                 ; pblendw       $0xf,%xmm2,%xmm3
+  DB  233,50,255,255,255                  ; jmpq          b20 <_sk_load_g8_dst_sse41_8bit+0x24>
+  DB  102,144                             ; xchg          %ax,%ax
+  DB  144                                 ; nop
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,170,255,255,255,155             ; ljmp          *-0x64000001(%rdx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  232,255,255,255,221                 ; callq         ffffffffde000c00 <_sk_xor__sse41_8bit+0xffffffffddffef68>
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,210                             ; callq         *%rdx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,195                             ; inc           %ebx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_srcover_rgba_8888_sse41_8bit
 _sk_srcover_rgba_8888_sse41_8bit LABEL PROC
-  DB  76,99,7                             ; movslq        (%rdi),%r8
-  DB  76,139,79,16                        ; mov           0x10(%rdi),%r9
+  DB  76,99,15                            ; movslq        (%rdi),%r9
+  DB  76,139,71,16                        ; mov           0x10(%rdi),%r8
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  72,99,72,8                          ; movslq        0x8(%rax),%rcx
   DB  72,99,87,8                          ; movslq        0x8(%rdi),%rdx
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,193,226,2                        ; shl           $0x2,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
-  DB  77,133,201                          ; test          %r9,%r9
-  DB  117,98                              ; jne           799 <_sk_srcover_rgba_8888_sse41_8bit+0x83>
-  DB  243,66,15,111,20,130                ; movdqu        (%rdx,%r8,4),%xmm2
-  DB  77,133,201                          ; test          %r9,%r9
-  DB  102,15,111,216                      ; movdqa        %xmm0,%xmm3
-  DB  102,15,56,0,29,131,9,0,0            ; pshufb        0x983(%rip),%xmm3        # 10d0 <_sk_xor__sse41_8bit+0x1a9>
-  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
-  DB  102,15,111,234                      ; movdqa        %xmm2,%xmm5
-  DB  102,15,104,236                      ; punpckhbw     %xmm4,%xmm5
-  DB  102,15,56,48,242                    ; pmovzxbw      %xmm2,%xmm6
-  DB  102,15,56,48,251                    ; pmovzxbw      %xmm3,%xmm7
-  DB  102,15,104,220                      ; punpckhbw     %xmm4,%xmm3
-  DB  102,15,213,221                      ; pmullw        %xmm5,%xmm3
-  DB  102,15,213,254                      ; pmullw        %xmm6,%xmm7
-  DB  102,15,253,221                      ; paddw         %xmm5,%xmm3
-  DB  102,15,253,254                      ; paddw         %xmm6,%xmm7
-  DB  102,15,113,211,8                    ; psrlw         $0x8,%xmm3
+  DB  77,133,192                          ; test          %r8,%r8
+  DB  15,133,206,0,0,0                    ; jne           cff <_sk_srcover_rgba_8888_sse41_8bit+0xf3>
+  DB  243,70,15,111,68,138,16             ; movdqu        0x10(%rdx,%r9,4),%xmm8
+  DB  243,70,15,111,12,138                ; movdqu        (%rdx,%r9,4),%xmm9
+  DB  77,133,192                          ; test          %r8,%r8
+  DB  102,15,111,37,215,18,0,0            ; movdqa        0x12d7(%rip),%xmm4        # 1f20 <_sk_xor__sse41_8bit+0x288>
+  DB  102,15,111,241                      ; movdqa        %xmm1,%xmm6
+  DB  102,15,56,0,244                     ; pshufb        %xmm4,%xmm6
+  DB  102,15,111,248                      ; movdqa        %xmm0,%xmm7
+  DB  102,15,56,0,252                     ; pshufb        %xmm4,%xmm7
+  DB  102,69,15,239,210                   ; pxor          %xmm10,%xmm10
+  DB  102,69,15,111,217                   ; movdqa        %xmm9,%xmm11
+  DB  102,69,15,104,218                   ; punpckhbw     %xmm10,%xmm11
+  DB  102,69,15,111,224                   ; movdqa        %xmm8,%xmm12
+  DB  102,69,15,104,226                   ; punpckhbw     %xmm10,%xmm12
+  DB  102,69,15,56,48,233                 ; pmovzxbw      %xmm9,%xmm13
+  DB  102,69,15,56,48,240                 ; pmovzxbw      %xmm8,%xmm14
+  DB  102,15,56,48,231                    ; pmovzxbw      %xmm7,%xmm4
+  DB  102,15,56,48,238                    ; pmovzxbw      %xmm6,%xmm5
+  DB  102,65,15,104,250                   ; punpckhbw     %xmm10,%xmm7
+  DB  102,65,15,104,242                   ; punpckhbw     %xmm10,%xmm6
+  DB  102,65,15,213,244                   ; pmullw        %xmm12,%xmm6
+  DB  102,65,15,213,251                   ; pmullw        %xmm11,%xmm7
+  DB  102,65,15,213,238                   ; pmullw        %xmm14,%xmm5
+  DB  102,65,15,213,229                   ; pmullw        %xmm13,%xmm4
+  DB  102,65,15,253,251                   ; paddw         %xmm11,%xmm7
+  DB  102,65,15,253,244                   ; paddw         %xmm12,%xmm6
+  DB  102,65,15,253,229                   ; paddw         %xmm13,%xmm4
+  DB  102,65,15,253,238                   ; paddw         %xmm14,%xmm5
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
   DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
-  DB  102,15,103,251                      ; packuswb      %xmm3,%xmm7
-  DB  102,15,248,215                      ; psubb         %xmm7,%xmm2
-  DB  102,15,252,208                      ; paddb         %xmm0,%xmm2
-  DB  117,60                              ; jne           7cb <_sk_srcover_rgba_8888_sse41_8bit+0xb5>
-  DB  243,66,15,127,20,130                ; movdqu        %xmm2,(%rdx,%r8,4)
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,15,103,231                      ; packuswb      %xmm7,%xmm4
+  DB  102,15,103,238                      ; packuswb      %xmm6,%xmm5
+  DB  102,68,15,248,197                   ; psubb         %xmm5,%xmm8
+  DB  102,68,15,248,204                   ; psubb         %xmm4,%xmm9
+  DB  102,68,15,252,200                   ; paddb         %xmm0,%xmm9
+  DB  102,68,15,252,193                   ; paddb         %xmm1,%xmm8
+  DB  117,72                              ; jne           d36 <_sk_srcover_rgba_8888_sse41_8bit+0x12a>
+  DB  243,70,15,127,12,138                ; movdqu        %xmm9,(%rdx,%r9,4)
+  DB  243,70,15,127,68,138,16             ; movdqu        %xmm8,0x10(%rdx,%r9,4)
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  68,137,200                          ; mov           %r9d,%eax
-  DB  36,3                                ; and           $0x3,%al
-  DB  60,1                                ; cmp           $0x1,%al
-  DB  116,80                              ; je            7f2 <_sk_srcover_rgba_8888_sse41_8bit+0xdc>
-  DB  102,15,239,210                      ; pxor          %xmm2,%xmm2
-  DB  60,2                                ; cmp           $0x2,%al
-  DB  116,16                              ; je            7ba <_sk_srcover_rgba_8888_sse41_8bit+0xa4>
-  DB  60,3                                ; cmp           $0x3,%al
-  DB  117,143                             ; jne           73d <_sk_srcover_rgba_8888_sse41_8bit+0x27>
-  DB  102,66,15,110,84,130,8              ; movd          0x8(%rdx,%r8,4),%xmm2
-  DB  102,15,112,210,69                   ; pshufd        $0x45,%xmm2,%xmm2
-  DB  243,66,15,126,28,130                ; movq          (%rdx,%r8,4),%xmm3
-  DB  102,15,58,14,211,15                 ; pblendw       $0xf,%xmm3,%xmm2
-  DB  233,114,255,255,255                 ; jmpq          73d <_sk_srcover_rgba_8888_sse41_8bit+0x27>
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,40                              ; je            7fd <_sk_srcover_rgba_8888_sse41_8bit+0xe7>
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,15                              ; je            7ea <_sk_srcover_rgba_8888_sse41_8bit+0xd4>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,180                             ; jne           795 <_sk_srcover_rgba_8888_sse41_8bit+0x7f>
-  DB  102,66,15,58,22,84,130,8,2          ; pextrd        $0x2,%xmm2,0x8(%rdx,%r8,4)
-  DB  102,66,15,214,20,130                ; movq          %xmm2,(%rdx,%r8,4)
-  DB  235,163                             ; jmp           795 <_sk_srcover_rgba_8888_sse41_8bit+0x7f>
-  DB  102,66,15,110,20,130                ; movd          (%rdx,%r8,4),%xmm2
-  DB  233,64,255,255,255                  ; jmpq          73d <_sk_srcover_rgba_8888_sse41_8bit+0x27>
-  DB  102,66,15,126,20,130                ; movd          %xmm2,(%rdx,%r8,4)
-  DB  235,144                             ; jmp           795 <_sk_srcover_rgba_8888_sse41_8bit+0x7f>
+  DB  68,137,192                          ; mov           %r8d,%eax
+  DB  36,7                                ; and           $0x7,%al
+  DB  102,69,15,239,192                   ; pxor          %xmm8,%xmm8
+  DB  102,69,15,239,201                   ; pxor          %xmm9,%xmm9
+  DB  254,200                             ; dec           %al
+  DB  60,6                                ; cmp           $0x6,%al
+  DB  15,135,38,255,255,255               ; ja            c3e <_sk_srcover_rgba_8888_sse41_8bit+0x32>
+  DB  15,182,192                          ; movzbl        %al,%eax
+  DB  72,141,13,186,0,0,0                 ; lea           0xba(%rip),%rcx        # ddc <_sk_srcover_rgba_8888_sse41_8bit+0x1d0>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  102,70,15,110,12,138                ; movd          (%rdx,%r9,4),%xmm9
+  DB  233,8,255,255,255                   ; jmpq          c3e <_sk_srcover_rgba_8888_sse41_8bit+0x32>
+  DB  65,128,224,7                        ; and           $0x7,%r8b
+  DB  65,254,200                          ; dec           %r8b
+  DB  65,128,248,6                        ; cmp           $0x6,%r8b
+  DB  119,184                             ; ja            cfb <_sk_srcover_rgba_8888_sse41_8bit+0xef>
+  DB  65,15,182,192                       ; movzbl        %r8b,%eax
+  DB  72,141,13,170,0,0,0                 ; lea           0xaa(%rip),%rcx        # df8 <_sk_srcover_rgba_8888_sse41_8bit+0x1ec>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  102,70,15,126,12,138                ; movd          %xmm9,(%rdx,%r9,4)
+  DB  235,156                             ; jmp           cfb <_sk_srcover_rgba_8888_sse41_8bit+0xef>
+  DB  102,66,15,110,100,138,8             ; movd          0x8(%rdx,%r9,4),%xmm4
+  DB  102,68,15,112,204,69                ; pshufd        $0x45,%xmm4,%xmm9
+  DB  243,66,15,126,36,138                ; movq          (%rdx,%r9,4),%xmm4
+  DB  102,68,15,58,14,204,15              ; pblendw       $0xf,%xmm4,%xmm9
+  DB  233,192,254,255,255                 ; jmpq          c3e <_sk_srcover_rgba_8888_sse41_8bit+0x32>
+  DB  102,66,15,110,100,138,24            ; movd          0x18(%rdx,%r9,4),%xmm4
+  DB  102,68,15,112,196,69                ; pshufd        $0x45,%xmm4,%xmm8
+  DB  102,70,15,58,34,68,138,20,1         ; pinsrd        $0x1,0x14(%rdx,%r9,4),%xmm8
+  DB  102,70,15,58,34,68,138,16,0         ; pinsrd        $0x0,0x10(%rdx,%r9,4),%xmm8
+  DB  233,150,254,255,255                 ; jmpq          c38 <_sk_srcover_rgba_8888_sse41_8bit+0x2c>
+  DB  102,70,15,58,22,76,138,8,2          ; pextrd        $0x2,%xmm9,0x8(%rdx,%r9,4)
+  DB  102,70,15,214,12,138                ; movq          %xmm9,(%rdx,%r9,4)
+  DB  233,69,255,255,255                  ; jmpq          cfb <_sk_srcover_rgba_8888_sse41_8bit+0xef>
+  DB  102,70,15,58,22,68,138,24,2         ; pextrd        $0x2,%xmm8,0x18(%rdx,%r9,4)
+  DB  102,70,15,58,22,68,138,20,1         ; pextrd        $0x1,%xmm8,0x14(%rdx,%r9,4)
+  DB  102,70,15,126,68,138,16             ; movd          %xmm8,0x10(%rdx,%r9,4)
+  DB  243,70,15,127,12,138                ; movdqu        %xmm9,(%rdx,%r9,4)
+  DB  233,33,255,255,255                  ; jmpq          cfb <_sk_srcover_rgba_8888_sse41_8bit+0xef>
+  DB  102,144                             ; xchg          %ax,%ax
+  DB  79,255                              ; rex.WRXB      (bad)
+  DB  255                                 ; (bad)
+  DB  255,144,255,255,255,131             ; callq         *-0x7c000001(%rax)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,92,254,255                      ; lcall         *-0x1(%rsi,%rdi,8)
+  DB  255                                 ; (bad)
+  DB  184,255,255,255,175                 ; mov           $0xafffffff,%eax
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,162,255,255,255,95              ; jmpq          *0x5fffffff(%rdx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,179,255,255,255,170             ; pushq         -0x55000001(%rbx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,215                             ; callq         *%rdi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,208                             ; callq         *%rax
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,199                             ; inc           %edi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  190                                 ; .byte         0xbe
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_scale_1_float_sse41_8bit
 _sk_scale_1_float_sse41_8bit LABEL PROC
+  DB  102,15,111,225                      ; movdqa        %xmm1,%xmm4
+  DB  102,15,111,232                      ; movdqa        %xmm0,%xmm5
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  243,15,16,16                        ; movss         (%rax),%xmm2
-  DB  243,15,89,21,185,7,0,0              ; mulss         0x7b9(%rip),%xmm2        # fcc <_sk_xor__sse41_8bit+0xa5>
-  DB  243,15,44,194                       ; cvttss2si     %xmm2,%eax
-  DB  102,15,110,216                      ; movd          %eax,%xmm3
-  DB  15,87,210                           ; xorps         %xmm2,%xmm2
-  DB  102,15,56,48,224                    ; pmovzxbw      %xmm0,%xmm4
-  DB  102,15,104,194                      ; punpckhbw     %xmm2,%xmm0
-  DB  102,15,56,0,29,176,8,0,0            ; pshufb        0x8b0(%rip),%xmm3        # 10e0 <_sk_xor__sse41_8bit+0x1b9>
-  DB  102,15,111,211                      ; movdqa        %xmm3,%xmm2
-  DB  102,15,213,212                      ; pmullw        %xmm4,%xmm2
-  DB  102,15,213,216                      ; pmullw        %xmm0,%xmm3
-  DB  102,15,253,216                      ; paddw         %xmm0,%xmm3
-  DB  102,15,253,212                      ; paddw         %xmm4,%xmm2
-  DB  102,15,113,211,8                    ; psrlw         $0x8,%xmm3
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,211                      ; packuswb      %xmm3,%xmm2
+  DB  243,15,16,0                         ; movss         (%rax),%xmm0
+  DB  243,15,89,5,186,15,0,0              ; mulss         0xfba(%rip),%xmm0        # 1de4 <_sk_xor__sse41_8bit+0x14c>
+  DB  243,15,44,192                       ; cvttss2si     %xmm0,%eax
+  DB  15,87,192                           ; xorps         %xmm0,%xmm0
+  DB  102,68,15,56,48,197                 ; pmovzxbw      %xmm5,%xmm8
+  DB  102,15,104,232                      ; punpckhbw     %xmm0,%xmm5
+  DB  102,68,15,56,48,204                 ; pmovzxbw      %xmm4,%xmm9
+  DB  102,15,104,224                      ; punpckhbw     %xmm0,%xmm4
+  DB  102,15,110,240                      ; movd          %eax,%xmm6
+  DB  102,15,56,0,53,222,16,0,0           ; pshufb        0x10de(%rip),%xmm6        # 1f30 <_sk_xor__sse41_8bit+0x298>
+  DB  102,15,111,206                      ; movdqa        %xmm6,%xmm1
+  DB  102,65,15,213,201                   ; pmullw        %xmm9,%xmm1
+  DB  102,15,111,198                      ; movdqa        %xmm6,%xmm0
+  DB  102,65,15,213,192                   ; pmullw        %xmm8,%xmm0
+  DB  102,15,111,254                      ; movdqa        %xmm6,%xmm7
+  DB  102,15,213,252                      ; pmullw        %xmm4,%xmm7
+  DB  102,15,213,245                      ; pmullw        %xmm5,%xmm6
+  DB  102,15,253,245                      ; paddw         %xmm5,%xmm6
+  DB  102,15,253,252                      ; paddw         %xmm4,%xmm7
+  DB  102,65,15,253,192                   ; paddw         %xmm8,%xmm0
+  DB  102,65,15,253,201                   ; paddw         %xmm9,%xmm1
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,15,113,209,8                    ; psrlw         $0x8,%xmm1
+  DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
+  DB  102,15,103,198                      ; packuswb      %xmm6,%xmm0
+  DB  102,15,103,207                      ; packuswb      %xmm7,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  102,15,111,194                      ; movdqa        %xmm2,%xmm0
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_scale_u8_sse41_8bit
@@ -40922,80 +42542,152 @@ _sk_scale_u8_sse41_8bit LABEL PROC
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,76                              ; jne           8c3 <_sk_scale_u8_sse41_8bit+0x69>
-  DB  102,66,15,56,49,28,2                ; pmovzxbd      (%rdx,%r8,1),%xmm3
-  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
-  DB  102,15,56,0,29,101,8,0,0            ; pshufb        0x865(%rip),%xmm3        # 10f0 <_sk_xor__sse41_8bit+0x1c9>
-  DB  102,15,56,48,232                    ; pmovzxbw      %xmm0,%xmm5
-  DB  102,15,104,196                      ; punpckhbw     %xmm4,%xmm0
-  DB  102,15,56,48,211                    ; pmovzxbw      %xmm3,%xmm2
-  DB  102,15,104,220                      ; punpckhbw     %xmm4,%xmm3
-  DB  102,15,213,216                      ; pmullw        %xmm0,%xmm3
-  DB  102,15,213,213                      ; pmullw        %xmm5,%xmm2
-  DB  102,15,253,216                      ; paddw         %xmm0,%xmm3
-  DB  102,15,253,213                      ; paddw         %xmm5,%xmm2
-  DB  102,15,113,211,8                    ; psrlw         $0x8,%xmm3
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,211                      ; packuswb      %xmm3,%xmm2
+  DB  15,133,160,0,0,0                    ; jne           f63 <_sk_scale_u8_sse41_8bit+0xc1>
+  DB  102,66,15,56,48,52,2                ; pmovzxbw      (%rdx,%r8,1),%xmm6
+  DB  102,15,219,53,110,16,0,0            ; pand          0x106e(%rip),%xmm6        # 1f40 <_sk_xor__sse41_8bit+0x2a8>
+  DB  102,69,15,239,192                   ; pxor          %xmm8,%xmm8
+  DB  102,15,111,254                      ; movdqa        %xmm6,%xmm7
+  DB  102,15,56,0,61,108,16,0,0           ; pshufb        0x106c(%rip),%xmm7        # 1f50 <_sk_xor__sse41_8bit+0x2b8>
+  DB  102,15,56,0,53,115,16,0,0           ; pshufb        0x1073(%rip),%xmm6        # 1f60 <_sk_xor__sse41_8bit+0x2c8>
+  DB  102,68,15,56,48,200                 ; pmovzxbw      %xmm0,%xmm9
+  DB  102,65,15,104,192                   ; punpckhbw     %xmm8,%xmm0
+  DB  102,68,15,56,48,209                 ; pmovzxbw      %xmm1,%xmm10
+  DB  102,65,15,104,200                   ; punpckhbw     %xmm8,%xmm1
+  DB  102,15,56,48,230                    ; pmovzxbw      %xmm6,%xmm4
+  DB  102,65,15,104,240                   ; punpckhbw     %xmm8,%xmm6
+  DB  102,15,56,48,239                    ; pmovzxbw      %xmm7,%xmm5
+  DB  102,65,15,104,248                   ; punpckhbw     %xmm8,%xmm7
+  DB  102,15,213,249                      ; pmullw        %xmm1,%xmm7
+  DB  102,15,213,240                      ; pmullw        %xmm0,%xmm6
+  DB  102,65,15,213,234                   ; pmullw        %xmm10,%xmm5
+  DB  102,65,15,213,225                   ; pmullw        %xmm9,%xmm4
+  DB  102,15,253,240                      ; paddw         %xmm0,%xmm6
+  DB  102,15,253,249                      ; paddw         %xmm1,%xmm7
+  DB  102,65,15,253,225                   ; paddw         %xmm9,%xmm4
+  DB  102,65,15,253,234                   ; paddw         %xmm10,%xmm5
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,15,103,230                      ; packuswb      %xmm6,%xmm4
+  DB  102,15,103,239                      ; packuswb      %xmm7,%xmm5
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  102,15,111,194                      ; movdqa        %xmm2,%xmm0
+  DB  102,15,111,196                      ; movdqa        %xmm4,%xmm0
+  DB  102,15,111,205                      ; movdqa        %xmm5,%xmm1
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,56                              ; je            905 <_sk_scale_u8_sse41_8bit+0xab>
-  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,21                              ; je            8ec <_sk_scale_u8_sse41_8bit+0x92>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,161                             ; jne           87e <_sk_scale_u8_sse41_8bit+0x24>
-  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
-  DB  102,15,110,208                      ; movd          %eax,%xmm2
-  DB  102,15,112,218,69                   ; pshufd        $0x45,%xmm2,%xmm3
-  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
-  DB  102,15,110,208                      ; movd          %eax,%xmm2
-  DB  102,15,56,49,210                    ; pmovzxbd      %xmm2,%xmm2
-  DB  102,15,58,14,218,15                 ; pblendw       $0xf,%xmm2,%xmm3
-  DB  233,121,255,255,255                 ; jmpq          87e <_sk_scale_u8_sse41_8bit+0x24>
+  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  102,15,239,246                      ; pxor          %xmm6,%xmm6
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  15,135,82,255,255,255               ; ja            eca <_sk_scale_u8_sse41_8bit+0x28>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,125,0,0,0                 ; lea           0x7d(%rip),%rcx        # 1000 <_sk_scale_u8_sse41_8bit+0x15e>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
   DB  66,15,182,4,2                       ; movzbl        (%rdx,%r8,1),%eax
-  DB  102,15,110,216                      ; movd          %eax,%xmm3
-  DB  233,107,255,255,255                 ; jmpq          87e <_sk_scale_u8_sse41_8bit+0x24>
+  DB  102,15,110,240                      ; movd          %eax,%xmm6
+  DB  233,48,255,255,255                  ; jmpq          eca <_sk_scale_u8_sse41_8bit+0x28>
+  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
+  DB  102,15,239,246                      ; pxor          %xmm6,%xmm6
+  DB  102,15,196,240,2                    ; pinsrw        $0x2,%eax,%xmm6
+  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
+  DB  102,15,110,224                      ; movd          %eax,%xmm4
+  DB  102,15,56,48,228                    ; pmovzxbw      %xmm4,%xmm4
+  DB  102,15,58,14,244,3                  ; pblendw       $0x3,%xmm4,%xmm6
+  DB  233,8,255,255,255                   ; jmpq          eca <_sk_scale_u8_sse41_8bit+0x28>
+  DB  66,15,182,68,2,6                    ; movzbl        0x6(%rdx,%r8,1),%eax
+  DB  102,15,239,246                      ; pxor          %xmm6,%xmm6
+  DB  102,15,196,240,6                    ; pinsrw        $0x6,%eax,%xmm6
+  DB  66,15,182,68,2,5                    ; movzbl        0x5(%rdx,%r8,1),%eax
+  DB  102,15,196,240,5                    ; pinsrw        $0x5,%eax,%xmm6
+  DB  66,15,182,68,2,4                    ; movzbl        0x4(%rdx,%r8,1),%eax
+  DB  102,15,196,240,4                    ; pinsrw        $0x4,%eax,%xmm6
+  DB  102,66,15,110,36,2                  ; movd          (%rdx,%r8,1),%xmm4
+  DB  102,15,56,48,228                    ; pmovzxbw      %xmm4,%xmm4
+  DB  102,15,58,14,244,15                 ; pblendw       $0xf,%xmm4,%xmm6
+  DB  233,205,254,255,255                 ; jmpq          eca <_sk_scale_u8_sse41_8bit+0x28>
+  DB  15,31,0                             ; nopl          (%rax)
+  DB  140,255                             ; mov           %?,%edi
+  DB  255                                 ; (bad)
+  DB  255,169,255,255,255,154             ; ljmp          *-0x65000001(%rcx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,231                             ; jmpq          *%rdi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  220,255                             ; fdivr         %st,%st(7)
+  DB  255                                 ; (bad)
+  DB  255,209                             ; callq         *%rcx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,194                             ; inc           %edx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_lerp_1_float_sse41_8bit
 _sk_lerp_1_float_sse41_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  243,15,16,16                        ; movss         (%rax),%xmm2
-  DB  243,15,89,21,175,6,0,0              ; mulss         0x6af(%rip),%xmm2        # fd0 <_sk_xor__sse41_8bit+0xa9>
-  DB  243,15,44,194                       ; cvttss2si     %xmm2,%eax
-  DB  102,15,110,216                      ; movd          %eax,%xmm3
-  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
-  DB  102,15,56,0,220                     ; pshufb        %xmm4,%xmm3
-  DB  102,15,56,48,232                    ; pmovzxbw      %xmm0,%xmm5
-  DB  102,15,104,196                      ; punpckhbw     %xmm4,%xmm0
-  DB  102,15,111,21,189,7,0,0             ; movdqa        0x7bd(%rip),%xmm2        # 1100 <_sk_xor__sse41_8bit+0x1d9>
-  DB  102,15,219,211                      ; pand          %xmm3,%xmm2
-  DB  102,15,111,242                      ; movdqa        %xmm2,%xmm6
-  DB  102,15,213,240                      ; pmullw        %xmm0,%xmm6
-  DB  102,15,213,213                      ; pmullw        %xmm5,%xmm2
-  DB  102,15,253,240                      ; paddw         %xmm0,%xmm6
-  DB  102,15,253,213                      ; paddw         %xmm5,%xmm2
+  DB  243,15,16,32                        ; movss         (%rax),%xmm4
+  DB  243,15,89,37,190,13,0,0             ; mulss         0xdbe(%rip),%xmm4        # 1de8 <_sk_xor__sse41_8bit+0x150>
+  DB  243,15,44,196                       ; cvttss2si     %xmm4,%eax
+  DB  102,15,110,224                      ; movd          %eax,%xmm4
+  DB  102,15,96,228                       ; punpcklbw     %xmm4,%xmm4
+  DB  242,15,112,252,0                    ; pshuflw       $0x0,%xmm4,%xmm7
+  DB  102,68,15,112,199,80                ; pshufd        $0x50,%xmm7,%xmm8
+  DB  102,69,15,239,201                   ; pxor          %xmm9,%xmm9
+  DB  102,68,15,56,48,208                 ; pmovzxbw      %xmm0,%xmm10
+  DB  102,65,15,104,193                   ; punpckhbw     %xmm9,%xmm0
+  DB  102,68,15,56,48,217                 ; pmovzxbw      %xmm1,%xmm11
+  DB  102,65,15,104,201                   ; punpckhbw     %xmm9,%xmm1
+  DB  102,15,56,0,61,11,15,0,0            ; pshufb        0xf0b(%rip),%xmm7        # 1f70 <_sk_xor__sse41_8bit+0x2d8>
+  DB  102,68,15,111,231                   ; movdqa        %xmm7,%xmm12
+  DB  102,69,15,213,227                   ; pmullw        %xmm11,%xmm12
+  DB  102,68,15,111,239                   ; movdqa        %xmm7,%xmm13
+  DB  102,69,15,213,234                   ; pmullw        %xmm10,%xmm13
+  DB  102,15,111,247                      ; movdqa        %xmm7,%xmm6
+  DB  102,15,213,241                      ; pmullw        %xmm1,%xmm6
+  DB  102,15,213,248                      ; pmullw        %xmm0,%xmm7
+  DB  102,15,253,248                      ; paddw         %xmm0,%xmm7
+  DB  102,15,253,241                      ; paddw         %xmm1,%xmm6
+  DB  102,69,15,253,234                   ; paddw         %xmm10,%xmm13
+  DB  102,69,15,253,227                   ; paddw         %xmm11,%xmm12
   DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,214                      ; packuswb      %xmm6,%xmm2
-  DB  102,15,118,237                      ; pcmpeqd       %xmm5,%xmm5
-  DB  102,15,239,235                      ; pxor          %xmm3,%xmm5
-  DB  102,15,56,48,217                    ; pmovzxbw      %xmm1,%xmm3
-  DB  102,15,111,241                      ; movdqa        %xmm1,%xmm6
-  DB  102,15,104,244                      ; punpckhbw     %xmm4,%xmm6
-  DB  102,15,56,48,197                    ; pmovzxbw      %xmm5,%xmm0
-  DB  102,15,104,236                      ; punpckhbw     %xmm4,%xmm5
-  DB  102,15,213,238                      ; pmullw        %xmm6,%xmm5
-  DB  102,15,213,195                      ; pmullw        %xmm3,%xmm0
-  DB  102,15,253,238                      ; paddw         %xmm6,%xmm5
-  DB  102,15,253,195                      ; paddw         %xmm3,%xmm0
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,65,15,113,212,8                 ; psrlw         $0x8,%xmm12
+  DB  102,65,15,113,213,8                 ; psrlw         $0x8,%xmm13
+  DB  102,68,15,103,239                   ; packuswb      %xmm7,%xmm13
+  DB  102,68,15,103,230                   ; packuswb      %xmm6,%xmm12
+  DB  102,15,118,255                      ; pcmpeqd       %xmm7,%xmm7
+  DB  102,65,15,239,248                   ; pxor          %xmm8,%xmm7
+  DB  102,68,15,56,48,194                 ; pmovzxbw      %xmm2,%xmm8
+  DB  102,15,111,242                      ; movdqa        %xmm2,%xmm6
+  DB  102,65,15,104,241                   ; punpckhbw     %xmm9,%xmm6
+  DB  102,68,15,56,48,211                 ; pmovzxbw      %xmm3,%xmm10
+  DB  102,15,111,227                      ; movdqa        %xmm3,%xmm4
+  DB  102,65,15,104,225                   ; punpckhbw     %xmm9,%xmm4
+  DB  102,15,56,48,199                    ; pmovzxbw      %xmm7,%xmm0
+  DB  102,65,15,104,249                   ; punpckhbw     %xmm9,%xmm7
+  DB  102,15,111,239                      ; movdqa        %xmm7,%xmm5
+  DB  102,15,213,236                      ; pmullw        %xmm4,%xmm5
+  DB  102,15,213,254                      ; pmullw        %xmm6,%xmm7
+  DB  102,15,111,200                      ; movdqa        %xmm0,%xmm1
+  DB  102,65,15,213,202                   ; pmullw        %xmm10,%xmm1
+  DB  102,65,15,213,192                   ; pmullw        %xmm8,%xmm0
+  DB  102,15,253,254                      ; paddw         %xmm6,%xmm7
+  DB  102,15,253,236                      ; paddw         %xmm4,%xmm5
+  DB  102,65,15,253,192                   ; paddw         %xmm8,%xmm0
+  DB  102,65,15,253,202                   ; paddw         %xmm10,%xmm1
   DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,113,209,8                    ; psrlw         $0x8,%xmm1
   DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
-  DB  102,15,103,197                      ; packuswb      %xmm5,%xmm0
-  DB  102,15,252,194                      ; paddb         %xmm2,%xmm0
+  DB  102,15,103,199                      ; packuswb      %xmm7,%xmm0
+  DB  102,15,103,205                      ; packuswb      %xmm5,%xmm1
+  DB  102,65,15,252,197                   ; paddb         %xmm13,%xmm0
+  DB  102,65,15,252,204                   ; paddb         %xmm12,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
@@ -41009,424 +42701,751 @@ _sk_lerp_u8_sse41_8bit LABEL PROC
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  15,133,140,0,0,0                    ; jne           a5a <_sk_lerp_u8_sse41_8bit+0xad>
-  DB  102,66,15,56,49,20,2                ; pmovzxbd      (%rdx,%r8,1),%xmm2
-  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
-  DB  102,15,56,0,21,46,7,0,0             ; pshufb        0x72e(%rip),%xmm2        # 1110 <_sk_xor__sse41_8bit+0x1e9>
-  DB  102,15,56,48,232                    ; pmovzxbw      %xmm0,%xmm5
-  DB  102,15,104,196                      ; punpckhbw     %xmm4,%xmm0
-  DB  102,15,111,242                      ; movdqa        %xmm2,%xmm6
-  DB  102,15,104,244                      ; punpckhbw     %xmm4,%xmm6
-  DB  102,15,56,48,218                    ; pmovzxbw      %xmm2,%xmm3
-  DB  102,15,213,240                      ; pmullw        %xmm0,%xmm6
-  DB  102,15,213,221                      ; pmullw        %xmm5,%xmm3
-  DB  102,15,253,240                      ; paddw         %xmm0,%xmm6
-  DB  102,15,253,221                      ; paddw         %xmm5,%xmm3
-  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
-  DB  102,15,113,211,8                    ; psrlw         $0x8,%xmm3
-  DB  102,15,103,222                      ; packuswb      %xmm6,%xmm3
-  DB  102,15,118,237                      ; pcmpeqd       %xmm5,%xmm5
-  DB  102,15,239,234                      ; pxor          %xmm2,%xmm5
-  DB  102,15,111,209                      ; movdqa        %xmm1,%xmm2
-  DB  102,15,104,212                      ; punpckhbw     %xmm4,%xmm2
-  DB  102,15,56,48,241                    ; pmovzxbw      %xmm1,%xmm6
-  DB  102,15,56,48,197                    ; pmovzxbw      %xmm5,%xmm0
-  DB  102,15,104,236                      ; punpckhbw     %xmm4,%xmm5
-  DB  102,15,213,234                      ; pmullw        %xmm2,%xmm5
-  DB  102,15,213,198                      ; pmullw        %xmm6,%xmm0
-  DB  102,15,253,234                      ; paddw         %xmm2,%xmm5
-  DB  102,15,253,198                      ; paddw         %xmm6,%xmm0
+  DB  15,133,46,1,0,0                     ; jne           128d <_sk_lerp_u8_sse41_8bit+0x14f>
+  DB  102,66,15,56,48,60,2                ; pmovzxbw      (%rdx,%r8,1),%xmm7
+  DB  102,15,219,61,18,14,0,0             ; pand          0xe12(%rip),%xmm7        # 1f80 <_sk_xor__sse41_8bit+0x2e8>
+  DB  102,69,15,239,192                   ; pxor          %xmm8,%xmm8
+  DB  102,15,111,247                      ; movdqa        %xmm7,%xmm6
+  DB  102,15,56,0,53,16,14,0,0            ; pshufb        0xe10(%rip),%xmm6        # 1f90 <_sk_xor__sse41_8bit+0x2f8>
+  DB  102,15,56,0,61,23,14,0,0            ; pshufb        0xe17(%rip),%xmm7        # 1fa0 <_sk_xor__sse41_8bit+0x308>
+  DB  102,68,15,56,48,200                 ; pmovzxbw      %xmm0,%xmm9
+  DB  102,65,15,104,192                   ; punpckhbw     %xmm8,%xmm0
+  DB  102,68,15,56,48,209                 ; pmovzxbw      %xmm1,%xmm10
+  DB  102,65,15,104,200                   ; punpckhbw     %xmm8,%xmm1
+  DB  102,15,111,231                      ; movdqa        %xmm7,%xmm4
+  DB  102,65,15,104,224                   ; punpckhbw     %xmm8,%xmm4
+  DB  102,15,111,238                      ; movdqa        %xmm6,%xmm5
+  DB  102,65,15,104,232                   ; punpckhbw     %xmm8,%xmm5
+  DB  102,68,15,56,48,231                 ; pmovzxbw      %xmm7,%xmm12
+  DB  102,68,15,56,48,222                 ; pmovzxbw      %xmm6,%xmm11
+  DB  102,15,213,233                      ; pmullw        %xmm1,%xmm5
+  DB  102,15,213,224                      ; pmullw        %xmm0,%xmm4
+  DB  102,69,15,213,218                   ; pmullw        %xmm10,%xmm11
+  DB  102,69,15,213,225                   ; pmullw        %xmm9,%xmm12
+  DB  102,15,253,224                      ; paddw         %xmm0,%xmm4
+  DB  102,15,253,233                      ; paddw         %xmm1,%xmm5
+  DB  102,69,15,253,225                   ; paddw         %xmm9,%xmm12
+  DB  102,69,15,253,218                   ; paddw         %xmm10,%xmm11
   DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,65,15,113,211,8                 ; psrlw         $0x8,%xmm11
+  DB  102,65,15,113,212,8                 ; psrlw         $0x8,%xmm12
+  DB  102,68,15,103,228                   ; packuswb      %xmm4,%xmm12
+  DB  102,68,15,103,221                   ; packuswb      %xmm5,%xmm11
+  DB  102,15,118,192                      ; pcmpeqd       %xmm0,%xmm0
+  DB  102,15,239,240                      ; pxor          %xmm0,%xmm6
+  DB  102,15,239,248                      ; pxor          %xmm0,%xmm7
+  DB  102,15,111,227                      ; movdqa        %xmm3,%xmm4
+  DB  102,65,15,104,224                   ; punpckhbw     %xmm8,%xmm4
+  DB  102,68,15,56,48,202                 ; pmovzxbw      %xmm2,%xmm9
+  DB  102,15,111,234                      ; movdqa        %xmm2,%xmm5
+  DB  102,65,15,104,232                   ; punpckhbw     %xmm8,%xmm5
+  DB  102,68,15,56,48,211                 ; pmovzxbw      %xmm3,%xmm10
+  DB  102,15,56,48,199                    ; pmovzxbw      %xmm7,%xmm0
+  DB  102,15,56,48,206                    ; pmovzxbw      %xmm6,%xmm1
+  DB  102,65,15,104,248                   ; punpckhbw     %xmm8,%xmm7
+  DB  102,65,15,104,240                   ; punpckhbw     %xmm8,%xmm6
+  DB  102,15,213,244                      ; pmullw        %xmm4,%xmm6
+  DB  102,15,213,253                      ; pmullw        %xmm5,%xmm7
+  DB  102,65,15,213,202                   ; pmullw        %xmm10,%xmm1
+  DB  102,65,15,213,193                   ; pmullw        %xmm9,%xmm0
+  DB  102,15,253,253                      ; paddw         %xmm5,%xmm7
+  DB  102,15,253,244                      ; paddw         %xmm4,%xmm6
+  DB  102,65,15,253,193                   ; paddw         %xmm9,%xmm0
+  DB  102,65,15,253,202                   ; paddw         %xmm10,%xmm1
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,113,209,8                    ; psrlw         $0x8,%xmm1
   DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
-  DB  102,15,103,197                      ; packuswb      %xmm5,%xmm0
-  DB  102,15,252,195                      ; paddb         %xmm3,%xmm0
+  DB  102,15,103,199                      ; packuswb      %xmm7,%xmm0
+  DB  102,15,103,206                      ; packuswb      %xmm6,%xmm1
+  DB  102,65,15,252,196                   ; paddb         %xmm12,%xmm0
+  DB  102,65,15,252,203                   ; paddb         %xmm11,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,60                              ; je            aa0 <_sk_lerp_u8_sse41_8bit+0xf3>
-  DB  102,15,239,210                      ; pxor          %xmm2,%xmm2
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,25                              ; je            a87 <_sk_lerp_u8_sse41_8bit+0xda>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  15,133,93,255,255,255               ; jne           9d5 <_sk_lerp_u8_sse41_8bit+0x28>
-  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
-  DB  102,15,110,208                      ; movd          %eax,%xmm2
-  DB  102,15,112,210,69                   ; pshufd        $0x45,%xmm2,%xmm2
-  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
-  DB  102,15,110,216                      ; movd          %eax,%xmm3
-  DB  102,15,56,49,219                    ; pmovzxbd      %xmm3,%xmm3
-  DB  102,15,58,14,211,15                 ; pblendw       $0xf,%xmm3,%xmm2
-  DB  233,53,255,255,255                  ; jmpq          9d5 <_sk_lerp_u8_sse41_8bit+0x28>
+  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  102,15,239,255                      ; pxor          %xmm7,%xmm7
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  15,135,196,254,255,255              ; ja            1166 <_sk_lerp_u8_sse41_8bit+0x28>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,123,0,0,0                 ; lea           0x7b(%rip),%rcx        # 1328 <_sk_lerp_u8_sse41_8bit+0x1ea>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
   DB  66,15,182,4,2                       ; movzbl        (%rdx,%r8,1),%eax
-  DB  102,15,110,208                      ; movd          %eax,%xmm2
-  DB  233,39,255,255,255                  ; jmpq          9d5 <_sk_lerp_u8_sse41_8bit+0x28>
+  DB  102,15,110,248                      ; movd          %eax,%xmm7
+  DB  233,162,254,255,255                 ; jmpq          1166 <_sk_lerp_u8_sse41_8bit+0x28>
+  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
+  DB  102,15,239,255                      ; pxor          %xmm7,%xmm7
+  DB  102,15,196,248,2                    ; pinsrw        $0x2,%eax,%xmm7
+  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
+  DB  102,15,110,232                      ; movd          %eax,%xmm5
+  DB  102,15,56,48,237                    ; pmovzxbw      %xmm5,%xmm5
+  DB  102,15,58,14,253,3                  ; pblendw       $0x3,%xmm5,%xmm7
+  DB  233,122,254,255,255                 ; jmpq          1166 <_sk_lerp_u8_sse41_8bit+0x28>
+  DB  66,15,182,68,2,6                    ; movzbl        0x6(%rdx,%r8,1),%eax
+  DB  102,15,239,255                      ; pxor          %xmm7,%xmm7
+  DB  102,15,196,248,6                    ; pinsrw        $0x6,%eax,%xmm7
+  DB  66,15,182,68,2,5                    ; movzbl        0x5(%rdx,%r8,1),%eax
+  DB  102,15,196,248,5                    ; pinsrw        $0x5,%eax,%xmm7
+  DB  66,15,182,68,2,4                    ; movzbl        0x4(%rdx,%r8,1),%eax
+  DB  102,15,196,248,4                    ; pinsrw        $0x4,%eax,%xmm7
+  DB  102,66,15,110,44,2                  ; movd          (%rdx,%r8,1),%xmm5
+  DB  102,15,56,48,237                    ; pmovzxbw      %xmm5,%xmm5
+  DB  102,15,58,14,253,15                 ; pblendw       $0xf,%xmm5,%xmm7
+  DB  233,63,254,255,255                  ; jmpq          1166 <_sk_lerp_u8_sse41_8bit+0x28>
+  DB  144                                 ; nop
+  DB  142,255                             ; mov           %edi,%?
+  DB  255                                 ; (bad)
+  DB  255,171,255,255,255,156             ; ljmp          *-0x63000001(%rbx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  233,255,255,255,222                 ; jmpq          ffffffffdf001338 <_sk_xor__sse41_8bit+0xffffffffdefff6a0>
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,211                             ; callq         *%rbx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,196                             ; inc           %esp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_move_src_dst_sse41_8bit
 _sk_move_src_dst_sse41_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  15,40,200                           ; movaps        %xmm0,%xmm1
+  DB  15,40,208                           ; movaps        %xmm0,%xmm2
+  DB  15,40,217                           ; movaps        %xmm1,%xmm3
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_move_dst_src_sse41_8bit
 _sk_move_dst_src_sse41_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  15,40,193                           ; movaps        %xmm1,%xmm0
+  DB  15,40,194                           ; movaps        %xmm2,%xmm0
+  DB  15,40,203                           ; movaps        %xmm3,%xmm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_black_color_sse41_8bit
 _sk_black_color_sse41_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  15,40,5,91,6,0,0                    ; movaps        0x65b(%rip),%xmm0        # 1120 <_sk_xor__sse41_8bit+0x1f9>
+  DB  15,40,5,79,12,0,0                   ; movaps        0xc4f(%rip),%xmm0        # 1fb0 <_sk_xor__sse41_8bit+0x318>
+  DB  15,40,200                           ; movaps        %xmm0,%xmm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_white_color_sse41_8bit
 _sk_white_color_sse41_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  102,15,118,192                      ; pcmpeqd       %xmm0,%xmm0
+  DB  102,15,118,201                      ; pcmpeqd       %xmm1,%xmm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_clear_sse41_8bit
 _sk_clear_sse41_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  15,87,192                           ; xorps         %xmm0,%xmm0
+  DB  15,87,201                           ; xorps         %xmm1,%xmm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_srcatop_sse41_8bit
 _sk_srcatop_sse41_8bit LABEL PROC
-  DB  102,68,15,111,5,81,6,0,0            ; movdqa        0x651(%rip),%xmm8        # 1130 <_sk_xor__sse41_8bit+0x209>
-  DB  102,15,111,217                      ; movdqa        %xmm1,%xmm3
-  DB  102,15,56,48,225                    ; pmovzxbw      %xmm1,%xmm4
-  DB  102,15,111,233                      ; movdqa        %xmm1,%xmm5
-  DB  102,65,15,56,0,232                  ; pshufb        %xmm8,%xmm5
-  DB  102,15,239,246                      ; pxor          %xmm6,%xmm6
+  DB  102,68,15,111,21,59,12,0,0          ; movdqa        0xc3b(%rip),%xmm10        # 1fc0 <_sk_xor__sse41_8bit+0x328>
+  DB  102,68,15,111,219                   ; movdqa        %xmm3,%xmm11
+  DB  102,68,15,56,48,195                 ; pmovzxbw      %xmm3,%xmm8
+  DB  102,15,111,235                      ; movdqa        %xmm3,%xmm5
+  DB  102,65,15,56,0,234                  ; pshufb        %xmm10,%xmm5
+  DB  102,68,15,111,226                   ; movdqa        %xmm2,%xmm12
+  DB  102,68,15,56,48,202                 ; pmovzxbw      %xmm2,%xmm9
+  DB  102,15,111,226                      ; movdqa        %xmm2,%xmm4
+  DB  102,65,15,56,0,226                  ; pshufb        %xmm10,%xmm4
+  DB  102,69,15,239,237                   ; pxor          %xmm13,%xmm13
   DB  102,15,111,248                      ; movdqa        %xmm0,%xmm7
-  DB  102,15,104,254                      ; punpckhbw     %xmm6,%xmm7
-  DB  102,15,56,48,213                    ; pmovzxbw      %xmm5,%xmm2
-  DB  102,15,104,238                      ; punpckhbw     %xmm6,%xmm5
-  DB  102,15,213,239                      ; pmullw        %xmm7,%xmm5
-  DB  102,15,253,239                      ; paddw         %xmm7,%xmm5
-  DB  102,15,56,48,248                    ; pmovzxbw      %xmm0,%xmm7
-  DB  102,15,213,215                      ; pmullw        %xmm7,%xmm2
-  DB  102,15,253,215                      ; paddw         %xmm7,%xmm2
+  DB  102,65,15,104,253                   ; punpckhbw     %xmm13,%xmm7
+  DB  102,68,15,111,241                   ; movdqa        %xmm1,%xmm14
+  DB  102,69,15,104,245                   ; punpckhbw     %xmm13,%xmm14
+  DB  102,15,56,48,244                    ; pmovzxbw      %xmm4,%xmm6
+  DB  102,65,15,104,229                   ; punpckhbw     %xmm13,%xmm4
+  DB  102,15,213,231                      ; pmullw        %xmm7,%xmm4
+  DB  102,15,253,231                      ; paddw         %xmm7,%xmm4
+  DB  102,15,56,48,253                    ; pmovzxbw      %xmm5,%xmm7
+  DB  102,65,15,104,237                   ; punpckhbw     %xmm13,%xmm5
+  DB  102,65,15,213,238                   ; pmullw        %xmm14,%xmm5
+  DB  102,65,15,253,238                   ; paddw         %xmm14,%xmm5
+  DB  102,68,15,56,48,240                 ; pmovzxbw      %xmm0,%xmm14
+  DB  102,65,15,213,246                   ; pmullw        %xmm14,%xmm6
+  DB  102,65,15,253,246                   ; paddw         %xmm14,%xmm6
+  DB  102,68,15,56,48,241                 ; pmovzxbw      %xmm1,%xmm14
+  DB  102,65,15,213,254                   ; pmullw        %xmm14,%xmm7
+  DB  102,65,15,253,254                   ; paddw         %xmm14,%xmm7
   DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,213                      ; packuswb      %xmm5,%xmm2
-  DB  102,65,15,56,0,192                  ; pshufb        %xmm8,%xmm0
-  DB  102,15,118,237                      ; pcmpeqd       %xmm5,%xmm5
-  DB  102,15,239,232                      ; pxor          %xmm0,%xmm5
-  DB  102,15,104,222                      ; punpckhbw     %xmm6,%xmm3
-  DB  102,15,56,48,197                    ; pmovzxbw      %xmm5,%xmm0
-  DB  102,15,104,238                      ; punpckhbw     %xmm6,%xmm5
-  DB  102,15,213,235                      ; pmullw        %xmm3,%xmm5
-  DB  102,15,213,196                      ; pmullw        %xmm4,%xmm0
-  DB  102,15,253,235                      ; paddw         %xmm3,%xmm5
-  DB  102,15,253,196                      ; paddw         %xmm4,%xmm0
-  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,15,103,244                      ; packuswb      %xmm4,%xmm6
+  DB  102,15,103,253                      ; packuswb      %xmm5,%xmm7
+  DB  102,65,15,56,0,194                  ; pshufb        %xmm10,%xmm0
+  DB  102,65,15,56,0,202                  ; pshufb        %xmm10,%xmm1
+  DB  102,15,118,228                      ; pcmpeqd       %xmm4,%xmm4
+  DB  102,15,239,204                      ; pxor          %xmm4,%xmm1
+  DB  102,15,239,196                      ; pxor          %xmm4,%xmm0
+  DB  102,69,15,104,229                   ; punpckhbw     %xmm13,%xmm12
+  DB  102,69,15,104,221                   ; punpckhbw     %xmm13,%xmm11
+  DB  102,15,56,48,224                    ; pmovzxbw      %xmm0,%xmm4
+  DB  102,15,56,48,233                    ; pmovzxbw      %xmm1,%xmm5
+  DB  102,65,15,104,197                   ; punpckhbw     %xmm13,%xmm0
+  DB  102,65,15,104,205                   ; punpckhbw     %xmm13,%xmm1
+  DB  102,65,15,213,203                   ; pmullw        %xmm11,%xmm1
+  DB  102,65,15,213,196                   ; pmullw        %xmm12,%xmm0
+  DB  102,65,15,213,232                   ; pmullw        %xmm8,%xmm5
+  DB  102,65,15,213,225                   ; pmullw        %xmm9,%xmm4
+  DB  102,65,15,253,196                   ; paddw         %xmm12,%xmm0
+  DB  102,65,15,253,203                   ; paddw         %xmm11,%xmm1
+  DB  102,65,15,253,225                   ; paddw         %xmm9,%xmm4
+  DB  102,65,15,253,232                   ; paddw         %xmm8,%xmm5
+  DB  102,15,113,209,8                    ; psrlw         $0x8,%xmm1
   DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
-  DB  102,15,103,197                      ; packuswb      %xmm5,%xmm0
-  DB  102,15,252,194                      ; paddb         %xmm2,%xmm0
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,15,103,224                      ; packuswb      %xmm0,%xmm4
+  DB  102,15,103,233                      ; packuswb      %xmm1,%xmm5
+  DB  102,15,252,230                      ; paddb         %xmm6,%xmm4
+  DB  102,15,252,239                      ; paddb         %xmm7,%xmm5
   DB  72,173                              ; lods          %ds:(%rsi),%rax
+  DB  102,15,111,196                      ; movdqa        %xmm4,%xmm0
+  DB  102,15,111,205                      ; movdqa        %xmm5,%xmm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_dstatop_sse41_8bit
 _sk_dstatop_sse41_8bit LABEL PROC
-  DB  102,15,111,21,205,5,0,0             ; movdqa        0x5cd(%rip),%xmm2        # 1140 <_sk_xor__sse41_8bit+0x219>
-  DB  102,15,111,216                      ; movdqa        %xmm0,%xmm3
-  DB  102,15,56,0,218                     ; pshufb        %xmm2,%xmm3
+  DB  102,68,15,111,29,16,11,0,0          ; movdqa        0xb10(%rip),%xmm11        # 1fd0 <_sk_xor__sse41_8bit+0x338>
+  DB  102,68,15,111,233                   ; movdqa        %xmm1,%xmm13
+  DB  102,69,15,56,0,235                  ; pshufb        %xmm11,%xmm13
+  DB  102,68,15,111,248                   ; movdqa        %xmm0,%xmm15
+  DB  102,69,15,56,0,251                  ; pshufb        %xmm11,%xmm15
   DB  102,69,15,239,192                   ; pxor          %xmm8,%xmm8
-  DB  102,15,56,48,233                    ; pmovzxbw      %xmm1,%xmm5
-  DB  102,15,111,241                      ; movdqa        %xmm1,%xmm6
-  DB  102,15,111,249                      ; movdqa        %xmm1,%xmm7
-  DB  102,65,15,104,248                   ; punpckhbw     %xmm8,%xmm7
-  DB  102,15,56,48,227                    ; pmovzxbw      %xmm3,%xmm4
-  DB  102,65,15,104,216                   ; punpckhbw     %xmm8,%xmm3
-  DB  102,15,213,223                      ; pmullw        %xmm7,%xmm3
-  DB  102,15,253,223                      ; paddw         %xmm7,%xmm3
-  DB  102,15,213,229                      ; pmullw        %xmm5,%xmm4
-  DB  102,15,253,229                      ; paddw         %xmm5,%xmm4
-  DB  102,15,113,211,8                    ; psrlw         $0x8,%xmm3
-  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
-  DB  102,15,103,227                      ; packuswb      %xmm3,%xmm4
-  DB  102,15,56,0,242                     ; pshufb        %xmm2,%xmm6
-  DB  102,15,118,219                      ; pcmpeqd       %xmm3,%xmm3
-  DB  102,15,239,222                      ; pxor          %xmm6,%xmm3
-  DB  102,15,56,48,232                    ; pmovzxbw      %xmm0,%xmm5
+  DB  102,68,15,56,48,226                 ; pmovzxbw      %xmm2,%xmm12
+  DB  102,15,111,242                      ; movdqa        %xmm2,%xmm6
+  DB  102,15,111,234                      ; movdqa        %xmm2,%xmm5
+  DB  102,65,15,104,232                   ; punpckhbw     %xmm8,%xmm5
+  DB  102,68,15,56,48,243                 ; pmovzxbw      %xmm3,%xmm14
+  DB  102,15,111,251                      ; movdqa        %xmm3,%xmm7
+  DB  102,15,111,227                      ; movdqa        %xmm3,%xmm4
+  DB  102,65,15,104,224                   ; punpckhbw     %xmm8,%xmm4
+  DB  102,69,15,56,48,215                 ; pmovzxbw      %xmm15,%xmm10
+  DB  102,69,15,104,248                   ; punpckhbw     %xmm8,%xmm15
+  DB  102,68,15,213,253                   ; pmullw        %xmm5,%xmm15
+  DB  102,68,15,253,253                   ; paddw         %xmm5,%xmm15
+  DB  102,69,15,56,48,205                 ; pmovzxbw      %xmm13,%xmm9
+  DB  102,69,15,104,232                   ; punpckhbw     %xmm8,%xmm13
+  DB  102,68,15,213,236                   ; pmullw        %xmm4,%xmm13
+  DB  102,68,15,253,236                   ; paddw         %xmm4,%xmm13
+  DB  102,69,15,213,206                   ; pmullw        %xmm14,%xmm9
+  DB  102,69,15,213,212                   ; pmullw        %xmm12,%xmm10
+  DB  102,69,15,253,212                   ; paddw         %xmm12,%xmm10
+  DB  102,69,15,253,206                   ; paddw         %xmm14,%xmm9
+  DB  102,65,15,113,213,8                 ; psrlw         $0x8,%xmm13
+  DB  102,65,15,113,215,8                 ; psrlw         $0x8,%xmm15
+  DB  102,65,15,113,209,8                 ; psrlw         $0x8,%xmm9
+  DB  102,65,15,113,210,8                 ; psrlw         $0x8,%xmm10
+  DB  102,69,15,103,215                   ; packuswb      %xmm15,%xmm10
+  DB  102,69,15,103,205                   ; packuswb      %xmm13,%xmm9
+  DB  102,65,15,56,0,243                  ; pshufb        %xmm11,%xmm6
+  DB  102,65,15,56,0,251                  ; pshufb        %xmm11,%xmm7
+  DB  102,15,118,228                      ; pcmpeqd       %xmm4,%xmm4
+  DB  102,15,239,252                      ; pxor          %xmm4,%xmm7
+  DB  102,15,239,244                      ; pxor          %xmm4,%xmm6
+  DB  102,68,15,56,48,216                 ; pmovzxbw      %xmm0,%xmm11
   DB  102,65,15,104,192                   ; punpckhbw     %xmm8,%xmm0
-  DB  102,15,56,48,211                    ; pmovzxbw      %xmm3,%xmm2
-  DB  102,65,15,104,216                   ; punpckhbw     %xmm8,%xmm3
-  DB  102,15,213,216                      ; pmullw        %xmm0,%xmm3
-  DB  102,15,213,213                      ; pmullw        %xmm5,%xmm2
-  DB  102,15,253,216                      ; paddw         %xmm0,%xmm3
-  DB  102,15,253,213                      ; paddw         %xmm5,%xmm2
-  DB  102,15,113,211,8                    ; psrlw         $0x8,%xmm3
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,211                      ; packuswb      %xmm3,%xmm2
-  DB  102,15,252,212                      ; paddb         %xmm4,%xmm2
+  DB  102,68,15,56,48,225                 ; pmovzxbw      %xmm1,%xmm12
+  DB  102,65,15,104,200                   ; punpckhbw     %xmm8,%xmm1
+  DB  102,15,56,48,230                    ; pmovzxbw      %xmm6,%xmm4
+  DB  102,15,56,48,239                    ; pmovzxbw      %xmm7,%xmm5
+  DB  102,65,15,104,240                   ; punpckhbw     %xmm8,%xmm6
+  DB  102,65,15,104,248                   ; punpckhbw     %xmm8,%xmm7
+  DB  102,15,213,249                      ; pmullw        %xmm1,%xmm7
+  DB  102,15,213,240                      ; pmullw        %xmm0,%xmm6
+  DB  102,65,15,213,236                   ; pmullw        %xmm12,%xmm5
+  DB  102,65,15,213,227                   ; pmullw        %xmm11,%xmm4
+  DB  102,15,253,240                      ; paddw         %xmm0,%xmm6
+  DB  102,15,253,249                      ; paddw         %xmm1,%xmm7
+  DB  102,65,15,253,227                   ; paddw         %xmm11,%xmm4
+  DB  102,65,15,253,236                   ; paddw         %xmm12,%xmm5
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,15,103,230                      ; packuswb      %xmm6,%xmm4
+  DB  102,15,103,239                      ; packuswb      %xmm7,%xmm5
+  DB  102,65,15,252,226                   ; paddb         %xmm10,%xmm4
+  DB  102,65,15,252,233                   ; paddb         %xmm9,%xmm5
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  102,15,111,194                      ; movdqa        %xmm2,%xmm0
+  DB  102,15,111,196                      ; movdqa        %xmm4,%xmm0
+  DB  102,15,111,205                      ; movdqa        %xmm5,%xmm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_srcin_sse41_8bit
 _sk_srcin_sse41_8bit LABEL PROC
-  DB  102,15,111,217                      ; movdqa        %xmm1,%xmm3
-  DB  102,15,56,0,29,61,5,0,0             ; pshufb        0x53d(%rip),%xmm3        # 1150 <_sk_xor__sse41_8bit+0x229>
-  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
-  DB  102,15,56,48,232                    ; pmovzxbw      %xmm0,%xmm5
-  DB  102,15,104,196                      ; punpckhbw     %xmm4,%xmm0
-  DB  102,15,56,48,211                    ; pmovzxbw      %xmm3,%xmm2
-  DB  102,15,104,220                      ; punpckhbw     %xmm4,%xmm3
-  DB  102,15,213,216                      ; pmullw        %xmm0,%xmm3
-  DB  102,15,213,213                      ; pmullw        %xmm5,%xmm2
-  DB  102,15,253,216                      ; paddw         %xmm0,%xmm3
-  DB  102,15,253,213                      ; paddw         %xmm5,%xmm2
-  DB  102,15,113,211,8                    ; psrlw         $0x8,%xmm3
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,211                      ; packuswb      %xmm3,%xmm2
+  DB  102,15,111,225                      ; movdqa        %xmm1,%xmm4
+  DB  102,15,111,232                      ; movdqa        %xmm0,%xmm5
+  DB  102,15,111,5,215,9,0,0              ; movdqa        0x9d7(%rip),%xmm0        # 1fe0 <_sk_xor__sse41_8bit+0x348>
+  DB  102,15,111,243                      ; movdqa        %xmm3,%xmm6
+  DB  102,15,56,0,240                     ; pshufb        %xmm0,%xmm6
+  DB  102,15,111,250                      ; movdqa        %xmm2,%xmm7
+  DB  102,15,56,0,248                     ; pshufb        %xmm0,%xmm7
+  DB  102,69,15,239,192                   ; pxor          %xmm8,%xmm8
+  DB  102,68,15,56,48,205                 ; pmovzxbw      %xmm5,%xmm9
+  DB  102,65,15,104,232                   ; punpckhbw     %xmm8,%xmm5
+  DB  102,68,15,56,48,212                 ; pmovzxbw      %xmm4,%xmm10
+  DB  102,65,15,104,224                   ; punpckhbw     %xmm8,%xmm4
+  DB  102,15,56,48,199                    ; pmovzxbw      %xmm7,%xmm0
+  DB  102,15,56,48,206                    ; pmovzxbw      %xmm6,%xmm1
+  DB  102,65,15,104,248                   ; punpckhbw     %xmm8,%xmm7
+  DB  102,65,15,104,240                   ; punpckhbw     %xmm8,%xmm6
+  DB  102,15,213,244                      ; pmullw        %xmm4,%xmm6
+  DB  102,15,213,253                      ; pmullw        %xmm5,%xmm7
+  DB  102,65,15,213,202                   ; pmullw        %xmm10,%xmm1
+  DB  102,65,15,213,193                   ; pmullw        %xmm9,%xmm0
+  DB  102,15,253,253                      ; paddw         %xmm5,%xmm7
+  DB  102,15,253,244                      ; paddw         %xmm4,%xmm6
+  DB  102,65,15,253,193                   ; paddw         %xmm9,%xmm0
+  DB  102,65,15,253,202                   ; paddw         %xmm10,%xmm1
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,113,209,8                    ; psrlw         $0x8,%xmm1
+  DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
+  DB  102,15,103,199                      ; packuswb      %xmm7,%xmm0
+  DB  102,15,103,206                      ; packuswb      %xmm6,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  102,15,111,194                      ; movdqa        %xmm2,%xmm0
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_dstin_sse41_8bit
 _sk_dstin_sse41_8bit LABEL PROC
-  DB  102,15,56,0,5,8,5,0,0               ; pshufb        0x508(%rip),%xmm0        # 1160 <_sk_xor__sse41_8bit+0x239>
-  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
-  DB  102,15,56,48,225                    ; pmovzxbw      %xmm1,%xmm4
-  DB  102,15,111,233                      ; movdqa        %xmm1,%xmm5
-  DB  102,15,104,235                      ; punpckhbw     %xmm3,%xmm5
-  DB  102,15,56,48,208                    ; pmovzxbw      %xmm0,%xmm2
-  DB  102,15,104,195                      ; punpckhbw     %xmm3,%xmm0
-  DB  102,15,213,197                      ; pmullw        %xmm5,%xmm0
-  DB  102,15,213,212                      ; pmullw        %xmm4,%xmm2
-  DB  102,15,253,197                      ; paddw         %xmm5,%xmm0
-  DB  102,15,253,212                      ; paddw         %xmm4,%xmm2
+  DB  102,15,111,37,90,9,0,0              ; movdqa        0x95a(%rip),%xmm4        # 1ff0 <_sk_xor__sse41_8bit+0x358>
+  DB  102,15,56,0,204                     ; pshufb        %xmm4,%xmm1
+  DB  102,15,56,0,196                     ; pshufb        %xmm4,%xmm0
+  DB  102,69,15,239,210                   ; pxor          %xmm10,%xmm10
+  DB  102,68,15,56,48,194                 ; pmovzxbw      %xmm2,%xmm8
+  DB  102,15,111,250                      ; movdqa        %xmm2,%xmm7
+  DB  102,65,15,104,250                   ; punpckhbw     %xmm10,%xmm7
+  DB  102,68,15,56,48,203                 ; pmovzxbw      %xmm3,%xmm9
+  DB  102,15,111,243                      ; movdqa        %xmm3,%xmm6
+  DB  102,65,15,104,242                   ; punpckhbw     %xmm10,%xmm6
+  DB  102,15,56,48,224                    ; pmovzxbw      %xmm0,%xmm4
+  DB  102,15,56,48,233                    ; pmovzxbw      %xmm1,%xmm5
+  DB  102,65,15,104,194                   ; punpckhbw     %xmm10,%xmm0
+  DB  102,65,15,104,202                   ; punpckhbw     %xmm10,%xmm1
+  DB  102,15,213,206                      ; pmullw        %xmm6,%xmm1
+  DB  102,15,213,199                      ; pmullw        %xmm7,%xmm0
+  DB  102,65,15,213,233                   ; pmullw        %xmm9,%xmm5
+  DB  102,65,15,213,224                   ; pmullw        %xmm8,%xmm4
+  DB  102,15,253,199                      ; paddw         %xmm7,%xmm0
+  DB  102,15,253,206                      ; paddw         %xmm6,%xmm1
+  DB  102,65,15,253,224                   ; paddw         %xmm8,%xmm4
+  DB  102,65,15,253,233                   ; paddw         %xmm9,%xmm5
+  DB  102,15,113,209,8                    ; psrlw         $0x8,%xmm1
   DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,208                      ; packuswb      %xmm0,%xmm2
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,15,103,224                      ; packuswb      %xmm0,%xmm4
+  DB  102,15,103,233                      ; packuswb      %xmm1,%xmm5
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  102,15,111,194                      ; movdqa        %xmm2,%xmm0
+  DB  102,15,111,196                      ; movdqa        %xmm4,%xmm0
+  DB  102,15,111,205                      ; movdqa        %xmm5,%xmm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_srcout_sse41_8bit
 _sk_srcout_sse41_8bit LABEL PROC
-  DB  102,15,111,209                      ; movdqa        %xmm1,%xmm2
-  DB  102,15,56,0,21,203,4,0,0            ; pshufb        0x4cb(%rip),%xmm2        # 1170 <_sk_xor__sse41_8bit+0x249>
-  DB  102,15,118,219                      ; pcmpeqd       %xmm3,%xmm3
-  DB  102,15,239,218                      ; pxor          %xmm2,%xmm3
-  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
-  DB  102,15,56,48,232                    ; pmovzxbw      %xmm0,%xmm5
-  DB  102,15,104,196                      ; punpckhbw     %xmm4,%xmm0
-  DB  102,15,56,48,211                    ; pmovzxbw      %xmm3,%xmm2
-  DB  102,15,104,220                      ; punpckhbw     %xmm4,%xmm3
-  DB  102,15,213,216                      ; pmullw        %xmm0,%xmm3
-  DB  102,15,213,213                      ; pmullw        %xmm5,%xmm2
-  DB  102,15,253,216                      ; paddw         %xmm0,%xmm3
-  DB  102,15,253,213                      ; paddw         %xmm5,%xmm2
-  DB  102,15,113,211,8                    ; psrlw         $0x8,%xmm3
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,211                      ; packuswb      %xmm3,%xmm2
+  DB  102,15,111,225                      ; movdqa        %xmm1,%xmm4
+  DB  102,15,111,232                      ; movdqa        %xmm0,%xmm5
+  DB  102,15,111,5,205,8,0,0              ; movdqa        0x8cd(%rip),%xmm0        # 2000 <_sk_xor__sse41_8bit+0x368>
+  DB  102,15,111,250                      ; movdqa        %xmm2,%xmm7
+  DB  102,15,56,0,248                     ; pshufb        %xmm0,%xmm7
+  DB  102,15,111,243                      ; movdqa        %xmm3,%xmm6
+  DB  102,15,56,0,240                     ; pshufb        %xmm0,%xmm6
+  DB  102,15,118,192                      ; pcmpeqd       %xmm0,%xmm0
+  DB  102,15,239,240                      ; pxor          %xmm0,%xmm6
+  DB  102,15,239,248                      ; pxor          %xmm0,%xmm7
+  DB  102,69,15,239,192                   ; pxor          %xmm8,%xmm8
+  DB  102,68,15,56,48,205                 ; pmovzxbw      %xmm5,%xmm9
+  DB  102,65,15,104,232                   ; punpckhbw     %xmm8,%xmm5
+  DB  102,68,15,56,48,212                 ; pmovzxbw      %xmm4,%xmm10
+  DB  102,65,15,104,224                   ; punpckhbw     %xmm8,%xmm4
+  DB  102,15,56,48,199                    ; pmovzxbw      %xmm7,%xmm0
+  DB  102,15,56,48,206                    ; pmovzxbw      %xmm6,%xmm1
+  DB  102,65,15,104,248                   ; punpckhbw     %xmm8,%xmm7
+  DB  102,65,15,104,240                   ; punpckhbw     %xmm8,%xmm6
+  DB  102,15,213,244                      ; pmullw        %xmm4,%xmm6
+  DB  102,15,213,253                      ; pmullw        %xmm5,%xmm7
+  DB  102,65,15,213,202                   ; pmullw        %xmm10,%xmm1
+  DB  102,65,15,213,193                   ; pmullw        %xmm9,%xmm0
+  DB  102,15,253,253                      ; paddw         %xmm5,%xmm7
+  DB  102,15,253,244                      ; paddw         %xmm4,%xmm6
+  DB  102,65,15,253,193                   ; paddw         %xmm9,%xmm0
+  DB  102,65,15,253,202                   ; paddw         %xmm10,%xmm1
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,113,209,8                    ; psrlw         $0x8,%xmm1
+  DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
+  DB  102,15,103,199                      ; packuswb      %xmm7,%xmm0
+  DB  102,15,103,206                      ; packuswb      %xmm6,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  102,15,111,194                      ; movdqa        %xmm2,%xmm0
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_dstout_sse41_8bit
 _sk_dstout_sse41_8bit LABEL PROC
-  DB  102,15,56,0,5,142,4,0,0             ; pshufb        0x48e(%rip),%xmm0        # 1180 <_sk_xor__sse41_8bit+0x259>
-  DB  102,15,118,210                      ; pcmpeqd       %xmm2,%xmm2
-  DB  102,15,239,208                      ; pxor          %xmm0,%xmm2
-  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
-  DB  102,15,56,48,225                    ; pmovzxbw      %xmm1,%xmm4
-  DB  102,15,111,233                      ; movdqa        %xmm1,%xmm5
-  DB  102,15,104,235                      ; punpckhbw     %xmm3,%xmm5
-  DB  102,15,56,48,194                    ; pmovzxbw      %xmm2,%xmm0
-  DB  102,15,104,211                      ; punpckhbw     %xmm3,%xmm2
-  DB  102,15,213,213                      ; pmullw        %xmm5,%xmm2
-  DB  102,15,213,196                      ; pmullw        %xmm4,%xmm0
-  DB  102,15,253,213                      ; paddw         %xmm5,%xmm2
-  DB  102,15,253,196                      ; paddw         %xmm4,%xmm0
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
+  DB  102,15,111,37,68,8,0,0              ; movdqa        0x844(%rip),%xmm4        # 2010 <_sk_xor__sse41_8bit+0x378>
+  DB  102,15,56,0,196                     ; pshufb        %xmm4,%xmm0
+  DB  102,15,56,0,204                     ; pshufb        %xmm4,%xmm1
+  DB  102,15,118,228                      ; pcmpeqd       %xmm4,%xmm4
+  DB  102,15,239,204                      ; pxor          %xmm4,%xmm1
+  DB  102,15,239,196                      ; pxor          %xmm4,%xmm0
+  DB  102,69,15,239,210                   ; pxor          %xmm10,%xmm10
+  DB  102,68,15,56,48,194                 ; pmovzxbw      %xmm2,%xmm8
+  DB  102,15,111,250                      ; movdqa        %xmm2,%xmm7
+  DB  102,65,15,104,250                   ; punpckhbw     %xmm10,%xmm7
+  DB  102,68,15,56,48,203                 ; pmovzxbw      %xmm3,%xmm9
+  DB  102,15,111,243                      ; movdqa        %xmm3,%xmm6
+  DB  102,65,15,104,242                   ; punpckhbw     %xmm10,%xmm6
+  DB  102,15,56,48,224                    ; pmovzxbw      %xmm0,%xmm4
+  DB  102,15,56,48,233                    ; pmovzxbw      %xmm1,%xmm5
+  DB  102,65,15,104,194                   ; punpckhbw     %xmm10,%xmm0
+  DB  102,65,15,104,202                   ; punpckhbw     %xmm10,%xmm1
+  DB  102,15,213,206                      ; pmullw        %xmm6,%xmm1
+  DB  102,15,213,199                      ; pmullw        %xmm7,%xmm0
+  DB  102,65,15,213,233                   ; pmullw        %xmm9,%xmm5
+  DB  102,65,15,213,224                   ; pmullw        %xmm8,%xmm4
+  DB  102,15,253,199                      ; paddw         %xmm7,%xmm0
+  DB  102,15,253,206                      ; paddw         %xmm6,%xmm1
+  DB  102,65,15,253,224                   ; paddw         %xmm8,%xmm4
+  DB  102,65,15,253,233                   ; paddw         %xmm9,%xmm5
+  DB  102,15,113,209,8                    ; psrlw         $0x8,%xmm1
   DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
-  DB  102,15,103,194                      ; packuswb      %xmm2,%xmm0
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,15,103,224                      ; packuswb      %xmm0,%xmm4
+  DB  102,15,103,233                      ; packuswb      %xmm1,%xmm5
   DB  72,173                              ; lods          %ds:(%rsi),%rax
+  DB  102,15,111,196                      ; movdqa        %xmm4,%xmm0
+  DB  102,15,111,205                      ; movdqa        %xmm5,%xmm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_srcover_sse41_8bit
 _sk_srcover_sse41_8bit LABEL PROC
-  DB  102,15,111,208                      ; movdqa        %xmm0,%xmm2
-  DB  102,15,56,0,21,77,4,0,0             ; pshufb        0x44d(%rip),%xmm2        # 1190 <_sk_xor__sse41_8bit+0x269>
-  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
-  DB  102,15,56,48,225                    ; pmovzxbw      %xmm1,%xmm4
-  DB  102,15,252,193                      ; paddb         %xmm1,%xmm0
-  DB  102,15,111,233                      ; movdqa        %xmm1,%xmm5
-  DB  102,15,104,235                      ; punpckhbw     %xmm3,%xmm5
-  DB  102,15,56,48,242                    ; pmovzxbw      %xmm2,%xmm6
-  DB  102,15,104,211                      ; punpckhbw     %xmm3,%xmm2
-  DB  102,15,213,213                      ; pmullw        %xmm5,%xmm2
-  DB  102,15,213,244                      ; pmullw        %xmm4,%xmm6
-  DB  102,15,253,213                      ; paddw         %xmm5,%xmm2
-  DB  102,15,253,244                      ; paddw         %xmm4,%xmm6
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
+  DB  102,15,111,53,179,7,0,0             ; movdqa        0x7b3(%rip),%xmm6        # 2020 <_sk_xor__sse41_8bit+0x388>
+  DB  102,68,15,111,217                   ; movdqa        %xmm1,%xmm11
+  DB  102,68,15,56,0,222                  ; pshufb        %xmm6,%xmm11
+  DB  102,15,111,232                      ; movdqa        %xmm0,%xmm5
+  DB  102,15,56,0,238                     ; pshufb        %xmm6,%xmm5
+  DB  102,69,15,239,192                   ; pxor          %xmm8,%xmm8
+  DB  102,68,15,56,48,202                 ; pmovzxbw      %xmm2,%xmm9
+  DB  102,15,252,194                      ; paddb         %xmm2,%xmm0
+  DB  102,68,15,111,226                   ; movdqa        %xmm2,%xmm12
+  DB  102,69,15,104,224                   ; punpckhbw     %xmm8,%xmm12
+  DB  102,68,15,56,48,211                 ; pmovzxbw      %xmm3,%xmm10
+  DB  102,15,252,203                      ; paddb         %xmm3,%xmm1
+  DB  102,15,111,251                      ; movdqa        %xmm3,%xmm7
+  DB  102,65,15,104,248                   ; punpckhbw     %xmm8,%xmm7
+  DB  102,15,56,48,229                    ; pmovzxbw      %xmm5,%xmm4
+  DB  102,65,15,56,48,243                 ; pmovzxbw      %xmm11,%xmm6
+  DB  102,65,15,104,232                   ; punpckhbw     %xmm8,%xmm5
+  DB  102,69,15,104,216                   ; punpckhbw     %xmm8,%xmm11
+  DB  102,68,15,213,223                   ; pmullw        %xmm7,%xmm11
+  DB  102,65,15,213,236                   ; pmullw        %xmm12,%xmm5
+  DB  102,65,15,213,242                   ; pmullw        %xmm10,%xmm6
+  DB  102,65,15,213,225                   ; pmullw        %xmm9,%xmm4
+  DB  102,65,15,253,236                   ; paddw         %xmm12,%xmm5
+  DB  102,68,15,253,223                   ; paddw         %xmm7,%xmm11
+  DB  102,65,15,253,225                   ; paddw         %xmm9,%xmm4
+  DB  102,65,15,253,242                   ; paddw         %xmm10,%xmm6
+  DB  102,65,15,113,211,8                 ; psrlw         $0x8,%xmm11
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
   DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
-  DB  102,15,103,242                      ; packuswb      %xmm2,%xmm6
-  DB  102,15,248,198                      ; psubb         %xmm6,%xmm0
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,15,103,229                      ; packuswb      %xmm5,%xmm4
+  DB  102,65,15,103,243                   ; packuswb      %xmm11,%xmm6
+  DB  102,15,248,196                      ; psubb         %xmm4,%xmm0
+  DB  102,15,248,206                      ; psubb         %xmm6,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_dstover_sse41_8bit
 _sk_dstover_sse41_8bit LABEL PROC
-  DB  102,15,111,208                      ; movdqa        %xmm0,%xmm2
-  DB  102,15,56,48,216                    ; pmovzxbw      %xmm0,%xmm3
-  DB  102,15,252,193                      ; paddb         %xmm1,%xmm0
-  DB  102,15,111,225                      ; movdqa        %xmm1,%xmm4
-  DB  102,15,56,0,37,255,3,0,0            ; pshufb        0x3ff(%rip),%xmm4        # 11a0 <_sk_xor__sse41_8bit+0x279>
-  DB  102,15,239,237                      ; pxor          %xmm5,%xmm5
-  DB  102,15,104,213                      ; punpckhbw     %xmm5,%xmm2
-  DB  102,15,56,48,244                    ; pmovzxbw      %xmm4,%xmm6
-  DB  102,15,104,229                      ; punpckhbw     %xmm5,%xmm4
-  DB  102,15,213,226                      ; pmullw        %xmm2,%xmm4
-  DB  102,15,213,243                      ; pmullw        %xmm3,%xmm6
-  DB  102,15,253,226                      ; paddw         %xmm2,%xmm4
-  DB  102,15,253,243                      ; paddw         %xmm3,%xmm6
+  DB  102,68,15,111,5,19,7,0,0            ; movdqa        0x713(%rip),%xmm8        # 2030 <_sk_xor__sse41_8bit+0x398>
+  DB  102,68,15,111,209                   ; movdqa        %xmm1,%xmm10
+  DB  102,68,15,56,48,201                 ; pmovzxbw      %xmm1,%xmm9
+  DB  102,15,252,203                      ; paddb         %xmm3,%xmm1
+  DB  102,15,111,251                      ; movdqa        %xmm3,%xmm7
+  DB  102,65,15,56,0,248                  ; pshufb        %xmm8,%xmm7
+  DB  102,68,15,111,224                   ; movdqa        %xmm0,%xmm12
+  DB  102,68,15,56,48,216                 ; pmovzxbw      %xmm0,%xmm11
+  DB  102,15,252,194                      ; paddb         %xmm2,%xmm0
+  DB  102,15,111,234                      ; movdqa        %xmm2,%xmm5
+  DB  102,65,15,56,0,232                  ; pshufb        %xmm8,%xmm5
+  DB  102,69,15,239,192                   ; pxor          %xmm8,%xmm8
+  DB  102,69,15,104,224                   ; punpckhbw     %xmm8,%xmm12
+  DB  102,69,15,104,208                   ; punpckhbw     %xmm8,%xmm10
+  DB  102,15,56,48,245                    ; pmovzxbw      %xmm5,%xmm6
+  DB  102,15,56,48,231                    ; pmovzxbw      %xmm7,%xmm4
+  DB  102,65,15,104,232                   ; punpckhbw     %xmm8,%xmm5
+  DB  102,65,15,104,248                   ; punpckhbw     %xmm8,%xmm7
+  DB  102,65,15,213,250                   ; pmullw        %xmm10,%xmm7
+  DB  102,65,15,213,236                   ; pmullw        %xmm12,%xmm5
+  DB  102,65,15,213,225                   ; pmullw        %xmm9,%xmm4
+  DB  102,65,15,213,243                   ; pmullw        %xmm11,%xmm6
+  DB  102,65,15,253,236                   ; paddw         %xmm12,%xmm5
+  DB  102,65,15,253,250                   ; paddw         %xmm10,%xmm7
+  DB  102,65,15,253,243                   ; paddw         %xmm11,%xmm6
+  DB  102,65,15,253,225                   ; paddw         %xmm9,%xmm4
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
   DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
   DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
-  DB  102,15,103,244                      ; packuswb      %xmm4,%xmm6
+  DB  102,15,103,245                      ; packuswb      %xmm5,%xmm6
+  DB  102,15,103,231                      ; packuswb      %xmm7,%xmm4
   DB  102,15,248,198                      ; psubb         %xmm6,%xmm0
+  DB  102,15,248,204                      ; psubb         %xmm4,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_modulate_sse41_8bit
 _sk_modulate_sse41_8bit LABEL PROC
-  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
-  DB  102,15,56,48,224                    ; pmovzxbw      %xmm0,%xmm4
-  DB  102,15,104,195                      ; punpckhbw     %xmm3,%xmm0
-  DB  102,15,56,48,209                    ; pmovzxbw      %xmm1,%xmm2
-  DB  102,15,111,233                      ; movdqa        %xmm1,%xmm5
-  DB  102,15,104,235                      ; punpckhbw     %xmm3,%xmm5
-  DB  102,15,213,232                      ; pmullw        %xmm0,%xmm5
-  DB  102,15,213,212                      ; pmullw        %xmm4,%xmm2
-  DB  102,15,253,232                      ; paddw         %xmm0,%xmm5
-  DB  102,15,253,212                      ; paddw         %xmm4,%xmm2
-  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,213                      ; packuswb      %xmm5,%xmm2
+  DB  102,15,111,225                      ; movdqa        %xmm1,%xmm4
+  DB  102,15,111,232                      ; movdqa        %xmm0,%xmm5
+  DB  102,69,15,239,210                   ; pxor          %xmm10,%xmm10
+  DB  102,68,15,56,48,197                 ; pmovzxbw      %xmm5,%xmm8
+  DB  102,65,15,104,234                   ; punpckhbw     %xmm10,%xmm5
+  DB  102,68,15,56,48,204                 ; pmovzxbw      %xmm4,%xmm9
+  DB  102,65,15,104,226                   ; punpckhbw     %xmm10,%xmm4
+  DB  102,15,56,48,194                    ; pmovzxbw      %xmm2,%xmm0
+  DB  102,15,111,250                      ; movdqa        %xmm2,%xmm7
+  DB  102,65,15,104,250                   ; punpckhbw     %xmm10,%xmm7
+  DB  102,15,56,48,203                    ; pmovzxbw      %xmm3,%xmm1
+  DB  102,15,111,243                      ; movdqa        %xmm3,%xmm6
+  DB  102,65,15,104,242                   ; punpckhbw     %xmm10,%xmm6
+  DB  102,15,213,244                      ; pmullw        %xmm4,%xmm6
+  DB  102,15,213,253                      ; pmullw        %xmm5,%xmm7
+  DB  102,65,15,213,201                   ; pmullw        %xmm9,%xmm1
+  DB  102,65,15,213,192                   ; pmullw        %xmm8,%xmm0
+  DB  102,15,253,253                      ; paddw         %xmm5,%xmm7
+  DB  102,15,253,244                      ; paddw         %xmm4,%xmm6
+  DB  102,65,15,253,192                   ; paddw         %xmm8,%xmm0
+  DB  102,65,15,253,201                   ; paddw         %xmm9,%xmm1
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,113,209,8                    ; psrlw         $0x8,%xmm1
+  DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
+  DB  102,15,103,199                      ; packuswb      %xmm7,%xmm0
+  DB  102,15,103,206                      ; packuswb      %xmm6,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  102,15,111,194                      ; movdqa        %xmm2,%xmm0
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_multiply_sse41_8bit
 _sk_multiply_sse41_8bit LABEL PROC
-  DB  102,68,15,111,5,143,3,0,0           ; movdqa        0x38f(%rip),%xmm8        # 11b0 <_sk_xor__sse41_8bit+0x289>
-  DB  102,15,111,225                      ; movdqa        %xmm1,%xmm4
-  DB  102,15,56,48,209                    ; pmovzxbw      %xmm1,%xmm2
-  DB  102,15,111,233                      ; movdqa        %xmm1,%xmm5
-  DB  102,65,15,56,0,232                  ; pshufb        %xmm8,%xmm5
-  DB  102,69,15,118,201                   ; pcmpeqd       %xmm9,%xmm9
-  DB  102,65,15,239,233                   ; pxor          %xmm9,%xmm5
-  DB  102,69,15,239,210                   ; pxor          %xmm10,%xmm10
-  DB  102,15,111,216                      ; movdqa        %xmm0,%xmm3
-  DB  102,65,15,104,218                   ; punpckhbw     %xmm10,%xmm3
-  DB  102,15,56,48,240                    ; pmovzxbw      %xmm0,%xmm6
-  DB  102,15,56,48,253                    ; pmovzxbw      %xmm5,%xmm7
-  DB  102,65,15,104,234                   ; punpckhbw     %xmm10,%xmm5
-  DB  102,15,213,235                      ; pmullw        %xmm3,%xmm5
-  DB  102,15,213,254                      ; pmullw        %xmm6,%xmm7
-  DB  102,15,253,235                      ; paddw         %xmm3,%xmm5
-  DB  102,15,253,254                      ; paddw         %xmm6,%xmm7
+  DB  102,68,15,111,211                   ; movdqa        %xmm3,%xmm10
+  DB  102,15,111,218                      ; movdqa        %xmm2,%xmm3
+  DB  102,15,111,209                      ; movdqa        %xmm1,%xmm2
+  DB  102,15,111,200                      ; movdqa        %xmm0,%xmm1
+  DB  102,68,15,111,53,225,5,0,0          ; movdqa        0x5e1(%rip),%xmm14        # 2040 <_sk_xor__sse41_8bit+0x3a8>
+  DB  102,68,15,111,195                   ; movdqa        %xmm3,%xmm8
+  DB  102,15,111,235                      ; movdqa        %xmm3,%xmm5
+  DB  102,65,15,56,0,238                  ; pshufb        %xmm14,%xmm5
+  DB  102,65,15,111,250                   ; movdqa        %xmm10,%xmm7
+  DB  102,65,15,56,0,254                  ; pshufb        %xmm14,%xmm7
+  DB  102,69,15,118,255                   ; pcmpeqd       %xmm15,%xmm15
+  DB  102,65,15,239,255                   ; pxor          %xmm15,%xmm7
+  DB  102,65,15,239,239                   ; pxor          %xmm15,%xmm5
+  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
+  DB  102,68,15,111,233                   ; movdqa        %xmm1,%xmm13
+  DB  102,68,15,104,236                   ; punpckhbw     %xmm4,%xmm13
+  DB  102,68,15,111,226                   ; movdqa        %xmm2,%xmm12
+  DB  102,68,15,104,228                   ; punpckhbw     %xmm4,%xmm12
+  DB  102,68,15,56,48,217                 ; pmovzxbw      %xmm1,%xmm11
+  DB  102,68,15,56,48,202                 ; pmovzxbw      %xmm2,%xmm9
+  DB  102,15,56,48,245                    ; pmovzxbw      %xmm5,%xmm6
+  DB  102,15,104,236                      ; punpckhbw     %xmm4,%xmm5
+  DB  102,65,15,213,237                   ; pmullw        %xmm13,%xmm5
+  DB  102,65,15,213,243                   ; pmullw        %xmm11,%xmm6
+  DB  102,65,15,253,237                   ; paddw         %xmm13,%xmm5
+  DB  102,65,15,253,243                   ; paddw         %xmm11,%xmm6
   DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,15,103,245                      ; packuswb      %xmm5,%xmm6
+  DB  102,15,56,48,199                    ; pmovzxbw      %xmm7,%xmm0
+  DB  102,15,104,252                      ; punpckhbw     %xmm4,%xmm7
+  DB  102,65,15,213,252                   ; pmullw        %xmm12,%xmm7
+  DB  102,65,15,213,193                   ; pmullw        %xmm9,%xmm0
+  DB  102,65,15,253,252                   ; paddw         %xmm12,%xmm7
+  DB  102,65,15,253,193                   ; paddw         %xmm9,%xmm0
   DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
-  DB  102,15,103,253                      ; packuswb      %xmm5,%xmm7
-  DB  102,65,15,56,0,192                  ; pshufb        %xmm8,%xmm0
-  DB  102,65,15,239,193                   ; pxor          %xmm9,%xmm0
-  DB  102,65,15,104,226                   ; punpckhbw     %xmm10,%xmm4
-  DB  102,15,56,48,232                    ; pmovzxbw      %xmm0,%xmm5
-  DB  102,65,15,104,194                   ; punpckhbw     %xmm10,%xmm0
-  DB  102,15,213,196                      ; pmullw        %xmm4,%xmm0
-  DB  102,15,213,234                      ; pmullw        %xmm2,%xmm5
-  DB  102,15,253,196                      ; paddw         %xmm4,%xmm0
-  DB  102,15,253,234                      ; paddw         %xmm2,%xmm5
   DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
-  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
-  DB  102,15,103,232                      ; packuswb      %xmm0,%xmm5
-  DB  102,15,252,239                      ; paddb         %xmm7,%xmm5
-  DB  102,15,213,227                      ; pmullw        %xmm3,%xmm4
-  DB  102,15,213,214                      ; pmullw        %xmm6,%xmm2
-  DB  102,15,253,227                      ; paddw         %xmm3,%xmm4
-  DB  102,15,253,214                      ; paddw         %xmm6,%xmm2
-  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,15,103,199                      ; packuswb      %xmm7,%xmm0
+  DB  102,65,15,111,234                   ; movdqa        %xmm10,%xmm5
+  DB  102,65,15,56,0,206                  ; pshufb        %xmm14,%xmm1
+  DB  102,65,15,56,0,214                  ; pshufb        %xmm14,%xmm2
+  DB  102,65,15,239,215                   ; pxor          %xmm15,%xmm2
+  DB  102,65,15,239,207                   ; pxor          %xmm15,%xmm1
+  DB  102,68,15,104,196                   ; punpckhbw     %xmm4,%xmm8
+  DB  102,68,15,104,212                   ; punpckhbw     %xmm4,%xmm10
+  DB  102,15,56,48,249                    ; pmovzxbw      %xmm1,%xmm7
+  DB  102,68,15,56,48,242                 ; pmovzxbw      %xmm2,%xmm14
+  DB  102,15,104,204                      ; punpckhbw     %xmm4,%xmm1
+  DB  102,15,104,212                      ; punpckhbw     %xmm4,%xmm2
+  DB  102,68,15,111,251                   ; movdqa        %xmm3,%xmm15
+  DB  102,65,15,56,48,231                 ; pmovzxbw      %xmm15,%xmm4
+  DB  102,65,15,213,200                   ; pmullw        %xmm8,%xmm1
+  DB  102,15,213,252                      ; pmullw        %xmm4,%xmm7
+  DB  102,65,15,253,200                   ; paddw         %xmm8,%xmm1
+  DB  102,15,253,252                      ; paddw         %xmm4,%xmm7
+  DB  102,15,113,209,8                    ; psrlw         $0x8,%xmm1
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,103,249                      ; packuswb      %xmm1,%xmm7
+  DB  102,15,111,221                      ; movdqa        %xmm5,%xmm3
+  DB  102,15,56,48,235                    ; pmovzxbw      %xmm3,%xmm5
+  DB  102,65,15,213,210                   ; pmullw        %xmm10,%xmm2
+  DB  102,68,15,213,245                   ; pmullw        %xmm5,%xmm14
+  DB  102,65,15,253,210                   ; paddw         %xmm10,%xmm2
+  DB  102,68,15,253,245                   ; paddw         %xmm5,%xmm14
   DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,212                      ; packuswb      %xmm4,%xmm2
-  DB  102,15,252,213                      ; paddb         %xmm5,%xmm2
+  DB  102,65,15,113,214,8                 ; psrlw         $0x8,%xmm14
+  DB  102,68,15,103,242                   ; packuswb      %xmm2,%xmm14
+  DB  102,68,15,252,240                   ; paddb         %xmm0,%xmm14
+  DB  102,15,252,254                      ; paddb         %xmm6,%xmm7
+  DB  102,69,15,213,197                   ; pmullw        %xmm13,%xmm8
+  DB  102,69,15,253,197                   ; paddw         %xmm13,%xmm8
+  DB  102,69,15,213,212                   ; pmullw        %xmm12,%xmm10
+  DB  102,69,15,253,212                   ; paddw         %xmm12,%xmm10
+  DB  102,65,15,213,227                   ; pmullw        %xmm11,%xmm4
+  DB  102,65,15,253,227                   ; paddw         %xmm11,%xmm4
+  DB  102,65,15,213,233                   ; pmullw        %xmm9,%xmm5
+  DB  102,65,15,253,233                   ; paddw         %xmm9,%xmm5
+  DB  102,65,15,113,208,8                 ; psrlw         $0x8,%xmm8
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,65,15,103,224                   ; packuswb      %xmm8,%xmm4
+  DB  102,65,15,113,210,8                 ; psrlw         $0x8,%xmm10
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,65,15,103,234                   ; packuswb      %xmm10,%xmm5
+  DB  102,15,252,231                      ; paddb         %xmm7,%xmm4
+  DB  102,65,15,252,238                   ; paddb         %xmm14,%xmm5
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  102,15,111,194                      ; movdqa        %xmm2,%xmm0
+  DB  102,65,15,111,215                   ; movdqa        %xmm15,%xmm2
+  DB  102,15,111,196                      ; movdqa        %xmm4,%xmm0
+  DB  102,15,111,205                      ; movdqa        %xmm5,%xmm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_screen_sse41_8bit
 _sk_screen_sse41_8bit LABEL PROC
-  DB  102,15,118,210                      ; pcmpeqd       %xmm2,%xmm2
-  DB  102,15,239,208                      ; pxor          %xmm0,%xmm2
-  DB  102,15,56,48,218                    ; pmovzxbw      %xmm2,%xmm3
-  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
-  DB  102,15,104,212                      ; punpckhbw     %xmm4,%xmm2
-  DB  102,15,56,48,233                    ; pmovzxbw      %xmm1,%xmm5
-  DB  102,15,111,241                      ; movdqa        %xmm1,%xmm6
-  DB  102,15,104,244                      ; punpckhbw     %xmm4,%xmm6
-  DB  102,15,213,242                      ; pmullw        %xmm2,%xmm6
-  DB  102,15,213,235                      ; pmullw        %xmm3,%xmm5
-  DB  102,15,253,235                      ; paddw         %xmm3,%xmm5
-  DB  102,15,253,242                      ; paddw         %xmm2,%xmm6
-  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,69,15,118,228                   ; pcmpeqd       %xmm12,%xmm12
+  DB  102,68,15,111,217                   ; movdqa        %xmm1,%xmm11
+  DB  102,69,15,239,220                   ; pxor          %xmm12,%xmm11
+  DB  102,68,15,239,224                   ; pxor          %xmm0,%xmm12
+  DB  102,69,15,56,48,204                 ; pmovzxbw      %xmm12,%xmm9
+  DB  102,69,15,56,48,195                 ; pmovzxbw      %xmm11,%xmm8
+  DB  102,69,15,239,210                   ; pxor          %xmm10,%xmm10
+  DB  102,69,15,104,226                   ; punpckhbw     %xmm10,%xmm12
+  DB  102,69,15,104,218                   ; punpckhbw     %xmm10,%xmm11
+  DB  102,15,56,48,242                    ; pmovzxbw      %xmm2,%xmm6
+  DB  102,15,111,250                      ; movdqa        %xmm2,%xmm7
+  DB  102,65,15,104,250                   ; punpckhbw     %xmm10,%xmm7
+  DB  102,15,56,48,235                    ; pmovzxbw      %xmm3,%xmm5
+  DB  102,15,111,227                      ; movdqa        %xmm3,%xmm4
+  DB  102,65,15,104,226                   ; punpckhbw     %xmm10,%xmm4
+  DB  102,65,15,213,227                   ; pmullw        %xmm11,%xmm4
+  DB  102,65,15,213,252                   ; pmullw        %xmm12,%xmm7
+  DB  102,65,15,213,232                   ; pmullw        %xmm8,%xmm5
+  DB  102,65,15,213,241                   ; pmullw        %xmm9,%xmm6
+  DB  102,65,15,253,241                   ; paddw         %xmm9,%xmm6
+  DB  102,65,15,253,252                   ; paddw         %xmm12,%xmm7
+  DB  102,65,15,253,232                   ; paddw         %xmm8,%xmm5
+  DB  102,65,15,253,227                   ; paddw         %xmm11,%xmm4
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
   DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
-  DB  102,15,103,238                      ; packuswb      %xmm6,%xmm5
-  DB  102,15,252,197                      ; paddb         %xmm5,%xmm0
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,15,103,247                      ; packuswb      %xmm7,%xmm6
+  DB  102,15,103,236                      ; packuswb      %xmm4,%xmm5
+  DB  102,15,252,198                      ; paddb         %xmm6,%xmm0
+  DB  102,15,252,205                      ; paddb         %xmm5,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_xor__sse41_8bit
 _sk_xor__sse41_8bit LABEL PROC
-  DB  102,68,15,111,5,144,2,0,0           ; movdqa        0x290(%rip),%xmm8        # 11c0 <_sk_xor__sse41_8bit+0x299>
-  DB  102,15,111,217                      ; movdqa        %xmm1,%xmm3
-  DB  102,15,56,48,225                    ; pmovzxbw      %xmm1,%xmm4
-  DB  102,15,111,233                      ; movdqa        %xmm1,%xmm5
-  DB  102,65,15,56,0,232                  ; pshufb        %xmm8,%xmm5
-  DB  102,69,15,118,201                   ; pcmpeqd       %xmm9,%xmm9
-  DB  102,65,15,239,233                   ; pxor          %xmm9,%xmm5
-  DB  102,15,239,255                      ; pxor          %xmm7,%xmm7
-  DB  102,15,111,208                      ; movdqa        %xmm0,%xmm2
-  DB  102,15,104,215                      ; punpckhbw     %xmm7,%xmm2
+  DB  102,68,15,111,21,175,3,0,0          ; movdqa        0x3af(%rip),%xmm10        # 2050 <_sk_xor__sse41_8bit+0x3b8>
+  DB  102,68,15,111,226                   ; movdqa        %xmm2,%xmm12
+  DB  102,68,15,56,48,194                 ; pmovzxbw      %xmm2,%xmm8
+  DB  102,15,111,234                      ; movdqa        %xmm2,%xmm5
+  DB  102,65,15,56,0,234                  ; pshufb        %xmm10,%xmm5
+  DB  102,68,15,111,235                   ; movdqa        %xmm3,%xmm13
+  DB  102,68,15,56,48,203                 ; pmovzxbw      %xmm3,%xmm9
+  DB  102,15,111,227                      ; movdqa        %xmm3,%xmm4
+  DB  102,65,15,56,0,226                  ; pshufb        %xmm10,%xmm4
+  DB  102,69,15,118,219                   ; pcmpeqd       %xmm11,%xmm11
+  DB  102,65,15,239,227                   ; pxor          %xmm11,%xmm4
+  DB  102,65,15,239,235                   ; pxor          %xmm11,%xmm5
+  DB  102,69,15,239,246                   ; pxor          %xmm14,%xmm14
+  DB  102,15,111,248                      ; movdqa        %xmm0,%xmm7
+  DB  102,65,15,104,254                   ; punpckhbw     %xmm14,%xmm7
+  DB  102,68,15,111,249                   ; movdqa        %xmm1,%xmm15
+  DB  102,69,15,104,254                   ; punpckhbw     %xmm14,%xmm15
   DB  102,15,56,48,245                    ; pmovzxbw      %xmm5,%xmm6
-  DB  102,15,104,239                      ; punpckhbw     %xmm7,%xmm5
-  DB  102,15,213,234                      ; pmullw        %xmm2,%xmm5
-  DB  102,15,253,234                      ; paddw         %xmm2,%xmm5
-  DB  102,15,56,48,208                    ; pmovzxbw      %xmm0,%xmm2
-  DB  102,15,213,242                      ; pmullw        %xmm2,%xmm6
-  DB  102,15,253,242                      ; paddw         %xmm2,%xmm6
+  DB  102,65,15,104,238                   ; punpckhbw     %xmm14,%xmm5
+  DB  102,15,213,239                      ; pmullw        %xmm7,%xmm5
+  DB  102,15,253,239                      ; paddw         %xmm7,%xmm5
+  DB  102,15,56,48,252                    ; pmovzxbw      %xmm4,%xmm7
+  DB  102,65,15,104,230                   ; punpckhbw     %xmm14,%xmm4
+  DB  102,65,15,213,231                   ; pmullw        %xmm15,%xmm4
+  DB  102,65,15,253,231                   ; paddw         %xmm15,%xmm4
+  DB  102,68,15,56,48,248                 ; pmovzxbw      %xmm0,%xmm15
+  DB  102,65,15,213,247                   ; pmullw        %xmm15,%xmm6
+  DB  102,65,15,253,247                   ; paddw         %xmm15,%xmm6
+  DB  102,68,15,56,48,249                 ; pmovzxbw      %xmm1,%xmm15
+  DB  102,65,15,213,255                   ; pmullw        %xmm15,%xmm7
+  DB  102,65,15,253,255                   ; paddw         %xmm15,%xmm7
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
   DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
   DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
   DB  102,15,103,245                      ; packuswb      %xmm5,%xmm6
-  DB  102,65,15,56,0,192                  ; pshufb        %xmm8,%xmm0
-  DB  102,65,15,239,193                   ; pxor          %xmm9,%xmm0
-  DB  102,15,104,223                      ; punpckhbw     %xmm7,%xmm3
-  DB  102,15,56,48,208                    ; pmovzxbw      %xmm0,%xmm2
-  DB  102,15,104,199                      ; punpckhbw     %xmm7,%xmm0
-  DB  102,15,213,195                      ; pmullw        %xmm3,%xmm0
-  DB  102,15,213,212                      ; pmullw        %xmm4,%xmm2
-  DB  102,15,253,195                      ; paddw         %xmm3,%xmm0
-  DB  102,15,253,212                      ; paddw         %xmm4,%xmm2
+  DB  102,15,103,252                      ; packuswb      %xmm4,%xmm7
+  DB  102,65,15,56,0,194                  ; pshufb        %xmm10,%xmm0
+  DB  102,65,15,56,0,202                  ; pshufb        %xmm10,%xmm1
+  DB  102,65,15,239,203                   ; pxor          %xmm11,%xmm1
+  DB  102,65,15,239,195                   ; pxor          %xmm11,%xmm0
+  DB  102,69,15,104,230                   ; punpckhbw     %xmm14,%xmm12
+  DB  102,69,15,104,238                   ; punpckhbw     %xmm14,%xmm13
+  DB  102,15,56,48,224                    ; pmovzxbw      %xmm0,%xmm4
+  DB  102,15,56,48,233                    ; pmovzxbw      %xmm1,%xmm5
+  DB  102,65,15,104,198                   ; punpckhbw     %xmm14,%xmm0
+  DB  102,65,15,104,206                   ; punpckhbw     %xmm14,%xmm1
+  DB  102,65,15,213,205                   ; pmullw        %xmm13,%xmm1
+  DB  102,65,15,213,196                   ; pmullw        %xmm12,%xmm0
+  DB  102,65,15,213,233                   ; pmullw        %xmm9,%xmm5
+  DB  102,65,15,213,224                   ; pmullw        %xmm8,%xmm4
+  DB  102,65,15,253,196                   ; paddw         %xmm12,%xmm0
+  DB  102,65,15,253,205                   ; paddw         %xmm13,%xmm1
+  DB  102,65,15,253,224                   ; paddw         %xmm8,%xmm4
+  DB  102,65,15,253,233                   ; paddw         %xmm9,%xmm5
+  DB  102,15,113,209,8                    ; psrlw         $0x8,%xmm1
   DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,208                      ; packuswb      %xmm0,%xmm2
-  DB  102,15,252,214                      ; paddb         %xmm6,%xmm2
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,15,103,224                      ; packuswb      %xmm0,%xmm4
+  DB  102,15,103,233                      ; packuswb      %xmm1,%xmm5
+  DB  102,15,252,230                      ; paddb         %xmm6,%xmm4
+  DB  102,15,252,239                      ; paddb         %xmm7,%xmm5
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  102,15,111,194                      ; movdqa        %xmm2,%xmm0
+  DB  102,15,111,196                      ; movdqa        %xmm4,%xmm0
+  DB  102,15,111,205                      ; movdqa        %xmm5,%xmm1
   DB  255,224                             ; jmpq          *%rax
 
 ALIGN 4
   DB  0,0                                 ; add           %al,(%rax)
-  DB  127,67                              ; jg            100f <_sk_xor__sse41_8bit+0xe8>
+  DB  127,67                              ; jg            1e27 <_sk_xor__sse41_8bit+0x18f>
   DB  0,0                                 ; add           %al,(%rax)
-  DB  127,67                              ; jg            1013 <_sk_xor__sse41_8bit+0xec>
+  DB  127,67                              ; jg            1e2b <_sk_xor__sse41_8bit+0x193>
   DB  0,0                                 ; add           %al,(%rax)
-  DB  127,67                              ; jg            1017 <_sk_xor__sse41_8bit+0xf0>
+  DB  127,67                              ; jg            1e2f <_sk_xor__sse41_8bit+0x197>
 
 ALIGN 16
   DB  0,0                                 ; add           %al,(%rax)
@@ -41480,54 +43499,87 @@ ALIGN 16
   DB  5,4,7,10,9                          ; add           $0x90a0704,%eax
   DB  8,11                                ; or            %cl,(%rbx)
   DB  14                                  ; (bad)
-  DB  13,12,15,0,4                        ; or            $0x4000f0c,%eax
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,4,8                               ; add           %al,(%rax,%rcx,1)
-  DB  12,0                                ; or            $0x0,%al
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,255                               ; add           %bh,%bh
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,255                               ; add           %bh,%bh
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,255                               ; add           %bh,%bh
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,255                               ; add           %bh,%bh
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,1                                 ; add           %al,(%rcx)
-  DB  1,1                                 ; add           %eax,(%rcx)
-  DB  0,1                                 ; add           %al,(%rcx)
-  DB  1,1                                 ; add           %eax,(%rcx)
-  DB  0,1                                 ; add           %al,(%rcx)
-  DB  1,1                                 ; add           %eax,(%rcx)
-  DB  0,1                                 ; add           %al,(%rcx)
-  DB  1,1                                 ; add           %eax,(%rcx)
-  DB  0,0                                 ; add           %al,(%rax)
-  DB  0,0                                 ; add           %al,(%rax)
+  DB  13,12,15,255,0                      ; or            $0xff0f0c,%eax
   DB  255,0                               ; incl          (%rax)
-  DB  0,0                                 ; add           %al,(%rax)
   DB  255,0                               ; incl          (%rax)
-  DB  0,0                                 ; add           %al,(%rax)
   DB  255,0                               ; incl          (%rax)
-  DB  0,0                                 ; add           %al,(%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  3,255                               ; add           %edi,%edi
+  DB  7                                   ; (bad)
+  DB  255,11                              ; decl          (%rbx)
+  DB  255,15                              ; decl          (%rdi)
+  DB  255,11                              ; decl          (%rbx)
+  DB  255,15                              ; decl          (%rdi)
+  DB  255,15                              ; decl          (%rdi)
+  DB  255                                 ; (bad)
   DB  255                                 ; (bad)
   DB  255,0                               ; incl          (%rax)
+  DB  2,4,6                               ; add           (%rsi,%rax,1),%al
+  DB  0,0                                 ; add           %al,(%rax)
+  DB  0,0                                 ; add           %al,(%rax)
+  DB  0,0                                 ; add           %al,(%rax)
+  DB  0,0                                 ; add           %al,(%rax)
+  DB  0,0                                 ; add           %al,(%rax)
+  DB  0,0                                 ; add           %al,(%rax)
+  DB  0,2                                 ; add           %al,(%rdx)
+  DB  0,0                                 ; add           %al,(%rax)
+  DB  0,0                                 ; add           %al,(%rax)
+  DB  0,0                                 ; add           %al,(%rax)
+  DB  0,0                                 ; add           %al,(%rax)
+  DB  0,0                                 ; add           %al,(%rax)
+  DB  0,0                                 ; add           %al,(%rax)
+  DB  0,0                                 ; add           %al,(%rax)
+  DB  0,2                                 ; add           %al,(%rdx)
+  DB  4,6                                 ; add           $0x6,%al
+  DB  8,10                                ; or            %cl,(%rdx)
+  DB  12,14                               ; or            $0xe,%al
+  DB  0,0                                 ; add           %al,(%rax)
+  DB  0,0                                 ; add           %al,(%rax)
+  DB  0,0                                 ; add           %al,(%rax)
   DB  0,0                                 ; add           %al,(%rax)
   DB  255,0                               ; incl          (%rax)
-  DB  0,0                                 ; add           %al,(%rax)
   DB  255,0                               ; incl          (%rax)
-  DB  0,0                                 ; add           %al,(%rax)
   DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  1,1                                 ; add           %eax,(%rcx)
+  DB  1,0                                 ; add           %eax,(%rax)
+  DB  1,1                                 ; add           %eax,(%rcx)
+  DB  1,0                                 ; add           %eax,(%rax)
+  DB  1,1                                 ; add           %eax,(%rcx)
+  DB  1,0                                 ; add           %eax,(%rax)
+  DB  1,1                                 ; add           %eax,(%rcx)
+  DB  1,0                                 ; add           %eax,(%rax)
   DB  0,0                                 ; add           %al,(%rax)
+  DB  0,255                               ; add           %bh,%bh
+  DB  0,0                                 ; add           %al,(%rax)
+  DB  0,255                               ; add           %bh,%bh
+  DB  0,0                                 ; add           %al,(%rax)
+  DB  0,255                               ; add           %bh,%bh
+  DB  0,0                                 ; add           %al,(%rax)
+  DB  0,255                               ; add           %bh,%bh
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
   DB  1,1                                 ; add           %eax,(%rcx)
   DB  1,0                                 ; add           %eax,(%rax)
   DB  1,1                                 ; add           %eax,(%rcx)
@@ -41563,30 +43615,68 @@ ALIGN 16
   DB  255,0                               ; incl          (%rax)
   DB  255,0                               ; incl          (%rax)
   DB  255,0                               ; incl          (%rax)
+  DB  255                                 ; (bad)
   DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  8,8                                 ; or            %cl,(%rax)
+  DB  8,8                                 ; or            %cl,(%rax)
+  DB  10,10                               ; or            (%rdx),%cl
+  DB  10,10                               ; or            (%rdx),%cl
+  DB  12,12                               ; or            $0xc,%al
+  DB  12,12                               ; or            $0xc,%al
+  DB  14                                  ; (bad)
+  DB  14                                  ; (bad)
+  DB  14                                  ; (bad)
+  DB  14                                  ; (bad)
   DB  0,0                                 ; add           %al,(%rax)
-  DB  0,4,4                               ; add           %al,(%rsp,%rax,1)
+  DB  0,0                                 ; add           %al,(%rax)
+  DB  2,2                                 ; add           (%rdx),%al
+  DB  2,2                                 ; add           (%rdx),%al
   DB  4,4                                 ; add           $0x4,%al
+  DB  4,4                                 ; add           $0x4,%al
+  DB  6                                   ; (bad)
+  DB  6                                   ; (bad)
+  DB  6                                   ; (bad)
+  DB  6                                   ; (bad)
+  DB  0,128,2,128,4,128                   ; add           %al,-0x7ffb7ffe(%rax)
+  DB  6                                   ; (bad)
+  DB  128,4,128,5                         ; addb          $0x5,(%rax,%rax,4)
+  DB  128,6,128                           ; addb          $0x80,(%rsi)
+  DB  7                                   ; (bad)
+  DB  128,255,0                           ; cmp           $0x0,%bh
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
   DB  8,8                                 ; or            %cl,(%rax)
   DB  8,8                                 ; or            %cl,(%rax)
+  DB  10,10                               ; or            (%rdx),%cl
+  DB  10,10                               ; or            (%rdx),%cl
   DB  12,12                               ; or            $0xc,%al
   DB  12,12                               ; or            $0xc,%al
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
-  DB  255,0                               ; incl          (%rax)
+  DB  14                                  ; (bad)
+  DB  14                                  ; (bad)
+  DB  14                                  ; (bad)
+  DB  14                                  ; (bad)
   DB  0,0                                 ; add           %al,(%rax)
   DB  0,0                                 ; add           %al,(%rax)
+  DB  2,2                                 ; add           (%rdx),%al
+  DB  2,2                                 ; add           (%rdx),%al
   DB  4,4                                 ; add           $0x4,%al
   DB  4,4                                 ; add           $0x4,%al
-  DB  8,8                                 ; or            %cl,(%rax)
-  DB  8,8                                 ; or            %cl,(%rax)
-  DB  12,12                               ; or            $0xc,%al
-  DB  12,12                               ; or            $0xc,%al
+  DB  6                                   ; (bad)
+  DB  6                                   ; (bad)
+  DB  6                                   ; (bad)
+  DB  6                                   ; (bad)
   DB  0,0                                 ; add           %al,(%rax)
   DB  0,255                               ; add           %bh,%bh
   DB  0,0                                 ; add           %al,(%rax)
@@ -41741,7 +43831,7 @@ _sk_start_pipeline_sse2_8bit LABEL PROC
   DB  77,57,207                           ; cmp           %r9,%r15
   DB  15,131,138,0,0,0                    ; jae           10b <_sk_start_pipeline_sse2_8bit+0x10b>
   DB  72,139,133,24,255,255,255           ; mov           -0xe8(%rbp),%rax
-  DB  72,141,64,4                         ; lea           0x4(%rax),%rax
+  DB  72,141,64,8                         ; lea           0x8(%rax),%rax
   DB  72,137,133,248,254,255,255          ; mov           %rax,-0x108(%rbp)
   DB  76,141,165,0,255,255,255            ; lea           -0x100(%rbp),%r12
   DB  72,57,157,248,254,255,255           ; cmp           %rbx,-0x108(%rbp)
@@ -41754,9 +43844,9 @@ _sk_start_pipeline_sse2_8bit LABEL PROC
   DB  76,137,246                          ; mov           %r14,%rsi
   DB  65,255,213                          ; callq         *%r13
   DB  72,139,141,0,255,255,255            ; mov           -0x100(%rbp),%rcx
-  DB  72,141,65,4                         ; lea           0x4(%rcx),%rax
+  DB  72,141,65,8                         ; lea           0x8(%rcx),%rax
   DB  72,137,133,0,255,255,255            ; mov           %rax,-0x100(%rbp)
-  DB  72,131,193,8                        ; add           $0x8,%rcx
+  DB  72,131,193,16                       ; add           $0x10,%rcx
   DB  72,57,217                           ; cmp           %rbx,%rcx
   DB  118,220                             ; jbe           c3 <_sk_start_pipeline_sse2_8bit+0xc3>
   DB  72,137,217                          ; mov           %rbx,%rcx
@@ -41800,76 +43890,111 @@ _sk_uniform_color_sse2_8bit LABEL PROC
   DB  102,15,110,64,16                    ; movd          0x10(%rax),%xmm0
   DB  102,15,112,192,0                    ; pshufd        $0x0,%xmm0,%xmm0
   DB  72,173                              ; lods          %ds:(%rsi),%rax
+  DB  102,15,111,200                      ; movdqa        %xmm0,%xmm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_set_rgb_sse2_8bit
 _sk_set_rgb_sse2_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  243,15,16,21,4,17,0,0               ; movss         0x1104(%rip),%xmm2        # 1280 <_sk_xor__sse2_8bit+0xc2>
-  DB  243,15,16,24                        ; movss         (%rax),%xmm3
-  DB  243,15,89,218                       ; mulss         %xmm2,%xmm3
-  DB  243,72,15,44,203                    ; cvttss2si     %xmm3,%rcx
-  DB  243,15,16,88,4                      ; movss         0x4(%rax),%xmm3
-  DB  243,15,89,218                       ; mulss         %xmm2,%xmm3
-  DB  243,72,15,44,211                    ; cvttss2si     %xmm3,%rdx
+  DB  243,15,16,37,8,34,0,0               ; movss         0x2208(%rip),%xmm4        # 2388 <_sk_xor__sse2_8bit+0x1a5>
+  DB  243,15,16,40                        ; movss         (%rax),%xmm5
+  DB  243,15,89,236                       ; mulss         %xmm4,%xmm5
+  DB  243,72,15,44,205                    ; cvttss2si     %xmm5,%rcx
+  DB  243,15,16,104,4                     ; movss         0x4(%rax),%xmm5
+  DB  243,15,89,236                       ; mulss         %xmm4,%xmm5
+  DB  243,72,15,44,213                    ; cvttss2si     %xmm5,%rdx
   DB  193,226,8                           ; shl           $0x8,%edx
   DB  9,202                               ; or            %ecx,%edx
-  DB  243,15,89,80,8                      ; mulss         0x8(%rax),%xmm2
-  DB  243,72,15,44,194                    ; cvttss2si     %xmm2,%rax
+  DB  243,15,89,96,8                      ; mulss         0x8(%rax),%xmm4
+  DB  243,72,15,44,196                    ; cvttss2si     %xmm4,%rax
   DB  193,224,16                          ; shl           $0x10,%eax
   DB  9,208                               ; or            %edx,%eax
-  DB  102,15,110,208                      ; movd          %eax,%xmm2
-  DB  102,15,112,210,0                    ; pshufd        $0x0,%xmm2,%xmm2
-  DB  102,15,219,5,212,16,0,0             ; pand          0x10d4(%rip),%xmm0        # 1290 <_sk_xor__sse2_8bit+0xd2>
-  DB  102,15,235,194                      ; por           %xmm2,%xmm0
+  DB  102,15,110,224                      ; movd          %eax,%xmm4
+  DB  102,15,112,228,0                    ; pshufd        $0x0,%xmm4,%xmm4
+  DB  102,15,111,45,224,33,0,0            ; movdqa        0x21e0(%rip),%xmm5        # 23a0 <_sk_xor__sse2_8bit+0x1bd>
+  DB  102,15,219,205                      ; pand          %xmm5,%xmm1
+  DB  102,15,219,197                      ; pand          %xmm5,%xmm0
+  DB  102,15,235,196                      ; por           %xmm4,%xmm0
+  DB  102,15,235,204                      ; por           %xmm4,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_premul_sse2_8bit
 _sk_premul_sse2_8bit LABEL PROC
-  DB  242,15,112,208,231                  ; pshuflw       $0xe7,%xmm0,%xmm2
-  DB  243,15,112,210,231                  ; pshufhw       $0xe7,%xmm2,%xmm2
-  DB  102,15,112,210,232                  ; pshufd        $0xe8,%xmm2,%xmm2
-  DB  102,15,96,210                       ; punpcklbw     %xmm2,%xmm2
-  DB  242,15,112,210,95                   ; pshuflw       $0x5f,%xmm2,%xmm2
-  DB  243,15,112,218,95                   ; pshufhw       $0x5f,%xmm2,%xmm3
-  DB  102,15,235,29,183,16,0,0            ; por           0x10b7(%rip),%xmm3        # 12a0 <_sk_xor__sse2_8bit+0xe2>
-  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
-  DB  102,15,111,208                      ; movdqa        %xmm0,%xmm2
-  DB  102,15,96,212                       ; punpcklbw     %xmm4,%xmm2
-  DB  102,15,104,196                      ; punpckhbw     %xmm4,%xmm0
-  DB  102,15,111,235                      ; movdqa        %xmm3,%xmm5
-  DB  102,15,96,236                       ; punpcklbw     %xmm4,%xmm5
-  DB  102,15,104,220                      ; punpckhbw     %xmm4,%xmm3
-  DB  102,15,213,216                      ; pmullw        %xmm0,%xmm3
-  DB  102,15,213,234                      ; pmullw        %xmm2,%xmm5
-  DB  102,15,253,213                      ; paddw         %xmm5,%xmm2
-  DB  102,15,253,216                      ; paddw         %xmm0,%xmm3
-  DB  102,15,113,211,8                    ; psrlw         $0x8,%xmm3
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,211                      ; packuswb      %xmm3,%xmm2
+  DB  102,68,15,111,192                   ; movdqa        %xmm0,%xmm8
+  DB  242,65,15,112,192,231               ; pshuflw       $0xe7,%xmm8,%xmm0
+  DB  243,15,112,192,231                  ; pshufhw       $0xe7,%xmm0,%xmm0
+  DB  102,15,112,192,232                  ; pshufd        $0xe8,%xmm0,%xmm0
+  DB  102,15,96,192                       ; punpcklbw     %xmm0,%xmm0
+  DB  242,15,112,192,95                   ; pshuflw       $0x5f,%xmm0,%xmm0
+  DB  243,15,112,240,95                   ; pshufhw       $0x5f,%xmm0,%xmm6
+  DB  242,15,112,193,231                  ; pshuflw       $0xe7,%xmm1,%xmm0
+  DB  243,15,112,192,231                  ; pshufhw       $0xe7,%xmm0,%xmm0
+  DB  102,15,112,192,232                  ; pshufd        $0xe8,%xmm0,%xmm0
+  DB  102,15,96,192                       ; punpcklbw     %xmm0,%xmm0
+  DB  242,15,112,192,95                   ; pshuflw       $0x5f,%xmm0,%xmm0
+  DB  243,15,112,248,95                   ; pshufhw       $0x5f,%xmm0,%xmm7
+  DB  102,15,111,5,148,33,0,0             ; movdqa        0x2194(%rip),%xmm0        # 23b0 <_sk_xor__sse2_8bit+0x1cd>
+  DB  102,15,235,248                      ; por           %xmm0,%xmm7
+  DB  102,15,235,240                      ; por           %xmm0,%xmm6
+  DB  102,69,15,239,201                   ; pxor          %xmm9,%xmm9
+  DB  102,65,15,111,192                   ; movdqa        %xmm8,%xmm0
+  DB  102,65,15,96,193                    ; punpcklbw     %xmm9,%xmm0
+  DB  102,69,15,104,193                   ; punpckhbw     %xmm9,%xmm8
+  DB  102,15,111,233                      ; movdqa        %xmm1,%xmm5
+  DB  102,65,15,96,233                    ; punpcklbw     %xmm9,%xmm5
+  DB  102,65,15,104,201                   ; punpckhbw     %xmm9,%xmm1
+  DB  102,15,111,230                      ; movdqa        %xmm6,%xmm4
+  DB  102,65,15,96,225                    ; punpcklbw     %xmm9,%xmm4
+  DB  102,65,15,104,241                   ; punpckhbw     %xmm9,%xmm6
+  DB  102,68,15,111,215                   ; movdqa        %xmm7,%xmm10
+  DB  102,69,15,96,209                    ; punpcklbw     %xmm9,%xmm10
+  DB  102,65,15,104,249                   ; punpckhbw     %xmm9,%xmm7
+  DB  102,15,213,249                      ; pmullw        %xmm1,%xmm7
+  DB  102,68,15,213,213                   ; pmullw        %xmm5,%xmm10
+  DB  102,65,15,213,240                   ; pmullw        %xmm8,%xmm6
+  DB  102,15,213,224                      ; pmullw        %xmm0,%xmm4
+  DB  102,15,253,196                      ; paddw         %xmm4,%xmm0
+  DB  102,65,15,253,240                   ; paddw         %xmm8,%xmm6
+  DB  102,65,15,253,234                   ; paddw         %xmm10,%xmm5
+  DB  102,15,253,249                      ; paddw         %xmm1,%xmm7
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
+  DB  102,15,103,198                      ; packuswb      %xmm6,%xmm0
+  DB  102,15,103,239                      ; packuswb      %xmm7,%xmm5
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  102,15,111,194                      ; movdqa        %xmm2,%xmm0
+  DB  102,15,111,205                      ; movdqa        %xmm5,%xmm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_swap_rb_sse2_8bit
 _sk_swap_rb_sse2_8bit LABEL PROC
-  DB  102,15,239,210                      ; pxor          %xmm2,%xmm2
-  DB  102,15,111,216                      ; movdqa        %xmm0,%xmm3
-  DB  102,15,104,218                      ; punpckhbw     %xmm2,%xmm3
-  DB  242,15,112,219,198                  ; pshuflw       $0xc6,%xmm3,%xmm3
-  DB  243,15,112,219,198                  ; pshufhw       $0xc6,%xmm3,%xmm3
-  DB  102,15,96,194                       ; punpcklbw     %xmm2,%xmm0
+  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
+  DB  102,15,111,232                      ; movdqa        %xmm0,%xmm5
+  DB  102,15,104,236                      ; punpckhbw     %xmm4,%xmm5
+  DB  242,15,112,237,198                  ; pshuflw       $0xc6,%xmm5,%xmm5
+  DB  243,15,112,237,198                  ; pshufhw       $0xc6,%xmm5,%xmm5
+  DB  102,15,96,196                       ; punpcklbw     %xmm4,%xmm0
   DB  242,15,112,192,198                  ; pshuflw       $0xc6,%xmm0,%xmm0
   DB  243,15,112,192,198                  ; pshufhw       $0xc6,%xmm0,%xmm0
-  DB  102,15,103,195                      ; packuswb      %xmm3,%xmm0
+  DB  102,15,103,197                      ; packuswb      %xmm5,%xmm0
+  DB  102,15,111,233                      ; movdqa        %xmm1,%xmm5
+  DB  102,15,104,236                      ; punpckhbw     %xmm4,%xmm5
+  DB  242,15,112,237,198                  ; pshuflw       $0xc6,%xmm5,%xmm5
+  DB  243,15,112,237,198                  ; pshufhw       $0xc6,%xmm5,%xmm5
+  DB  102,15,96,204                       ; punpcklbw     %xmm4,%xmm1
+  DB  242,15,112,201,198                  ; pshuflw       $0xc6,%xmm1,%xmm1
+  DB  243,15,112,201,198                  ; pshufhw       $0xc6,%xmm1,%xmm1
+  DB  102,15,103,205                      ; packuswb      %xmm5,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_invert_sse2_8bit
 _sk_invert_sse2_8bit LABEL PROC
-  DB  102,15,118,210                      ; pcmpeqd       %xmm2,%xmm2
-  DB  102,15,239,194                      ; pxor          %xmm2,%xmm0
+  DB  102,15,118,228                      ; pcmpeqd       %xmm4,%xmm4
+  DB  102,15,239,196                      ; pxor          %xmm4,%xmm0
+  DB  102,15,239,204                      ; pxor          %xmm4,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
@@ -41884,24 +44009,53 @@ _sk_load_8888_sse2_8bit LABEL PROC
   DB  72,193,226,2                        ; shl           $0x2,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,10                              ; jne           28e <_sk_load_8888_sse2_8bit+0x2b>
-  DB  243,66,15,111,4,130                 ; movdqu        (%rdx,%r8,4),%xmm0
+  DB  117,16                              ; jne           33c <_sk_load_8888_sse2_8bit+0x31>
+  DB  66,15,16,76,130,16                  ; movups        0x10(%rdx,%r8,4),%xmm1
+  DB  102,66,15,16,4,130                  ; movupd        (%rdx,%r8,4),%xmm0
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,36                              ; je            2bc <_sk_load_8888_sse2_8bit+0x59>
+  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  102,15,239,201                      ; pxor          %xmm1,%xmm1
   DB  102,15,239,192                      ; pxor          %xmm0,%xmm0
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,18                              ; je            2b4 <_sk_load_8888_sse2_8bit+0x51>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,226                             ; jne           28a <_sk_load_8888_sse2_8bit+0x27>
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  119,231                             ; ja            338 <_sk_load_8888_sse2_8bit+0x2d>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,80,0,0,0                  ; lea           0x50(%rip),%rcx        # 3ac <_sk_load_8888_sse2_8bit+0xa1>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  243,66,15,16,4,130                  ; movss         (%rdx,%r8,4),%xmm0
+  DB  235,203                             ; jmp           338 <_sk_load_8888_sse2_8bit+0x2d>
   DB  102,66,15,110,68,130,8              ; movd          0x8(%rdx,%r8,4),%xmm0
   DB  102,15,112,192,69                   ; pshufd        $0x45,%xmm0,%xmm0
   DB  102,66,15,18,4,130                  ; movlpd        (%rdx,%r8,4),%xmm0
-  DB  235,206                             ; jmp           28a <_sk_load_8888_sse2_8bit+0x27>
-  DB  102,66,15,110,4,130                 ; movd          (%rdx,%r8,4),%xmm0
-  DB  235,198                             ; jmp           28a <_sk_load_8888_sse2_8bit+0x27>
+  DB  235,183                             ; jmp           338 <_sk_load_8888_sse2_8bit+0x2d>
+  DB  102,66,15,110,68,130,24             ; movd          0x18(%rdx,%r8,4),%xmm0
+  DB  102,15,112,200,69                   ; pshufd        $0x45,%xmm0,%xmm1
+  DB  243,66,15,16,68,130,20              ; movss         0x14(%rdx,%r8,4),%xmm0
+  DB  15,198,193,0                        ; shufps        $0x0,%xmm1,%xmm0
+  DB  15,198,193,226                      ; shufps        $0xe2,%xmm1,%xmm0
+  DB  15,40,200                           ; movaps        %xmm0,%xmm1
+  DB  243,66,15,16,68,130,16              ; movss         0x10(%rdx,%r8,4),%xmm0
+  DB  243,15,16,200                       ; movss         %xmm0,%xmm1
+  DB  235,134                             ; jmp           332 <_sk_load_8888_sse2_8bit+0x27>
+  DB  185,255,255,255,205                 ; mov           $0xcdffffff,%ecx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,193                             ; inc           %ecx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,134,255,255,255,243             ; incl          -0xc000001(%rsi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,225                             ; jmpq          *%rcx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,213                             ; callq         *%rbp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_load_8888_dst_sse2_8bit
 _sk_load_8888_dst_sse2_8bit LABEL PROC
@@ -41914,53 +44068,117 @@ _sk_load_8888_dst_sse2_8bit LABEL PROC
   DB  72,193,226,2                        ; shl           $0x2,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,10                              ; jne           2ef <_sk_load_8888_dst_sse2_8bit+0x2b>
-  DB  243,66,15,111,12,130                ; movdqu        (%rdx,%r8,4),%xmm1
+  DB  117,16                              ; jne           3f9 <_sk_load_8888_dst_sse2_8bit+0x31>
+  DB  66,15,16,92,130,16                  ; movups        0x10(%rdx,%r8,4),%xmm3
+  DB  102,66,15,16,20,130                 ; movupd        (%rdx,%r8,4),%xmm2
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,36                              ; je            31d <_sk_load_8888_dst_sse2_8bit+0x59>
-  DB  102,15,239,201                      ; pxor          %xmm1,%xmm1
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,18                              ; je            315 <_sk_load_8888_dst_sse2_8bit+0x51>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,226                             ; jne           2eb <_sk_load_8888_dst_sse2_8bit+0x27>
-  DB  102,66,15,110,76,130,8              ; movd          0x8(%rdx,%r8,4),%xmm1
-  DB  102,15,112,201,69                   ; pshufd        $0x45,%xmm1,%xmm1
-  DB  102,66,15,18,12,130                 ; movlpd        (%rdx,%r8,4),%xmm1
-  DB  235,206                             ; jmp           2eb <_sk_load_8888_dst_sse2_8bit+0x27>
-  DB  102,66,15,110,12,130                ; movd          (%rdx,%r8,4),%xmm1
-  DB  235,198                             ; jmp           2eb <_sk_load_8888_dst_sse2_8bit+0x27>
+  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
+  DB  102,15,239,210                      ; pxor          %xmm2,%xmm2
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  119,231                             ; ja            3f5 <_sk_load_8888_dst_sse2_8bit+0x2d>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,83,0,0,0                  ; lea           0x53(%rip),%rcx        # 46c <_sk_load_8888_dst_sse2_8bit+0xa4>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  243,66,15,16,20,130                 ; movss         (%rdx,%r8,4),%xmm2
+  DB  235,203                             ; jmp           3f5 <_sk_load_8888_dst_sse2_8bit+0x2d>
+  DB  102,66,15,110,84,130,8              ; movd          0x8(%rdx,%r8,4),%xmm2
+  DB  102,15,112,210,69                   ; pshufd        $0x45,%xmm2,%xmm2
+  DB  102,66,15,18,20,130                 ; movlpd        (%rdx,%r8,4),%xmm2
+  DB  235,183                             ; jmp           3f5 <_sk_load_8888_dst_sse2_8bit+0x2d>
+  DB  102,66,15,110,84,130,24             ; movd          0x18(%rdx,%r8,4),%xmm2
+  DB  102,15,112,218,69                   ; pshufd        $0x45,%xmm2,%xmm3
+  DB  243,66,15,16,84,130,20              ; movss         0x14(%rdx,%r8,4),%xmm2
+  DB  15,198,211,0                        ; shufps        $0x0,%xmm3,%xmm2
+  DB  15,198,211,226                      ; shufps        $0xe2,%xmm3,%xmm2
+  DB  15,40,218                           ; movaps        %xmm2,%xmm3
+  DB  243,66,15,16,84,130,16              ; movss         0x10(%rdx,%r8,4),%xmm2
+  DB  243,15,16,218                       ; movss         %xmm2,%xmm3
+  DB  235,134                             ; jmp           3ef <_sk_load_8888_dst_sse2_8bit+0x27>
+  DB  15,31,0                             ; nopl          (%rax)
+  DB  182,255                             ; mov           $0xff,%dh
+  DB  255                                 ; (bad)
+  DB  255,202                             ; dec           %edx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  190,255,255,255,131                 ; mov           $0x83ffffff,%esi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,240                             ; push          %rax
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  222,255                             ; fdivrp        %st,%st(7)
+  DB  255                                 ; (bad)
+  DB  255,210                             ; callq         *%rdx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_store_8888_sse2_8bit
 _sk_store_8888_sse2_8bit LABEL PROC
-  DB  76,99,7                             ; movslq        (%rdi),%r8
-  DB  76,139,79,16                        ; mov           0x10(%rdi),%r9
+  DB  76,99,15                            ; movslq        (%rdi),%r9
+  DB  76,139,71,16                        ; mov           0x10(%rdi),%r8
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  72,99,72,8                          ; movslq        0x8(%rax),%rcx
   DB  72,99,87,8                          ; movslq        0x8(%rdi),%rdx
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,193,226,2                        ; shl           $0x2,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
-  DB  77,133,201                          ; test          %r9,%r9
-  DB  117,10                              ; jne           350 <_sk_store_8888_sse2_8bit+0x2b>
-  DB  243,66,15,127,4,130                 ; movdqu        %xmm0,(%rdx,%r8,4)
+  DB  77,133,192                          ; test          %r8,%r8
+  DB  117,17                              ; jne           4ba <_sk_store_8888_sse2_8bit+0x32>
+  DB  243,66,15,127,4,138                 ; movdqu        %xmm0,(%rdx,%r9,4)
+  DB  243,66,15,127,76,138,16             ; movdqu        %xmm1,0x10(%rdx,%r9,4)
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,32                              ; je            37a <_sk_store_8888_sse2_8bit+0x55>
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,18                              ; je            372 <_sk_store_8888_sse2_8bit+0x4d>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,230                             ; jne           34c <_sk_store_8888_sse2_8bit+0x27>
-  DB  102,15,112,208,78                   ; pshufd        $0x4e,%xmm0,%xmm2
-  DB  102,66,15,126,84,130,8              ; movd          %xmm2,0x8(%rdx,%r8,4)
-  DB  102,66,15,214,4,130                 ; movq          %xmm0,(%rdx,%r8,4)
-  DB  235,210                             ; jmp           34c <_sk_store_8888_sse2_8bit+0x27>
-  DB  102,66,15,126,4,130                 ; movd          %xmm0,(%rdx,%r8,4)
-  DB  235,202                             ; jmp           34c <_sk_store_8888_sse2_8bit+0x27>
+  DB  65,128,224,7                        ; and           $0x7,%r8b
+  DB  65,254,200                          ; dec           %r8b
+  DB  65,128,248,6                        ; cmp           $0x6,%r8b
+  DB  119,239                             ; ja            4b6 <_sk_store_8888_sse2_8bit+0x2e>
+  DB  65,15,182,192                       ; movzbl        %r8b,%eax
+  DB  72,141,13,78,0,0,0                  ; lea           0x4e(%rip),%rcx        # 520 <_sk_store_8888_sse2_8bit+0x98>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  102,66,15,126,4,138                 ; movd          %xmm0,(%rdx,%r9,4)
+  DB  235,211                             ; jmp           4b6 <_sk_store_8888_sse2_8bit+0x2e>
+  DB  102,15,112,224,78                   ; pshufd        $0x4e,%xmm0,%xmm4
+  DB  102,66,15,126,100,138,8             ; movd          %xmm4,0x8(%rdx,%r9,4)
+  DB  102,66,15,214,4,138                 ; movq          %xmm0,(%rdx,%r9,4)
+  DB  235,191                             ; jmp           4b6 <_sk_store_8888_sse2_8bit+0x2e>
+  DB  102,15,112,225,78                   ; pshufd        $0x4e,%xmm1,%xmm4
+  DB  102,66,15,126,100,138,24            ; movd          %xmm4,0x18(%rdx,%r9,4)
+  DB  102,15,112,225,229                  ; pshufd        $0xe5,%xmm1,%xmm4
+  DB  102,66,15,126,100,138,20            ; movd          %xmm4,0x14(%rdx,%r9,4)
+  DB  102,66,15,126,76,138,16             ; movd          %xmm1,0x10(%rdx,%r9,4)
+  DB  243,66,15,127,4,138                 ; movdqu        %xmm0,(%rdx,%r9,4)
+  DB  235,152                             ; jmp           4b6 <_sk_store_8888_sse2_8bit+0x2e>
+  DB  102,144                             ; xchg          %ax,%ax
+  DB  187,255,255,255,207                 ; mov           $0xcfffffff,%ebx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,195                             ; inc           %ebx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,246                             ; push          %rsi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  239                                 ; out           %eax,(%dx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,227                             ; jmpq          *%rbx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,215                             ; callq         *%rdi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_load_bgra_sse2_8bit
 _sk_load_bgra_sse2_8bit LABEL PROC
@@ -41973,33 +44191,76 @@ _sk_load_bgra_sse2_8bit LABEL PROC
   DB  72,193,226,2                        ; shl           $0x2,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,50                              ; jne           3d5 <_sk_load_bgra_sse2_8bit+0x53>
-  DB  243,66,15,111,4,130                 ; movdqu        (%rdx,%r8,4),%xmm0
-  DB  102,15,239,210                      ; pxor          %xmm2,%xmm2
-  DB  102,15,111,216                      ; movdqa        %xmm0,%xmm3
-  DB  102,15,104,218                      ; punpckhbw     %xmm2,%xmm3
-  DB  242,15,112,219,198                  ; pshuflw       $0xc6,%xmm3,%xmm3
-  DB  243,15,112,219,198                  ; pshufhw       $0xc6,%xmm3,%xmm3
-  DB  102,15,96,194                       ; punpcklbw     %xmm2,%xmm0
+  DB  117,92                              ; jne           5b9 <_sk_load_bgra_sse2_8bit+0x7d>
+  DB  66,15,16,76,130,16                  ; movups        0x10(%rdx,%r8,4),%xmm1
+  DB  102,66,15,16,4,130                  ; movupd        (%rdx,%r8,4),%xmm0
+  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
+  DB  102,15,40,232                       ; movapd        %xmm0,%xmm5
+  DB  102,15,104,236                      ; punpckhbw     %xmm4,%xmm5
+  DB  242,15,112,237,198                  ; pshuflw       $0xc6,%xmm5,%xmm5
+  DB  243,15,112,237,198                  ; pshufhw       $0xc6,%xmm5,%xmm5
+  DB  102,15,96,196                       ; punpcklbw     %xmm4,%xmm0
   DB  242,15,112,192,198                  ; pshuflw       $0xc6,%xmm0,%xmm0
   DB  243,15,112,192,198                  ; pshufhw       $0xc6,%xmm0,%xmm0
-  DB  102,15,103,195                      ; packuswb      %xmm3,%xmm0
+  DB  102,15,103,197                      ; packuswb      %xmm5,%xmm0
+  DB  102,15,111,233                      ; movdqa        %xmm1,%xmm5
+  DB  102,15,104,236                      ; punpckhbw     %xmm4,%xmm5
+  DB  242,15,112,237,198                  ; pshuflw       $0xc6,%xmm5,%xmm5
+  DB  243,15,112,237,198                  ; pshufhw       $0xc6,%xmm5,%xmm5
+  DB  102,15,96,204                       ; punpcklbw     %xmm4,%xmm1
+  DB  242,15,112,201,198                  ; pshuflw       $0xc6,%xmm1,%xmm1
+  DB  243,15,112,201,198                  ; pshufhw       $0xc6,%xmm1,%xmm1
+  DB  102,15,103,205                      ; packuswb      %xmm5,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,36                              ; je            403 <_sk_load_bgra_sse2_8bit+0x81>
+  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  102,15,239,201                      ; pxor          %xmm1,%xmm1
   DB  102,15,239,192                      ; pxor          %xmm0,%xmm0
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,18                              ; je            3fb <_sk_load_bgra_sse2_8bit+0x79>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,186                             ; jne           3a9 <_sk_load_bgra_sse2_8bit+0x27>
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  119,155                             ; ja            569 <_sk_load_bgra_sse2_8bit+0x2d>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,91,0,0,0                  ; lea           0x5b(%rip),%rcx        # 634 <_sk_load_bgra_sse2_8bit+0xf8>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  243,66,15,16,4,130                  ; movss         (%rdx,%r8,4),%xmm0
+  DB  233,124,255,255,255                 ; jmpq          569 <_sk_load_bgra_sse2_8bit+0x2d>
   DB  102,66,15,110,68,130,8              ; movd          0x8(%rdx,%r8,4),%xmm0
   DB  102,15,112,192,69                   ; pshufd        $0x45,%xmm0,%xmm0
   DB  102,66,15,18,4,130                  ; movlpd        (%rdx,%r8,4),%xmm0
-  DB  235,166                             ; jmp           3a9 <_sk_load_bgra_sse2_8bit+0x27>
-  DB  102,66,15,110,4,130                 ; movd          (%rdx,%r8,4),%xmm0
-  DB  235,158                             ; jmp           3a9 <_sk_load_bgra_sse2_8bit+0x27>
+  DB  233,101,255,255,255                 ; jmpq          569 <_sk_load_bgra_sse2_8bit+0x2d>
+  DB  102,66,15,110,68,130,24             ; movd          0x18(%rdx,%r8,4),%xmm0
+  DB  102,15,112,200,69                   ; pshufd        $0x45,%xmm0,%xmm1
+  DB  243,66,15,16,68,130,20              ; movss         0x14(%rdx,%r8,4),%xmm0
+  DB  15,198,193,0                        ; shufps        $0x0,%xmm1,%xmm0
+  DB  15,198,193,226                      ; shufps        $0xe2,%xmm1,%xmm0
+  DB  15,40,200                           ; movaps        %xmm0,%xmm1
+  DB  243,66,15,16,68,130,16              ; movss         0x10(%rdx,%r8,4),%xmm0
+  DB  243,15,16,200                       ; movss         %xmm0,%xmm1
+  DB  233,49,255,255,255                  ; jmpq          563 <_sk_load_bgra_sse2_8bit+0x27>
+  DB  102,144                             ; xchg          %ax,%ax
+  DB  174                                 ; scas          %es:(%rdi),%al
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,197                             ; inc           %ebp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  185,255,255,255,47                  ; mov           $0x2fffffff,%ecx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  238                                 ; out           %al,(%dx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  220,255                             ; fdivr         %st,%st(7)
+  DB  255                                 ; (bad)
+  DB  255,208                             ; callq         *%rax
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_load_bgra_dst_sse2_8bit
 _sk_load_bgra_dst_sse2_8bit LABEL PROC
@@ -42012,72 +44273,155 @@ _sk_load_bgra_dst_sse2_8bit LABEL PROC
   DB  72,193,226,2                        ; shl           $0x2,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,50                              ; jne           45e <_sk_load_bgra_dst_sse2_8bit+0x53>
-  DB  243,66,15,111,12,130                ; movdqu        (%rdx,%r8,4),%xmm1
-  DB  102,15,239,210                      ; pxor          %xmm2,%xmm2
-  DB  102,15,111,217                      ; movdqa        %xmm1,%xmm3
-  DB  102,15,104,218                      ; punpckhbw     %xmm2,%xmm3
+  DB  117,92                              ; jne           6cd <_sk_load_bgra_dst_sse2_8bit+0x7d>
+  DB  66,15,16,92,130,16                  ; movups        0x10(%rdx,%r8,4),%xmm3
+  DB  102,66,15,16,20,130                 ; movupd        (%rdx,%r8,4),%xmm2
+  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
+  DB  102,15,40,234                       ; movapd        %xmm2,%xmm5
+  DB  102,15,104,236                      ; punpckhbw     %xmm4,%xmm5
+  DB  242,15,112,237,198                  ; pshuflw       $0xc6,%xmm5,%xmm5
+  DB  243,15,112,237,198                  ; pshufhw       $0xc6,%xmm5,%xmm5
+  DB  102,15,96,212                       ; punpcklbw     %xmm4,%xmm2
+  DB  242,15,112,210,198                  ; pshuflw       $0xc6,%xmm2,%xmm2
+  DB  243,15,112,210,198                  ; pshufhw       $0xc6,%xmm2,%xmm2
+  DB  102,15,103,213                      ; packuswb      %xmm5,%xmm2
+  DB  102,15,111,235                      ; movdqa        %xmm3,%xmm5
+  DB  102,15,104,236                      ; punpckhbw     %xmm4,%xmm5
+  DB  242,15,112,237,198                  ; pshuflw       $0xc6,%xmm5,%xmm5
+  DB  243,15,112,237,198                  ; pshufhw       $0xc6,%xmm5,%xmm5
+  DB  102,15,96,220                       ; punpcklbw     %xmm4,%xmm3
   DB  242,15,112,219,198                  ; pshuflw       $0xc6,%xmm3,%xmm3
   DB  243,15,112,219,198                  ; pshufhw       $0xc6,%xmm3,%xmm3
-  DB  102,15,96,202                       ; punpcklbw     %xmm2,%xmm1
-  DB  242,15,112,201,198                  ; pshuflw       $0xc6,%xmm1,%xmm1
-  DB  243,15,112,201,198                  ; pshufhw       $0xc6,%xmm1,%xmm1
-  DB  102,15,103,203                      ; packuswb      %xmm3,%xmm1
+  DB  102,15,103,221                      ; packuswb      %xmm5,%xmm3
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,36                              ; je            48c <_sk_load_bgra_dst_sse2_8bit+0x81>
-  DB  102,15,239,201                      ; pxor          %xmm1,%xmm1
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,18                              ; je            484 <_sk_load_bgra_dst_sse2_8bit+0x79>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,186                             ; jne           432 <_sk_load_bgra_dst_sse2_8bit+0x27>
-  DB  102,66,15,110,76,130,8              ; movd          0x8(%rdx,%r8,4),%xmm1
-  DB  102,15,112,201,69                   ; pshufd        $0x45,%xmm1,%xmm1
-  DB  102,66,15,18,12,130                 ; movlpd        (%rdx,%r8,4),%xmm1
-  DB  235,166                             ; jmp           432 <_sk_load_bgra_dst_sse2_8bit+0x27>
-  DB  102,66,15,110,12,130                ; movd          (%rdx,%r8,4),%xmm1
-  DB  235,158                             ; jmp           432 <_sk_load_bgra_dst_sse2_8bit+0x27>
+  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
+  DB  102,15,239,210                      ; pxor          %xmm2,%xmm2
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  119,155                             ; ja            67d <_sk_load_bgra_dst_sse2_8bit+0x2d>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,91,0,0,0                  ; lea           0x5b(%rip),%rcx        # 748 <_sk_load_bgra_dst_sse2_8bit+0xf8>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  243,66,15,16,20,130                 ; movss         (%rdx,%r8,4),%xmm2
+  DB  233,124,255,255,255                 ; jmpq          67d <_sk_load_bgra_dst_sse2_8bit+0x2d>
+  DB  102,66,15,110,84,130,8              ; movd          0x8(%rdx,%r8,4),%xmm2
+  DB  102,15,112,210,69                   ; pshufd        $0x45,%xmm2,%xmm2
+  DB  102,66,15,18,20,130                 ; movlpd        (%rdx,%r8,4),%xmm2
+  DB  233,101,255,255,255                 ; jmpq          67d <_sk_load_bgra_dst_sse2_8bit+0x2d>
+  DB  102,66,15,110,84,130,24             ; movd          0x18(%rdx,%r8,4),%xmm2
+  DB  102,15,112,218,69                   ; pshufd        $0x45,%xmm2,%xmm3
+  DB  243,66,15,16,84,130,20              ; movss         0x14(%rdx,%r8,4),%xmm2
+  DB  15,198,211,0                        ; shufps        $0x0,%xmm3,%xmm2
+  DB  15,198,211,226                      ; shufps        $0xe2,%xmm3,%xmm2
+  DB  15,40,218                           ; movaps        %xmm2,%xmm3
+  DB  243,66,15,16,84,130,16              ; movss         0x10(%rdx,%r8,4),%xmm2
+  DB  243,15,16,218                       ; movss         %xmm2,%xmm3
+  DB  233,49,255,255,255                  ; jmpq          677 <_sk_load_bgra_dst_sse2_8bit+0x27>
+  DB  102,144                             ; xchg          %ax,%ax
+  DB  174                                 ; scas          %es:(%rdi),%al
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,197                             ; inc           %ebp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  185,255,255,255,47                  ; mov           $0x2fffffff,%ecx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  238                                 ; out           %al,(%dx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  220,255                             ; fdivr         %st,%st(7)
+  DB  255                                 ; (bad)
+  DB  255,208                             ; callq         *%rax
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_store_bgra_sse2_8bit
 _sk_store_bgra_sse2_8bit LABEL PROC
-  DB  76,99,7                             ; movslq        (%rdi),%r8
-  DB  76,139,79,16                        ; mov           0x10(%rdi),%r9
+  DB  76,99,15                            ; movslq        (%rdi),%r9
+  DB  76,139,71,16                        ; mov           0x10(%rdi),%r8
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  72,99,72,8                          ; movslq        0x8(%rax),%rcx
   DB  72,99,87,8                          ; movslq        0x8(%rdi),%rdx
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,193,226,2                        ; shl           $0x2,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
-  DB  102,15,239,210                      ; pxor          %xmm2,%xmm2
-  DB  102,15,111,216                      ; movdqa        %xmm0,%xmm3
-  DB  102,15,104,218                      ; punpckhbw     %xmm2,%xmm3
-  DB  242,15,112,219,198                  ; pshuflw       $0xc6,%xmm3,%xmm3
-  DB  243,15,112,219,198                  ; pshufhw       $0xc6,%xmm3,%xmm3
-  DB  102,15,111,224                      ; movdqa        %xmm0,%xmm4
-  DB  102,15,96,226                       ; punpcklbw     %xmm2,%xmm4
-  DB  242,15,112,212,198                  ; pshuflw       $0xc6,%xmm4,%xmm2
-  DB  243,15,112,210,198                  ; pshufhw       $0xc6,%xmm2,%xmm2
-  DB  102,15,103,211                      ; packuswb      %xmm3,%xmm2
-  DB  77,133,201                          ; test          %r9,%r9
-  DB  117,10                              ; jne           4eb <_sk_store_bgra_sse2_8bit+0x57>
-  DB  243,66,15,127,20,130                ; movdqu        %xmm2,(%rdx,%r8,4)
+  DB  102,15,239,237                      ; pxor          %xmm5,%xmm5
+  DB  102,15,111,225                      ; movdqa        %xmm1,%xmm4
+  DB  102,15,104,229                      ; punpckhbw     %xmm5,%xmm4
+  DB  242,15,112,228,198                  ; pshuflw       $0xc6,%xmm4,%xmm4
+  DB  243,15,112,244,198                  ; pshufhw       $0xc6,%xmm4,%xmm6
+  DB  102,15,111,225                      ; movdqa        %xmm1,%xmm4
+  DB  102,15,96,229                       ; punpcklbw     %xmm5,%xmm4
+  DB  242,15,112,228,198                  ; pshuflw       $0xc6,%xmm4,%xmm4
+  DB  243,15,112,228,198                  ; pshufhw       $0xc6,%xmm4,%xmm4
+  DB  102,15,103,230                      ; packuswb      %xmm6,%xmm4
+  DB  102,15,111,240                      ; movdqa        %xmm0,%xmm6
+  DB  102,15,104,245                      ; punpckhbw     %xmm5,%xmm6
+  DB  242,15,112,246,198                  ; pshuflw       $0xc6,%xmm6,%xmm6
+  DB  243,15,112,246,198                  ; pshufhw       $0xc6,%xmm6,%xmm6
+  DB  102,15,111,248                      ; movdqa        %xmm0,%xmm7
+  DB  102,15,96,253                       ; punpcklbw     %xmm5,%xmm7
+  DB  242,15,112,239,198                  ; pshuflw       $0xc6,%xmm7,%xmm5
+  DB  243,15,112,237,198                  ; pshufhw       $0xc6,%xmm5,%xmm5
+  DB  102,15,103,238                      ; packuswb      %xmm6,%xmm5
+  DB  77,133,192                          ; test          %r8,%r8
+  DB  117,17                              ; jne           7ea <_sk_store_bgra_sse2_8bit+0x86>
+  DB  243,66,15,127,44,138                ; movdqu        %xmm5,(%rdx,%r9,4)
+  DB  243,66,15,127,100,138,16            ; movdqu        %xmm4,0x10(%rdx,%r9,4)
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,32                              ; je            515 <_sk_store_bgra_sse2_8bit+0x81>
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,18                              ; je            50d <_sk_store_bgra_sse2_8bit+0x79>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,230                             ; jne           4e7 <_sk_store_bgra_sse2_8bit+0x53>
-  DB  102,15,112,218,78                   ; pshufd        $0x4e,%xmm2,%xmm3
-  DB  102,66,15,126,92,130,8              ; movd          %xmm3,0x8(%rdx,%r8,4)
-  DB  102,66,15,214,20,130                ; movq          %xmm2,(%rdx,%r8,4)
-  DB  235,210                             ; jmp           4e7 <_sk_store_bgra_sse2_8bit+0x53>
-  DB  102,66,15,126,20,130                ; movd          %xmm2,(%rdx,%r8,4)
-  DB  235,202                             ; jmp           4e7 <_sk_store_bgra_sse2_8bit+0x53>
+  DB  65,128,224,7                        ; and           $0x7,%r8b
+  DB  65,254,200                          ; dec           %r8b
+  DB  65,128,248,6                        ; cmp           $0x6,%r8b
+  DB  119,239                             ; ja            7e6 <_sk_store_bgra_sse2_8bit+0x82>
+  DB  65,15,182,192                       ; movzbl        %r8b,%eax
+  DB  72,141,13,78,0,0,0                  ; lea           0x4e(%rip),%rcx        # 850 <_sk_store_bgra_sse2_8bit+0xec>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  102,66,15,126,44,138                ; movd          %xmm5,(%rdx,%r9,4)
+  DB  235,211                             ; jmp           7e6 <_sk_store_bgra_sse2_8bit+0x82>
+  DB  102,15,112,229,78                   ; pshufd        $0x4e,%xmm5,%xmm4
+  DB  102,66,15,126,100,138,8             ; movd          %xmm4,0x8(%rdx,%r9,4)
+  DB  102,66,15,214,44,138                ; movq          %xmm5,(%rdx,%r9,4)
+  DB  235,191                             ; jmp           7e6 <_sk_store_bgra_sse2_8bit+0x82>
+  DB  102,15,112,244,78                   ; pshufd        $0x4e,%xmm4,%xmm6
+  DB  102,66,15,126,116,138,24            ; movd          %xmm6,0x18(%rdx,%r9,4)
+  DB  102,15,112,244,229                  ; pshufd        $0xe5,%xmm4,%xmm6
+  DB  102,66,15,126,116,138,20            ; movd          %xmm6,0x14(%rdx,%r9,4)
+  DB  102,66,15,126,100,138,16            ; movd          %xmm4,0x10(%rdx,%r9,4)
+  DB  243,66,15,127,44,138                ; movdqu        %xmm5,(%rdx,%r9,4)
+  DB  235,152                             ; jmp           7e6 <_sk_store_bgra_sse2_8bit+0x82>
+  DB  102,144                             ; xchg          %ax,%ax
+  DB  187,255,255,255,207                 ; mov           $0xcfffffff,%ebx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,195                             ; inc           %ebx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,246                             ; push          %rsi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  239                                 ; out           %eax,(%dx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,227                             ; jmpq          *%rbx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,215                             ; callq         *%rdi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_load_a8_sse2_8bit
 _sk_load_a8_sse2_8bit LABEL PROC
@@ -42089,33 +44433,70 @@ _sk_load_a8_sse2_8bit LABEL PROC
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,23                              ; jne           551 <_sk_load_a8_sse2_8bit+0x34>
-  DB  102,66,15,110,4,2                   ; movd          (%rdx,%r8,1),%xmm0
+  DB  117,48                              ; jne           8b9 <_sk_load_a8_sse2_8bit+0x4d>
+  DB  243,66,15,126,4,2                   ; movq          (%rdx,%r8,1),%xmm0
   DB  102,15,96,192                       ; punpcklbw     %xmm0,%xmm0
-  DB  102,15,97,192                       ; punpcklwd     %xmm0,%xmm0
+  DB  102,15,84,5,37,27,0,0               ; andpd         0x1b25(%rip),%xmm0        # 23c0 <_sk_xor__sse2_8bit+0x1dd>
+  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
+  DB  102,15,40,200                       ; movapd        %xmm0,%xmm1
+  DB  102,15,105,204                      ; punpckhwd     %xmm4,%xmm1
+  DB  102,15,97,196                       ; punpcklwd     %xmm4,%xmm0
   DB  102,15,114,240,24                   ; pslld         $0x18,%xmm0
+  DB  102,15,114,241,24                   ; pslld         $0x18,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,54                              ; je            591 <_sk_load_a8_sse2_8bit+0x74>
+  DB  65,128,225,7                        ; and           $0x7,%r9b
   DB  102,15,239,192                      ; pxor          %xmm0,%xmm0
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,21                              ; je            57a <_sk_load_a8_sse2_8bit+0x5d>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,221                             ; jne           548 <_sk_load_a8_sse2_8bit+0x2b>
-  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
-  DB  102,15,110,192                      ; movd          %eax,%xmm0
-  DB  102,15,112,192,69                   ; pshufd        $0x45,%xmm0,%xmm0
-  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
-  DB  102,15,110,208                      ; movd          %eax,%xmm2
-  DB  102,15,96,208                       ; punpcklbw     %xmm0,%xmm2
-  DB  102,15,97,208                       ; punpcklwd     %xmm0,%xmm2
-  DB  242,15,16,194                       ; movsd         %xmm2,%xmm0
-  DB  235,183                             ; jmp           548 <_sk_load_a8_sse2_8bit+0x2b>
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  119,201                             ; ja            893 <_sk_load_a8_sse2_8bit+0x27>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,111,0,0,0                 ; lea           0x6f(%rip),%rcx        # 944 <_sk_load_a8_sse2_8bit+0xd8>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
   DB  66,15,182,4,2                       ; movzbl        (%rdx,%r8,1),%eax
   DB  102,15,110,192                      ; movd          %eax,%xmm0
-  DB  235,172                             ; jmp           548 <_sk_load_a8_sse2_8bit+0x2b>
+  DB  235,170                             ; jmp           893 <_sk_load_a8_sse2_8bit+0x27>
+  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
+  DB  102,15,239,192                      ; pxor          %xmm0,%xmm0
+  DB  102,15,196,192,2                    ; pinsrw        $0x2,%eax,%xmm0
+  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
+  DB  102,15,110,200                      ; movd          %eax,%xmm1
+  DB  102,15,96,200                       ; punpcklbw     %xmm0,%xmm1
+  DB  243,15,16,193                       ; movss         %xmm1,%xmm0
+  DB  235,136                             ; jmp           893 <_sk_load_a8_sse2_8bit+0x27>
+  DB  66,15,182,68,2,6                    ; movzbl        0x6(%rdx,%r8,1),%eax
+  DB  102,15,239,192                      ; pxor          %xmm0,%xmm0
+  DB  102,15,196,192,6                    ; pinsrw        $0x6,%eax,%xmm0
+  DB  66,15,182,68,2,5                    ; movzbl        0x5(%rdx,%r8,1),%eax
+  DB  102,15,196,192,5                    ; pinsrw        $0x5,%eax,%xmm0
+  DB  66,15,182,68,2,4                    ; movzbl        0x4(%rdx,%r8,1),%eax
+  DB  102,15,196,192,4                    ; pinsrw        $0x4,%eax,%xmm0
+  DB  102,66,15,110,12,2                  ; movd          (%rdx,%r8,1),%xmm1
+  DB  102,15,96,200                       ; punpcklbw     %xmm0,%xmm1
+  DB  242,15,16,193                       ; movsd         %xmm1,%xmm0
+  DB  233,80,255,255,255                  ; jmpq          893 <_sk_load_a8_sse2_8bit+0x27>
+  DB  144                                 ; nop
+  DB  154                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,180,255,255,255,165,255         ; pushq         -0x5a0001(%rdi,%rdi,8)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  236                                 ; in            (%dx),%al
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,225                             ; jmpq          *%rcx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,214                             ; callq         *%rsi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,199                             ; inc           %edi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_load_a8_dst_sse2_8bit
 _sk_load_a8_dst_sse2_8bit LABEL PROC
@@ -42127,37 +44508,74 @@ _sk_load_a8_dst_sse2_8bit LABEL PROC
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,23                              ; jne           5d0 <_sk_load_a8_dst_sse2_8bit+0x34>
-  DB  102,66,15,110,12,2                  ; movd          (%rdx,%r8,1),%xmm1
-  DB  102,15,96,200                       ; punpcklbw     %xmm0,%xmm1
-  DB  102,15,97,200                       ; punpcklwd     %xmm0,%xmm1
-  DB  102,15,114,241,24                   ; pslld         $0x18,%xmm1
+  DB  117,48                              ; jne           9ad <_sk_load_a8_dst_sse2_8bit+0x4d>
+  DB  243,66,15,126,20,2                  ; movq          (%rdx,%r8,1),%xmm2
+  DB  102,15,96,208                       ; punpcklbw     %xmm0,%xmm2
+  DB  102,15,84,21,65,26,0,0              ; andpd         0x1a41(%rip),%xmm2        # 23d0 <_sk_xor__sse2_8bit+0x1ed>
+  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
+  DB  102,15,40,218                       ; movapd        %xmm2,%xmm3
+  DB  102,15,105,220                      ; punpckhwd     %xmm4,%xmm3
+  DB  102,15,97,212                       ; punpcklwd     %xmm4,%xmm2
+  DB  102,15,114,242,24                   ; pslld         $0x18,%xmm2
+  DB  102,15,114,243,24                   ; pslld         $0x18,%xmm3
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,54                              ; je            610 <_sk_load_a8_dst_sse2_8bit+0x74>
-  DB  102,15,239,201                      ; pxor          %xmm1,%xmm1
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,21                              ; je            5f9 <_sk_load_a8_dst_sse2_8bit+0x5d>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,221                             ; jne           5c7 <_sk_load_a8_dst_sse2_8bit+0x2b>
-  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
-  DB  102,15,110,200                      ; movd          %eax,%xmm1
-  DB  102,15,112,201,69                   ; pshufd        $0x45,%xmm1,%xmm1
-  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
-  DB  102,15,110,208                      ; movd          %eax,%xmm2
-  DB  102,15,96,208                       ; punpcklbw     %xmm0,%xmm2
-  DB  102,15,97,208                       ; punpcklwd     %xmm0,%xmm2
-  DB  242,15,16,202                       ; movsd         %xmm2,%xmm1
-  DB  235,183                             ; jmp           5c7 <_sk_load_a8_dst_sse2_8bit+0x2b>
+  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  102,15,239,210                      ; pxor          %xmm2,%xmm2
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  119,201                             ; ja            987 <_sk_load_a8_dst_sse2_8bit+0x27>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,111,0,0,0                 ; lea           0x6f(%rip),%rcx        # a38 <_sk_load_a8_dst_sse2_8bit+0xd8>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
   DB  66,15,182,4,2                       ; movzbl        (%rdx,%r8,1),%eax
-  DB  102,15,110,200                      ; movd          %eax,%xmm1
-  DB  235,172                             ; jmp           5c7 <_sk_load_a8_dst_sse2_8bit+0x2b>
+  DB  102,15,110,208                      ; movd          %eax,%xmm2
+  DB  235,170                             ; jmp           987 <_sk_load_a8_dst_sse2_8bit+0x27>
+  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
+  DB  102,15,239,210                      ; pxor          %xmm2,%xmm2
+  DB  102,15,196,208,2                    ; pinsrw        $0x2,%eax,%xmm2
+  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
+  DB  102,15,110,216                      ; movd          %eax,%xmm3
+  DB  102,15,96,216                       ; punpcklbw     %xmm0,%xmm3
+  DB  243,15,16,211                       ; movss         %xmm3,%xmm2
+  DB  235,136                             ; jmp           987 <_sk_load_a8_dst_sse2_8bit+0x27>
+  DB  66,15,182,68,2,6                    ; movzbl        0x6(%rdx,%r8,1),%eax
+  DB  102,15,239,210                      ; pxor          %xmm2,%xmm2
+  DB  102,15,196,208,6                    ; pinsrw        $0x6,%eax,%xmm2
+  DB  66,15,182,68,2,5                    ; movzbl        0x5(%rdx,%r8,1),%eax
+  DB  102,15,196,208,5                    ; pinsrw        $0x5,%eax,%xmm2
+  DB  66,15,182,68,2,4                    ; movzbl        0x4(%rdx,%r8,1),%eax
+  DB  102,15,196,208,4                    ; pinsrw        $0x4,%eax,%xmm2
+  DB  102,66,15,110,28,2                  ; movd          (%rdx,%r8,1),%xmm3
+  DB  102,15,96,216                       ; punpcklbw     %xmm0,%xmm3
+  DB  242,15,16,211                       ; movsd         %xmm3,%xmm2
+  DB  233,80,255,255,255                  ; jmpq          987 <_sk_load_a8_dst_sse2_8bit+0x27>
+  DB  144                                 ; nop
+  DB  154                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,180,255,255,255,165,255         ; pushq         -0x5a0001(%rdi,%rdi,8)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  236                                 ; in            (%dx),%al
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,225                             ; jmpq          *%rcx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,214                             ; callq         *%rsi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,199                             ; inc           %edi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_store_a8_sse2_8bit
 _sk_store_a8_sse2_8bit LABEL PROC
-  DB  72,131,236,40                       ; sub           $0x28,%rsp
+  DB  72,131,236,88                       ; sub           $0x58,%rsp
   DB  76,99,7                             ; movslq        (%rdi),%r8
   DB  76,139,79,16                        ; mov           0x10(%rdi),%r9
   DB  72,173                              ; lods          %ds:(%rsi),%rax
@@ -42165,37 +44583,77 @@ _sk_store_a8_sse2_8bit LABEL PROC
   DB  72,99,87,8                          ; movslq        0x8(%rdi),%rdx
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
-  DB  102,15,111,208                      ; movdqa        %xmm0,%xmm2
-  DB  102,15,114,210,24                   ; psrld         $0x18,%xmm2
+  DB  102,15,111,224                      ; movdqa        %xmm0,%xmm4
+  DB  102,15,114,212,24                   ; psrld         $0x18,%xmm4
+  DB  102,15,111,233                      ; movdqa        %xmm1,%xmm5
+  DB  102,15,114,213,24                   ; psrld         $0x18,%xmm5
+  DB  102,15,114,245,16                   ; pslld         $0x10,%xmm5
+  DB  102,15,114,229,16                   ; psrad         $0x10,%xmm5
+  DB  102,15,114,244,16                   ; pslld         $0x10,%xmm4
+  DB  102,15,114,228,16                   ; psrad         $0x10,%xmm4
+  DB  102,15,107,229                      ; packssdw      %xmm5,%xmm4
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,30                              ; jne           663 <_sk_store_a8_sse2_8bit+0x48>
-  DB  102,15,219,21,99,12,0,0             ; pand          0xc63(%rip),%xmm2        # 12b0 <_sk_xor__sse2_8bit+0xf2>
-  DB  102,15,103,210                      ; packuswb      %xmm2,%xmm2
-  DB  102,15,103,210                      ; packuswb      %xmm2,%xmm2
-  DB  102,66,15,126,20,2                  ; movd          %xmm2,(%rdx,%r8,1)
+  DB  117,26                              ; jne           ab9 <_sk_store_a8_sse2_8bit+0x65>
+  DB  102,15,219,37,57,25,0,0             ; pand          0x1939(%rip),%xmm4        # 23e0 <_sk_xor__sse2_8bit+0x1fd>
+  DB  102,15,103,228                      ; packuswb      %xmm4,%xmm4
+  DB  102,66,15,214,36,2                  ; movq          %xmm4,(%rdx,%r8,1)
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  72,131,196,40                       ; add           $0x28,%rsp
+  DB  72,131,196,88                       ; add           $0x58,%rsp
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,54                              ; je            6a3 <_sk_store_a8_sse2_8bit+0x88>
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,21                              ; je            688 <_sk_store_a8_sse2_8bit+0x6d>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,226                             ; jne           65b <_sk_store_a8_sse2_8bit+0x40>
-  DB  102,15,127,84,36,16                 ; movdqa        %xmm2,0x10(%rsp)
-  DB  138,68,36,24                        ; mov           0x18(%rsp),%al
-  DB  66,136,68,2,2                       ; mov           %al,0x2(%rdx,%r8,1)
-  DB  102,15,219,21,32,12,0,0             ; pand          0xc20(%rip),%xmm2        # 12b0 <_sk_xor__sse2_8bit+0xf2>
-  DB  102,15,103,210                      ; packuswb      %xmm2,%xmm2
-  DB  102,15,103,210                      ; packuswb      %xmm2,%xmm2
-  DB  102,15,126,208                      ; movd          %xmm2,%eax
-  DB  102,66,137,4,2                      ; mov           %ax,(%rdx,%r8,1)
-  DB  235,184                             ; jmp           65b <_sk_store_a8_sse2_8bit+0x40>
-  DB  102,15,127,20,36                    ; movdqa        %xmm2,(%rsp)
+  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  119,235                             ; ja            ab1 <_sk_store_a8_sse2_8bit+0x5d>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,131,0,0,0                 ; lea           0x83(%rip),%rcx        # b54 <_sk_store_a8_sse2_8bit+0x100>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  102,15,127,36,36                    ; movdqa        %xmm4,(%rsp)
   DB  138,4,36                            ; mov           (%rsp),%al
   DB  66,136,4,2                          ; mov           %al,(%rdx,%r8,1)
-  DB  235,170                             ; jmp           65b <_sk_store_a8_sse2_8bit+0x40>
+  DB  235,201                             ; jmp           ab1 <_sk_store_a8_sse2_8bit+0x5d>
+  DB  102,15,127,100,36,16                ; movdqa        %xmm4,0x10(%rsp)
+  DB  138,68,36,20                        ; mov           0x14(%rsp),%al
+  DB  66,136,68,2,2                       ; mov           %al,0x2(%rdx,%r8,1)
+  DB  102,15,219,37,225,24,0,0            ; pand          0x18e1(%rip),%xmm4        # 23e0 <_sk_xor__sse2_8bit+0x1fd>
+  DB  102,15,103,228                      ; packuswb      %xmm4,%xmm4
+  DB  102,15,126,224                      ; movd          %xmm4,%eax
+  DB  102,66,137,4,2                      ; mov           %ax,(%rdx,%r8,1)
+  DB  235,163                             ; jmp           ab1 <_sk_store_a8_sse2_8bit+0x5d>
+  DB  102,15,127,100,36,64                ; movdqa        %xmm4,0x40(%rsp)
+  DB  138,68,36,76                        ; mov           0x4c(%rsp),%al
+  DB  66,136,68,2,6                       ; mov           %al,0x6(%rdx,%r8,1)
+  DB  102,15,127,100,36,48                ; movdqa        %xmm4,0x30(%rsp)
+  DB  138,68,36,58                        ; mov           0x3a(%rsp),%al
+  DB  66,136,68,2,5                       ; mov           %al,0x5(%rdx,%r8,1)
+  DB  102,15,127,100,36,32                ; movdqa        %xmm4,0x20(%rsp)
+  DB  138,68,36,40                        ; mov           0x28(%rsp),%al
+  DB  66,136,68,2,4                       ; mov           %al,0x4(%rdx,%r8,1)
+  DB  102,15,219,37,157,24,0,0            ; pand          0x189d(%rip),%xmm4        # 23e0 <_sk_xor__sse2_8bit+0x1fd>
+  DB  102,15,103,228                      ; packuswb      %xmm4,%xmm4
+  DB  102,66,15,126,36,2                  ; movd          %xmm4,(%rdx,%r8,1)
+  DB  233,95,255,255,255                  ; jmpq          ab1 <_sk_store_a8_sse2_8bit+0x5d>
+  DB  102,144                             ; xchg          %ax,%ax
+  DB  134,255                             ; xchg          %bh,%bh
+  DB  255                                 ; (bad)
+  DB  255,163,255,255,255,148             ; jmpq          *-0x6b000001(%rbx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,231                             ; jmpq          *%rdi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  216,255                             ; fdivr         %st(7),%st
+  DB  255                                 ; (bad)
+  DB  255,201                             ; dec           %ecx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  186                                 ; .byte         0xba
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_load_g8_sse2_8bit
 _sk_load_g8_sse2_8bit LABEL PROC
@@ -42207,41 +44665,85 @@ _sk_load_g8_sse2_8bit LABEL PROC
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,69                              ; jne           713 <_sk_load_g8_sse2_8bit+0x62>
-  DB  102,66,15,110,4,2                   ; movd          (%rdx,%r8,1),%xmm0
+  DB  117,116                             ; jne           c01 <_sk_load_g8_sse2_8bit+0x91>
+  DB  243,66,15,126,4,2                   ; movq          (%rdx,%r8,1),%xmm0
   DB  102,15,96,192                       ; punpcklbw     %xmm0,%xmm0
-  DB  102,15,97,192                       ; punpcklwd     %xmm0,%xmm0
-  DB  102,15,219,5,220,11,0,0             ; pand          0xbdc(%rip),%xmm0        # 12c0 <_sk_xor__sse2_8bit+0x102>
-  DB  102,15,111,21,228,11,0,0            ; movdqa        0xbe4(%rip),%xmm2        # 12d0 <_sk_xor__sse2_8bit+0x112>
-  DB  102,15,112,216,245                  ; pshufd        $0xf5,%xmm0,%xmm3
-  DB  102,15,244,194                      ; pmuludq       %xmm2,%xmm0
-  DB  102,15,112,192,232                  ; pshufd        $0xe8,%xmm0,%xmm0
-  DB  102,15,244,218                      ; pmuludq       %xmm2,%xmm3
-  DB  102,15,112,211,232                  ; pshufd        $0xe8,%xmm3,%xmm2
-  DB  102,15,98,194                       ; punpckldq     %xmm2,%xmm0
-  DB  102,15,235,5,209,11,0,0             ; por           0xbd1(%rip),%xmm0        # 12e0 <_sk_xor__sse2_8bit+0x122>
+  DB  102,15,84,5,81,24,0,0               ; andpd         0x1851(%rip),%xmm0        # 23f0 <_sk_xor__sse2_8bit+0x20d>
+  DB  102,15,239,201                      ; pxor          %xmm1,%xmm1
+  DB  102,15,40,224                       ; movapd        %xmm0,%xmm4
+  DB  102,15,97,225                       ; punpcklwd     %xmm1,%xmm4
+  DB  102,15,105,193                      ; punpckhwd     %xmm1,%xmm0
+  DB  102,15,111,45,73,24,0,0             ; movdqa        0x1849(%rip),%xmm5        # 2400 <_sk_xor__sse2_8bit+0x21d>
+  DB  102,15,112,240,245                  ; pshufd        $0xf5,%xmm0,%xmm6
+  DB  102,15,244,197                      ; pmuludq       %xmm5,%xmm0
+  DB  102,15,112,200,232                  ; pshufd        $0xe8,%xmm0,%xmm1
+  DB  102,15,244,245                      ; pmuludq       %xmm5,%xmm6
+  DB  102,15,112,198,232                  ; pshufd        $0xe8,%xmm6,%xmm0
+  DB  102,15,98,200                       ; punpckldq     %xmm0,%xmm1
+  DB  102,15,112,244,245                  ; pshufd        $0xf5,%xmm4,%xmm6
+  DB  102,15,244,229                      ; pmuludq       %xmm5,%xmm4
+  DB  102,15,112,196,232                  ; pshufd        $0xe8,%xmm4,%xmm0
+  DB  102,15,244,245                      ; pmuludq       %xmm5,%xmm6
+  DB  102,15,112,230,232                  ; pshufd        $0xe8,%xmm6,%xmm4
+  DB  102,15,98,196                       ; punpckldq     %xmm4,%xmm0
+  DB  102,15,111,37,27,24,0,0             ; movdqa        0x181b(%rip),%xmm4        # 2410 <_sk_xor__sse2_8bit+0x22d>
+  DB  102,15,235,196                      ; por           %xmm4,%xmm0
+  DB  102,15,235,204                      ; por           %xmm4,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,54                              ; je            753 <_sk_load_g8_sse2_8bit+0xa2>
+  DB  65,128,225,7                        ; and           $0x7,%r9b
   DB  102,15,239,192                      ; pxor          %xmm0,%xmm0
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,21                              ; je            73c <_sk_load_g8_sse2_8bit+0x8b>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,175                             ; jne           6dc <_sk_load_g8_sse2_8bit+0x2b>
-  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
-  DB  102,15,110,192                      ; movd          %eax,%xmm0
-  DB  102,15,112,192,69                   ; pshufd        $0x45,%xmm0,%xmm0
-  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
-  DB  102,15,110,208                      ; movd          %eax,%xmm2
-  DB  102,15,96,208                       ; punpcklbw     %xmm0,%xmm2
-  DB  102,15,97,208                       ; punpcklwd     %xmm0,%xmm2
-  DB  242,15,16,194                       ; movsd         %xmm2,%xmm0
-  DB  235,137                             ; jmp           6dc <_sk_load_g8_sse2_8bit+0x2b>
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  119,133                             ; ja            b97 <_sk_load_g8_sse2_8bit+0x27>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,119,0,0,0                 ; lea           0x77(%rip),%rcx        # c94 <_sk_load_g8_sse2_8bit+0x124>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
   DB  66,15,182,4,2                       ; movzbl        (%rdx,%r8,1),%eax
   DB  102,15,110,192                      ; movd          %eax,%xmm0
-  DB  233,123,255,255,255                 ; jmpq          6dc <_sk_load_g8_sse2_8bit+0x2b>
+  DB  233,99,255,255,255                  ; jmpq          b97 <_sk_load_g8_sse2_8bit+0x27>
+  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
+  DB  102,15,239,192                      ; pxor          %xmm0,%xmm0
+  DB  102,15,196,192,2                    ; pinsrw        $0x2,%eax,%xmm0
+  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
+  DB  102,15,110,200                      ; movd          %eax,%xmm1
+  DB  102,15,96,200                       ; punpcklbw     %xmm0,%xmm1
+  DB  243,15,16,193                       ; movss         %xmm1,%xmm0
+  DB  233,62,255,255,255                  ; jmpq          b97 <_sk_load_g8_sse2_8bit+0x27>
+  DB  66,15,182,68,2,6                    ; movzbl        0x6(%rdx,%r8,1),%eax
+  DB  102,15,239,192                      ; pxor          %xmm0,%xmm0
+  DB  102,15,196,192,6                    ; pinsrw        $0x6,%eax,%xmm0
+  DB  66,15,182,68,2,5                    ; movzbl        0x5(%rdx,%r8,1),%eax
+  DB  102,15,196,192,5                    ; pinsrw        $0x5,%eax,%xmm0
+  DB  66,15,182,68,2,4                    ; movzbl        0x4(%rdx,%r8,1),%eax
+  DB  102,15,196,192,4                    ; pinsrw        $0x4,%eax,%xmm0
+  DB  102,66,15,110,12,2                  ; movd          (%rdx,%r8,1),%xmm1
+  DB  102,15,96,200                       ; punpcklbw     %xmm0,%xmm1
+  DB  242,15,16,193                       ; movsd         %xmm1,%xmm0
+  DB  233,6,255,255,255                   ; jmpq          b97 <_sk_load_g8_sse2_8bit+0x27>
+  DB  15,31,0                             ; nopl          (%rax)
+  DB  146                                 ; xchg          %eax,%edx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,175,255,255,255,160             ; ljmp          *-0x5f000001(%rdi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  234                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  223,255                             ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,212                             ; callq         *%rsp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,197                             ; inc           %ebp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_load_g8_dst_sse2_8bit
 _sk_load_g8_dst_sse2_8bit LABEL PROC
@@ -42253,137 +44755,271 @@ _sk_load_g8_dst_sse2_8bit LABEL PROC
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,69                              ; jne           7c3 <_sk_load_g8_dst_sse2_8bit+0x62>
-  DB  102,66,15,110,12,2                  ; movd          (%rdx,%r8,1),%xmm1
-  DB  102,15,96,200                       ; punpcklbw     %xmm0,%xmm1
-  DB  102,15,97,200                       ; punpcklwd     %xmm0,%xmm1
-  DB  102,15,219,13,92,11,0,0             ; pand          0xb5c(%rip),%xmm1        # 12f0 <_sk_xor__sse2_8bit+0x132>
-  DB  102,15,111,21,100,11,0,0            ; movdqa        0xb64(%rip),%xmm2        # 1300 <_sk_xor__sse2_8bit+0x142>
-  DB  102,15,112,217,245                  ; pshufd        $0xf5,%xmm1,%xmm3
-  DB  102,15,244,202                      ; pmuludq       %xmm2,%xmm1
-  DB  102,15,112,201,232                  ; pshufd        $0xe8,%xmm1,%xmm1
-  DB  102,15,244,218                      ; pmuludq       %xmm2,%xmm3
-  DB  102,15,112,211,232                  ; pshufd        $0xe8,%xmm3,%xmm2
-  DB  102,15,98,202                       ; punpckldq     %xmm2,%xmm1
-  DB  102,15,235,13,81,11,0,0             ; por           0xb51(%rip),%xmm1        # 1310 <_sk_xor__sse2_8bit+0x152>
+  DB  117,116                             ; jne           d41 <_sk_load_g8_dst_sse2_8bit+0x91>
+  DB  243,66,15,126,20,2                  ; movq          (%rdx,%r8,1),%xmm2
+  DB  102,15,96,208                       ; punpcklbw     %xmm0,%xmm2
+  DB  102,15,84,21,65,23,0,0              ; andpd         0x1741(%rip),%xmm2        # 2420 <_sk_xor__sse2_8bit+0x23d>
+  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
+  DB  102,15,40,226                       ; movapd        %xmm2,%xmm4
+  DB  102,15,97,227                       ; punpcklwd     %xmm3,%xmm4
+  DB  102,15,105,211                      ; punpckhwd     %xmm3,%xmm2
+  DB  102,15,111,45,57,23,0,0             ; movdqa        0x1739(%rip),%xmm5        # 2430 <_sk_xor__sse2_8bit+0x24d>
+  DB  102,15,112,242,245                  ; pshufd        $0xf5,%xmm2,%xmm6
+  DB  102,15,244,213                      ; pmuludq       %xmm5,%xmm2
+  DB  102,15,112,218,232                  ; pshufd        $0xe8,%xmm2,%xmm3
+  DB  102,15,244,245                      ; pmuludq       %xmm5,%xmm6
+  DB  102,15,112,214,232                  ; pshufd        $0xe8,%xmm6,%xmm2
+  DB  102,15,98,218                       ; punpckldq     %xmm2,%xmm3
+  DB  102,15,112,244,245                  ; pshufd        $0xf5,%xmm4,%xmm6
+  DB  102,15,244,229                      ; pmuludq       %xmm5,%xmm4
+  DB  102,15,112,212,232                  ; pshufd        $0xe8,%xmm4,%xmm2
+  DB  102,15,244,245                      ; pmuludq       %xmm5,%xmm6
+  DB  102,15,112,230,232                  ; pshufd        $0xe8,%xmm6,%xmm4
+  DB  102,15,98,212                       ; punpckldq     %xmm4,%xmm2
+  DB  102,15,111,37,11,23,0,0             ; movdqa        0x170b(%rip),%xmm4        # 2440 <_sk_xor__sse2_8bit+0x25d>
+  DB  102,15,235,212                      ; por           %xmm4,%xmm2
+  DB  102,15,235,220                      ; por           %xmm4,%xmm3
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,54                              ; je            803 <_sk_load_g8_dst_sse2_8bit+0xa2>
-  DB  102,15,239,201                      ; pxor          %xmm1,%xmm1
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,21                              ; je            7ec <_sk_load_g8_dst_sse2_8bit+0x8b>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,175                             ; jne           78c <_sk_load_g8_dst_sse2_8bit+0x2b>
-  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
-  DB  102,15,110,200                      ; movd          %eax,%xmm1
-  DB  102,15,112,201,69                   ; pshufd        $0x45,%xmm1,%xmm1
-  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
-  DB  102,15,110,208                      ; movd          %eax,%xmm2
-  DB  102,15,96,208                       ; punpcklbw     %xmm0,%xmm2
-  DB  102,15,97,208                       ; punpcklwd     %xmm0,%xmm2
-  DB  242,15,16,202                       ; movsd         %xmm2,%xmm1
-  DB  235,137                             ; jmp           78c <_sk_load_g8_dst_sse2_8bit+0x2b>
+  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  102,15,239,210                      ; pxor          %xmm2,%xmm2
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  119,133                             ; ja            cd7 <_sk_load_g8_dst_sse2_8bit+0x27>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,119,0,0,0                 ; lea           0x77(%rip),%rcx        # dd4 <_sk_load_g8_dst_sse2_8bit+0x124>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
   DB  66,15,182,4,2                       ; movzbl        (%rdx,%r8,1),%eax
-  DB  102,15,110,200                      ; movd          %eax,%xmm1
-  DB  233,123,255,255,255                 ; jmpq          78c <_sk_load_g8_dst_sse2_8bit+0x2b>
+  DB  102,15,110,208                      ; movd          %eax,%xmm2
+  DB  233,99,255,255,255                  ; jmpq          cd7 <_sk_load_g8_dst_sse2_8bit+0x27>
+  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
+  DB  102,15,239,210                      ; pxor          %xmm2,%xmm2
+  DB  102,15,196,208,2                    ; pinsrw        $0x2,%eax,%xmm2
+  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
+  DB  102,15,110,216                      ; movd          %eax,%xmm3
+  DB  102,15,96,216                       ; punpcklbw     %xmm0,%xmm3
+  DB  243,15,16,211                       ; movss         %xmm3,%xmm2
+  DB  233,62,255,255,255                  ; jmpq          cd7 <_sk_load_g8_dst_sse2_8bit+0x27>
+  DB  66,15,182,68,2,6                    ; movzbl        0x6(%rdx,%r8,1),%eax
+  DB  102,15,239,210                      ; pxor          %xmm2,%xmm2
+  DB  102,15,196,208,6                    ; pinsrw        $0x6,%eax,%xmm2
+  DB  66,15,182,68,2,5                    ; movzbl        0x5(%rdx,%r8,1),%eax
+  DB  102,15,196,208,5                    ; pinsrw        $0x5,%eax,%xmm2
+  DB  66,15,182,68,2,4                    ; movzbl        0x4(%rdx,%r8,1),%eax
+  DB  102,15,196,208,4                    ; pinsrw        $0x4,%eax,%xmm2
+  DB  102,66,15,110,28,2                  ; movd          (%rdx,%r8,1),%xmm3
+  DB  102,15,96,216                       ; punpcklbw     %xmm0,%xmm3
+  DB  242,15,16,211                       ; movsd         %xmm3,%xmm2
+  DB  233,6,255,255,255                   ; jmpq          cd7 <_sk_load_g8_dst_sse2_8bit+0x27>
+  DB  15,31,0                             ; nopl          (%rax)
+  DB  146                                 ; xchg          %eax,%edx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,175,255,255,255,160             ; ljmp          *-0x5f000001(%rdi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  234                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  223,255                             ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,212                             ; callq         *%rsp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,197                             ; inc           %ebp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_srcover_rgba_8888_sse2_8bit
 _sk_srcover_rgba_8888_sse2_8bit LABEL PROC
-  DB  76,99,7                             ; movslq        (%rdi),%r8
-  DB  76,139,79,16                        ; mov           0x10(%rdi),%r9
+  DB  76,99,15                            ; movslq        (%rdi),%r9
+  DB  76,139,71,16                        ; mov           0x10(%rdi),%r8
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  72,99,72,8                          ; movslq        0x8(%rax),%rcx
   DB  72,99,87,8                          ; movslq        0x8(%rdi),%rdx
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,193,226,2                        ; shl           $0x2,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
-  DB  77,133,201                          ; test          %r9,%r9
-  DB  117,120                             ; jne           8aa <_sk_srcover_rgba_8888_sse2_8bit+0x99>
-  DB  243,66,15,111,20,130                ; movdqu        (%rdx,%r8,4),%xmm2
-  DB  77,133,201                          ; test          %r9,%r9
-  DB  242,15,112,216,231                  ; pshuflw       $0xe7,%xmm0,%xmm3
-  DB  243,15,112,219,231                  ; pshufhw       $0xe7,%xmm3,%xmm3
-  DB  102,15,112,219,232                  ; pshufd        $0xe8,%xmm3,%xmm3
-  DB  102,15,96,219                       ; punpcklbw     %xmm3,%xmm3
-  DB  242,15,112,219,95                   ; pshuflw       $0x5f,%xmm3,%xmm3
-  DB  243,15,112,219,95                   ; pshufhw       $0x5f,%xmm3,%xmm3
-  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
-  DB  102,15,111,234                      ; movdqa        %xmm2,%xmm5
-  DB  102,15,96,236                       ; punpcklbw     %xmm4,%xmm5
-  DB  102,15,111,242                      ; movdqa        %xmm2,%xmm6
-  DB  102,15,104,244                      ; punpckhbw     %xmm4,%xmm6
-  DB  102,15,111,251                      ; movdqa        %xmm3,%xmm7
-  DB  102,15,96,252                       ; punpcklbw     %xmm4,%xmm7
-  DB  102,15,104,220                      ; punpckhbw     %xmm4,%xmm3
-  DB  102,15,213,222                      ; pmullw        %xmm6,%xmm3
-  DB  102,15,213,253                      ; pmullw        %xmm5,%xmm7
-  DB  102,15,253,253                      ; paddw         %xmm5,%xmm7
-  DB  102,15,253,222                      ; paddw         %xmm6,%xmm3
-  DB  102,15,113,211,8                    ; psrlw         $0x8,%xmm3
+  DB  77,133,192                          ; test          %r8,%r8
+  DB  15,133,253,0,0,0                    ; jne           f12 <_sk_srcover_rgba_8888_sse2_8bit+0x122>
+  DB  70,15,16,68,138,16                  ; movups        0x10(%rdx,%r9,4),%xmm8
+  DB  102,70,15,16,12,138                 ; movupd        (%rdx,%r9,4),%xmm9
+  DB  77,133,192                          ; test          %r8,%r8
+  DB  242,15,112,225,231                  ; pshuflw       $0xe7,%xmm1,%xmm4
+  DB  243,15,112,228,231                  ; pshufhw       $0xe7,%xmm4,%xmm4
+  DB  102,15,112,228,232                  ; pshufd        $0xe8,%xmm4,%xmm4
+  DB  102,15,96,228                       ; punpcklbw     %xmm4,%xmm4
+  DB  242,15,112,228,95                   ; pshuflw       $0x5f,%xmm4,%xmm4
+  DB  243,15,112,236,95                   ; pshufhw       $0x5f,%xmm4,%xmm5
+  DB  242,15,112,224,231                  ; pshuflw       $0xe7,%xmm0,%xmm4
+  DB  243,15,112,228,231                  ; pshufhw       $0xe7,%xmm4,%xmm4
+  DB  102,15,112,228,232                  ; pshufd        $0xe8,%xmm4,%xmm4
+  DB  102,15,96,228                       ; punpcklbw     %xmm4,%xmm4
+  DB  242,15,112,228,95                   ; pshuflw       $0x5f,%xmm4,%xmm4
+  DB  243,15,112,228,95                   ; pshufhw       $0x5f,%xmm4,%xmm4
+  DB  102,69,15,239,210                   ; pxor          %xmm10,%xmm10
+  DB  102,69,15,40,217                    ; movapd        %xmm9,%xmm11
+  DB  102,69,15,96,218                    ; punpcklbw     %xmm10,%xmm11
+  DB  102,69,15,40,225                    ; movapd        %xmm9,%xmm12
+  DB  102,69,15,104,226                   ; punpckhbw     %xmm10,%xmm12
+  DB  102,69,15,111,232                   ; movdqa        %xmm8,%xmm13
+  DB  102,69,15,96,234                    ; punpcklbw     %xmm10,%xmm13
+  DB  102,69,15,111,240                   ; movdqa        %xmm8,%xmm14
+  DB  102,69,15,104,242                   ; punpckhbw     %xmm10,%xmm14
+  DB  102,15,111,252                      ; movdqa        %xmm4,%xmm7
+  DB  102,65,15,96,250                    ; punpcklbw     %xmm10,%xmm7
+  DB  102,65,15,104,226                   ; punpckhbw     %xmm10,%xmm4
+  DB  102,15,111,245                      ; movdqa        %xmm5,%xmm6
+  DB  102,65,15,96,242                    ; punpcklbw     %xmm10,%xmm6
+  DB  102,65,15,104,234                   ; punpckhbw     %xmm10,%xmm5
+  DB  102,65,15,213,238                   ; pmullw        %xmm14,%xmm5
+  DB  102,65,15,213,245                   ; pmullw        %xmm13,%xmm6
+  DB  102,65,15,213,228                   ; pmullw        %xmm12,%xmm4
+  DB  102,65,15,213,251                   ; pmullw        %xmm11,%xmm7
+  DB  102,65,15,253,251                   ; paddw         %xmm11,%xmm7
+  DB  102,65,15,253,228                   ; paddw         %xmm12,%xmm4
+  DB  102,65,15,253,245                   ; paddw         %xmm13,%xmm6
+  DB  102,65,15,253,238                   ; paddw         %xmm14,%xmm5
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
   DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
-  DB  102,15,103,251                      ; packuswb      %xmm3,%xmm7
-  DB  102,15,248,215                      ; psubb         %xmm7,%xmm2
-  DB  102,15,252,208                      ; paddb         %xmm0,%xmm2
-  DB  117,58                              ; jne           8da <_sk_srcover_rgba_8888_sse2_8bit+0xc9>
-  DB  243,66,15,127,20,130                ; movdqu        %xmm2,(%rdx,%r8,4)
+  DB  102,15,103,252                      ; packuswb      %xmm4,%xmm7
+  DB  102,15,103,245                      ; packuswb      %xmm5,%xmm6
+  DB  102,68,15,248,198                   ; psubb         %xmm6,%xmm8
+  DB  102,68,15,248,207                   ; psubb         %xmm7,%xmm9
+  DB  102,68,15,252,200                   ; paddb         %xmm0,%xmm9
+  DB  102,68,15,252,193                   ; paddb         %xmm1,%xmm8
+  DB  117,72                              ; jne           f49 <_sk_srcover_rgba_8888_sse2_8bit+0x159>
+  DB  243,70,15,127,12,138                ; movdqu        %xmm9,(%rdx,%r9,4)
+  DB  243,70,15,127,68,138,16             ; movdqu        %xmm8,0x10(%rdx,%r9,4)
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  68,137,200                          ; mov           %r9d,%eax
-  DB  36,3                                ; and           $0x3,%al
-  DB  60,1                                ; cmp           $0x1,%al
-  DB  116,81                              ; je            904 <_sk_srcover_rgba_8888_sse2_8bit+0xf3>
-  DB  102,15,239,210                      ; pxor          %xmm2,%xmm2
-  DB  60,2                                ; cmp           $0x2,%al
-  DB  116,20                              ; je            8cf <_sk_srcover_rgba_8888_sse2_8bit+0xbe>
-  DB  60,3                                ; cmp           $0x3,%al
-  DB  15,133,117,255,255,255              ; jne           838 <_sk_srcover_rgba_8888_sse2_8bit+0x27>
-  DB  102,66,15,110,84,130,8              ; movd          0x8(%rdx,%r8,4),%xmm2
-  DB  102,15,112,210,69                   ; pshufd        $0x45,%xmm2,%xmm2
-  DB  102,66,15,18,20,130                 ; movlpd        (%rdx,%r8,4),%xmm2
-  DB  233,94,255,255,255                  ; jmpq          838 <_sk_srcover_rgba_8888_sse2_8bit+0x27>
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,43                              ; je            90f <_sk_srcover_rgba_8888_sse2_8bit+0xfe>
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,18                              ; je            8fc <_sk_srcover_rgba_8888_sse2_8bit+0xeb>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,182                             ; jne           8a6 <_sk_srcover_rgba_8888_sse2_8bit+0x95>
-  DB  102,15,112,218,78                   ; pshufd        $0x4e,%xmm2,%xmm3
-  DB  102,66,15,126,92,130,8              ; movd          %xmm3,0x8(%rdx,%r8,4)
-  DB  102,66,15,214,20,130                ; movq          %xmm2,(%rdx,%r8,4)
-  DB  235,162                             ; jmp           8a6 <_sk_srcover_rgba_8888_sse2_8bit+0x95>
-  DB  102,66,15,110,20,130                ; movd          (%rdx,%r8,4),%xmm2
-  DB  233,41,255,255,255                  ; jmpq          838 <_sk_srcover_rgba_8888_sse2_8bit+0x27>
-  DB  102,66,15,126,20,130                ; movd          %xmm2,(%rdx,%r8,4)
-  DB  235,143                             ; jmp           8a6 <_sk_srcover_rgba_8888_sse2_8bit+0x95>
+  DB  68,137,192                          ; mov           %r8d,%eax
+  DB  36,7                                ; and           $0x7,%al
+  DB  102,69,15,239,192                   ; pxor          %xmm8,%xmm8
+  DB  102,69,15,239,201                   ; pxor          %xmm9,%xmm9
+  DB  254,200                             ; dec           %al
+  DB  60,6                                ; cmp           $0x6,%al
+  DB  15,135,246,254,255,255              ; ja            e21 <_sk_srcover_rgba_8888_sse2_8bit+0x31>
+  DB  15,182,192                          ; movzbl        %al,%eax
+  DB  72,141,13,207,0,0,0                 ; lea           0xcf(%rip),%rcx        # 1004 <_sk_srcover_rgba_8888_sse2_8bit+0x214>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  243,70,15,16,12,138                 ; movss         (%rdx,%r9,4),%xmm9
+  DB  233,216,254,255,255                 ; jmpq          e21 <_sk_srcover_rgba_8888_sse2_8bit+0x31>
+  DB  65,128,224,7                        ; and           $0x7,%r8b
+  DB  65,254,200                          ; dec           %r8b
+  DB  65,128,248,6                        ; cmp           $0x6,%r8b
+  DB  119,184                             ; ja            f0e <_sk_srcover_rgba_8888_sse2_8bit+0x11e>
+  DB  65,15,182,192                       ; movzbl        %r8b,%eax
+  DB  72,141,13,191,0,0,0                 ; lea           0xbf(%rip),%rcx        # 1020 <_sk_srcover_rgba_8888_sse2_8bit+0x230>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
+  DB  102,70,15,126,12,138                ; movd          %xmm9,(%rdx,%r9,4)
+  DB  235,156                             ; jmp           f0e <_sk_srcover_rgba_8888_sse2_8bit+0x11e>
+  DB  102,66,15,110,100,138,8             ; movd          0x8(%rdx,%r9,4),%xmm4
+  DB  102,68,15,112,204,69                ; pshufd        $0x45,%xmm4,%xmm9
+  DB  102,70,15,18,12,138                 ; movlpd        (%rdx,%r9,4),%xmm9
+  DB  233,151,254,255,255                 ; jmpq          e21 <_sk_srcover_rgba_8888_sse2_8bit+0x31>
+  DB  102,66,15,110,100,138,24            ; movd          0x18(%rdx,%r9,4),%xmm4
+  DB  102,68,15,112,196,69                ; pshufd        $0x45,%xmm4,%xmm8
+  DB  243,66,15,16,100,138,20             ; movss         0x14(%rdx,%r9,4),%xmm4
+  DB  65,15,198,224,0                     ; shufps        $0x0,%xmm8,%xmm4
+  DB  65,15,198,224,226                   ; shufps        $0xe2,%xmm8,%xmm4
+  DB  68,15,40,196                        ; movaps        %xmm4,%xmm8
+  DB  243,66,15,16,100,138,16             ; movss         0x10(%rdx,%r9,4),%xmm4
+  DB  243,68,15,16,196                    ; movss         %xmm4,%xmm8
+  DB  233,94,254,255,255                  ; jmpq          e1b <_sk_srcover_rgba_8888_sse2_8bit+0x2b>
+  DB  102,65,15,112,225,78                ; pshufd        $0x4e,%xmm9,%xmm4
+  DB  102,66,15,126,100,138,8             ; movd          %xmm4,0x8(%rdx,%r9,4)
+  DB  102,70,15,214,12,138                ; movq          %xmm9,(%rdx,%r9,4)
+  DB  233,57,255,255,255                  ; jmpq          f0e <_sk_srcover_rgba_8888_sse2_8bit+0x11e>
+  DB  102,65,15,112,224,78                ; pshufd        $0x4e,%xmm8,%xmm4
+  DB  102,66,15,126,100,138,24            ; movd          %xmm4,0x18(%rdx,%r9,4)
+  DB  102,65,15,112,224,229               ; pshufd        $0xe5,%xmm8,%xmm4
+  DB  102,66,15,126,100,138,20            ; movd          %xmm4,0x14(%rdx,%r9,4)
+  DB  102,70,15,126,68,138,16             ; movd          %xmm8,0x10(%rdx,%r9,4)
+  DB  243,70,15,127,12,138                ; movdqu        %xmm9,(%rdx,%r9,4)
+  DB  233,13,255,255,255                  ; jmpq          f0e <_sk_srcover_rgba_8888_sse2_8bit+0x11e>
+  DB  15,31,0                             ; nopl          (%rax)
+  DB  58,255                              ; cmp           %bh,%bh
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  123,255                             ; jnp           1009 <_sk_srcover_rgba_8888_sse2_8bit+0x219>
+  DB  255                                 ; (bad)
+  DB  255,110,255                         ; ljmp          *-0x1(%rsi)
+  DB  255                                 ; (bad)
+  DB  255,23                              ; callq         *(%rdi)
+  DB  254                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,168,255,255,255,147             ; ljmp          *-0x6c000001(%rax)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,134,255,255,255,74              ; incl          0x4affffff(%rsi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,170,255,255,255,157             ; ljmp          *-0x62000001(%rdx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,214                             ; callq         *%rsi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,207                             ; dec           %edi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,194                             ; inc           %edx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
+  DB  181,255                             ; mov           $0xff,%ch
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_scale_1_float_sse2_8bit
 _sk_scale_1_float_sse2_8bit LABEL PROC
+  DB  102,68,15,111,193                   ; movdqa        %xmm1,%xmm8
+  DB  102,68,15,111,200                   ; movdqa        %xmm0,%xmm9
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  243,15,16,16                        ; movss         (%rax),%xmm2
-  DB  243,15,89,21,95,9,0,0               ; mulss         0x95f(%rip),%xmm2        # 1284 <_sk_xor__sse2_8bit+0xc6>
-  DB  243,15,44,194                       ; cvttss2si     %xmm2,%eax
-  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
-  DB  102,15,111,208                      ; movdqa        %xmm0,%xmm2
-  DB  102,15,96,211                       ; punpcklbw     %xmm3,%xmm2
-  DB  102,15,104,195                      ; punpckhbw     %xmm3,%xmm0
-  DB  102,15,110,216                      ; movd          %eax,%xmm3
-  DB  102,15,96,219                       ; punpcklbw     %xmm3,%xmm3
-  DB  242,15,112,219,0                    ; pshuflw       $0x0,%xmm3,%xmm3
-  DB  102,15,112,219,80                   ; pshufd        $0x50,%xmm3,%xmm3
-  DB  102,15,219,29,205,9,0,0             ; pand          0x9cd(%rip),%xmm3        # 1320 <_sk_xor__sse2_8bit+0x162>
-  DB  102,15,111,227                      ; movdqa        %xmm3,%xmm4
-  DB  102,15,213,224                      ; pmullw        %xmm0,%xmm4
-  DB  102,15,213,218                      ; pmullw        %xmm2,%xmm3
-  DB  102,15,253,211                      ; paddw         %xmm3,%xmm2
-  DB  102,15,253,224                      ; paddw         %xmm0,%xmm4
-  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,212                      ; packuswb      %xmm4,%xmm2
+  DB  243,15,16,0                         ; movss         (%rax),%xmm0
+  DB  243,15,89,5,56,19,0,0               ; mulss         0x1338(%rip),%xmm0        # 238c <_sk_xor__sse2_8bit+0x1a9>
+  DB  243,15,44,192                       ; cvttss2si     %xmm0,%eax
+  DB  102,15,239,246                      ; pxor          %xmm6,%xmm6
+  DB  102,65,15,111,193                   ; movdqa        %xmm9,%xmm0
+  DB  102,15,96,198                       ; punpcklbw     %xmm6,%xmm0
+  DB  102,68,15,104,206                   ; punpckhbw     %xmm6,%xmm9
+  DB  102,15,96,206                       ; punpcklbw     %xmm6,%xmm1
+  DB  102,68,15,104,198                   ; punpckhbw     %xmm6,%xmm8
+  DB  102,15,110,240                      ; movd          %eax,%xmm6
+  DB  102,15,96,246                       ; punpcklbw     %xmm6,%xmm6
+  DB  242,15,112,246,0                    ; pshuflw       $0x0,%xmm6,%xmm6
+  DB  102,15,112,246,80                   ; pshufd        $0x50,%xmm6,%xmm6
+  DB  102,15,219,53,195,19,0,0            ; pand          0x13c3(%rip),%xmm6        # 2450 <_sk_xor__sse2_8bit+0x26d>
+  DB  102,15,111,254                      ; movdqa        %xmm6,%xmm7
+  DB  102,65,15,213,248                   ; pmullw        %xmm8,%xmm7
+  DB  102,15,111,230                      ; movdqa        %xmm6,%xmm4
+  DB  102,15,213,225                      ; pmullw        %xmm1,%xmm4
+  DB  102,15,111,238                      ; movdqa        %xmm6,%xmm5
+  DB  102,65,15,213,233                   ; pmullw        %xmm9,%xmm5
+  DB  102,15,213,240                      ; pmullw        %xmm0,%xmm6
+  DB  102,15,253,198                      ; paddw         %xmm6,%xmm0
+  DB  102,65,15,253,233                   ; paddw         %xmm9,%xmm5
+  DB  102,15,253,204                      ; paddw         %xmm4,%xmm1
+  DB  102,65,15,253,248                   ; paddw         %xmm8,%xmm7
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,113,209,8                    ; psrlw         $0x8,%xmm1
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
+  DB  102,15,103,197                      ; packuswb      %xmm5,%xmm0
+  DB  102,15,103,207                      ; packuswb      %xmm7,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  102,15,111,194                      ; movdqa        %xmm2,%xmm0
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_scale_u8_sse2_8bit
@@ -42396,96 +45032,179 @@ _sk_scale_u8_sse2_8bit LABEL PROC
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  117,114                             ; jne           a0c <_sk_scale_u8_sse2_8bit+0x8f>
-  DB  102,66,15,110,20,2                  ; movd          (%rdx,%r8,1),%xmm2
-  DB  102,15,96,208                       ; punpcklbw     %xmm0,%xmm2
-  DB  102,15,97,208                       ; punpcklwd     %xmm0,%xmm2
-  DB  102,15,114,242,24                   ; pslld         $0x18,%xmm2
-  DB  242,15,112,210,231                  ; pshuflw       $0xe7,%xmm2,%xmm2
-  DB  243,15,112,210,231                  ; pshufhw       $0xe7,%xmm2,%xmm2
-  DB  102,15,112,210,232                  ; pshufd        $0xe8,%xmm2,%xmm2
-  DB  102,15,96,210                       ; punpcklbw     %xmm2,%xmm2
-  DB  242,15,112,210,95                   ; pshuflw       $0x5f,%xmm2,%xmm2
-  DB  243,15,112,218,95                   ; pshufhw       $0x5f,%xmm2,%xmm3
-  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
-  DB  102,15,111,232                      ; movdqa        %xmm0,%xmm5
-  DB  102,15,96,236                       ; punpcklbw     %xmm4,%xmm5
-  DB  102,15,104,196                      ; punpckhbw     %xmm4,%xmm0
-  DB  102,15,111,211                      ; movdqa        %xmm3,%xmm2
-  DB  102,15,96,212                       ; punpcklbw     %xmm4,%xmm2
-  DB  102,15,104,220                      ; punpckhbw     %xmm4,%xmm3
-  DB  102,15,213,216                      ; pmullw        %xmm0,%xmm3
-  DB  102,15,213,213                      ; pmullw        %xmm5,%xmm2
-  DB  102,15,253,213                      ; paddw         %xmm5,%xmm2
-  DB  102,15,253,216                      ; paddw         %xmm0,%xmm3
-  DB  102,15,113,211,8                    ; psrlw         $0x8,%xmm3
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,211                      ; packuswb      %xmm3,%xmm2
+  DB  15,133,239,0,0,0                    ; jne           11ed <_sk_scale_u8_sse2_8bit+0x110>
+  DB  243,66,15,126,36,2                  ; movq          (%rdx,%r8,1),%xmm4
+  DB  102,15,96,224                       ; punpcklbw     %xmm0,%xmm4
+  DB  102,15,84,37,80,19,0,0              ; andpd         0x1350(%rip),%xmm4        # 2460 <_sk_xor__sse2_8bit+0x27d>
+  DB  102,69,15,239,192                   ; pxor          %xmm8,%xmm8
+  DB  102,15,40,236                       ; movapd        %xmm4,%xmm5
+  DB  102,65,15,105,232                   ; punpckhwd     %xmm8,%xmm5
+  DB  102,65,15,97,224                    ; punpcklwd     %xmm8,%xmm4
+  DB  102,15,114,244,24                   ; pslld         $0x18,%xmm4
+  DB  102,15,114,245,24                   ; pslld         $0x18,%xmm5
+  DB  242,15,112,237,231                  ; pshuflw       $0xe7,%xmm5,%xmm5
+  DB  243,15,112,237,231                  ; pshufhw       $0xe7,%xmm5,%xmm5
+  DB  102,15,112,237,232                  ; pshufd        $0xe8,%xmm5,%xmm5
+  DB  102,15,96,237                       ; punpcklbw     %xmm5,%xmm5
+  DB  242,15,112,237,95                   ; pshuflw       $0x5f,%xmm5,%xmm5
+  DB  243,15,112,245,95                   ; pshufhw       $0x5f,%xmm5,%xmm6
+  DB  242,15,112,228,231                  ; pshuflw       $0xe7,%xmm4,%xmm4
+  DB  243,15,112,228,231                  ; pshufhw       $0xe7,%xmm4,%xmm4
+  DB  102,15,112,228,232                  ; pshufd        $0xe8,%xmm4,%xmm4
+  DB  102,15,96,228                       ; punpcklbw     %xmm4,%xmm4
+  DB  242,15,112,228,95                   ; pshuflw       $0x5f,%xmm4,%xmm4
+  DB  243,15,112,252,95                   ; pshufhw       $0x5f,%xmm4,%xmm7
+  DB  102,68,15,111,200                   ; movdqa        %xmm0,%xmm9
+  DB  102,69,15,96,200                    ; punpcklbw     %xmm8,%xmm9
+  DB  102,65,15,104,192                   ; punpckhbw     %xmm8,%xmm0
+  DB  102,68,15,111,209                   ; movdqa        %xmm1,%xmm10
+  DB  102,69,15,96,208                    ; punpcklbw     %xmm8,%xmm10
+  DB  102,65,15,104,200                   ; punpckhbw     %xmm8,%xmm1
+  DB  102,15,111,231                      ; movdqa        %xmm7,%xmm4
+  DB  102,65,15,96,224                    ; punpcklbw     %xmm8,%xmm4
+  DB  102,65,15,104,248                   ; punpckhbw     %xmm8,%xmm7
+  DB  102,15,111,238                      ; movdqa        %xmm6,%xmm5
+  DB  102,65,15,96,232                    ; punpcklbw     %xmm8,%xmm5
+  DB  102,65,15,104,240                   ; punpckhbw     %xmm8,%xmm6
+  DB  102,15,213,241                      ; pmullw        %xmm1,%xmm6
+  DB  102,65,15,213,234                   ; pmullw        %xmm10,%xmm5
+  DB  102,15,213,248                      ; pmullw        %xmm0,%xmm7
+  DB  102,65,15,213,225                   ; pmullw        %xmm9,%xmm4
+  DB  102,65,15,253,225                   ; paddw         %xmm9,%xmm4
+  DB  102,15,253,248                      ; paddw         %xmm0,%xmm7
+  DB  102,65,15,253,234                   ; paddw         %xmm10,%xmm5
+  DB  102,15,253,241                      ; paddw         %xmm1,%xmm6
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,15,103,231                      ; packuswb      %xmm7,%xmm4
+  DB  102,15,103,238                      ; packuswb      %xmm6,%xmm5
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  102,15,111,194                      ; movdqa        %xmm2,%xmm0
+  DB  102,15,111,196                      ; movdqa        %xmm4,%xmm0
+  DB  102,15,111,205                      ; movdqa        %xmm5,%xmm1
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,57                              ; je            a4f <_sk_scale_u8_sse2_8bit+0xd2>
-  DB  102,15,239,210                      ; pxor          %xmm2,%xmm2
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,21                              ; je            a35 <_sk_scale_u8_sse2_8bit+0xb8>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  117,130                             ; jne           9a8 <_sk_scale_u8_sse2_8bit+0x2b>
-  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
-  DB  102,15,110,208                      ; movd          %eax,%xmm2
-  DB  102,15,112,210,69                   ; pshufd        $0x45,%xmm2,%xmm2
-  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
-  DB  102,15,110,216                      ; movd          %eax,%xmm3
-  DB  102,15,96,216                       ; punpcklbw     %xmm0,%xmm3
-  DB  102,15,97,216                       ; punpcklwd     %xmm0,%xmm3
-  DB  242,15,16,211                       ; movsd         %xmm3,%xmm2
-  DB  233,89,255,255,255                  ; jmpq          9a8 <_sk_scale_u8_sse2_8bit+0x2b>
+  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  15,135,6,255,255,255                ; ja            1108 <_sk_scale_u8_sse2_8bit+0x2b>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,119,0,0,0                 ; lea           0x77(%rip),%rcx        # 1284 <_sk_scale_u8_sse2_8bit+0x1a7>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
   DB  66,15,182,4,2                       ; movzbl        (%rdx,%r8,1),%eax
-  DB  102,15,110,208                      ; movd          %eax,%xmm2
-  DB  233,75,255,255,255                  ; jmpq          9a8 <_sk_scale_u8_sse2_8bit+0x2b>
+  DB  102,15,110,224                      ; movd          %eax,%xmm4
+  DB  233,228,254,255,255                 ; jmpq          1108 <_sk_scale_u8_sse2_8bit+0x2b>
+  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
+  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
+  DB  102,15,196,224,2                    ; pinsrw        $0x2,%eax,%xmm4
+  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
+  DB  102,15,110,232                      ; movd          %eax,%xmm5
+  DB  102,15,96,232                       ; punpcklbw     %xmm0,%xmm5
+  DB  243,15,16,229                       ; movss         %xmm5,%xmm4
+  DB  233,191,254,255,255                 ; jmpq          1108 <_sk_scale_u8_sse2_8bit+0x2b>
+  DB  66,15,182,68,2,6                    ; movzbl        0x6(%rdx,%r8,1),%eax
+  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
+  DB  102,15,196,224,6                    ; pinsrw        $0x6,%eax,%xmm4
+  DB  66,15,182,68,2,5                    ; movzbl        0x5(%rdx,%r8,1),%eax
+  DB  102,15,196,224,5                    ; pinsrw        $0x5,%eax,%xmm4
+  DB  66,15,182,68,2,4                    ; movzbl        0x4(%rdx,%r8,1),%eax
+  DB  102,15,196,224,4                    ; pinsrw        $0x4,%eax,%xmm4
+  DB  102,66,15,110,44,2                  ; movd          (%rdx,%r8,1),%xmm5
+  DB  102,15,96,232                       ; punpcklbw     %xmm0,%xmm5
+  DB  242,15,16,229                       ; movsd         %xmm5,%xmm4
+  DB  233,135,254,255,255                 ; jmpq          1108 <_sk_scale_u8_sse2_8bit+0x2b>
+  DB  15,31,0                             ; nopl          (%rax)
+  DB  146                                 ; xchg          %eax,%edx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,175,255,255,255,160             ; ljmp          *-0x5f000001(%rdi)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  234                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  223,255                             ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,212                             ; callq         *%rsp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,197                             ; inc           %ebp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_lerp_1_float_sse2_8bit
 _sk_lerp_1_float_sse2_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  243,15,16,16                        ; movss         (%rax),%xmm2
-  DB  243,15,89,21,29,8,0,0               ; mulss         0x81d(%rip),%xmm2        # 1288 <_sk_xor__sse2_8bit+0xca>
-  DB  243,15,44,194                       ; cvttss2si     %xmm2,%eax
-  DB  102,15,110,208                      ; movd          %eax,%xmm2
-  DB  102,15,96,210                       ; punpcklbw     %xmm2,%xmm2
-  DB  242,15,112,210,0                    ; pshuflw       $0x0,%xmm2,%xmm2
-  DB  102,15,112,218,80                   ; pshufd        $0x50,%xmm2,%xmm3
-  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
-  DB  102,15,111,232                      ; movdqa        %xmm0,%xmm5
-  DB  102,15,96,236                       ; punpcklbw     %xmm4,%xmm5
-  DB  102,15,104,196                      ; punpckhbw     %xmm4,%xmm0
-  DB  102,15,111,21,151,8,0,0             ; movdqa        0x897(%rip),%xmm2        # 1330 <_sk_xor__sse2_8bit+0x172>
-  DB  102,15,219,211                      ; pand          %xmm3,%xmm2
-  DB  102,15,111,242                      ; movdqa        %xmm2,%xmm6
-  DB  102,15,213,240                      ; pmullw        %xmm0,%xmm6
-  DB  102,15,213,213                      ; pmullw        %xmm5,%xmm2
-  DB  102,15,253,213                      ; paddw         %xmm5,%xmm2
-  DB  102,15,253,240                      ; paddw         %xmm0,%xmm6
-  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,214                      ; packuswb      %xmm6,%xmm2
-  DB  102,15,118,237                      ; pcmpeqd       %xmm5,%xmm5
-  DB  102,15,239,235                      ; pxor          %xmm3,%xmm5
-  DB  102,15,111,217                      ; movdqa        %xmm1,%xmm3
-  DB  102,15,111,241                      ; movdqa        %xmm1,%xmm6
-  DB  102,15,96,244                       ; punpcklbw     %xmm4,%xmm6
-  DB  102,15,104,220                      ; punpckhbw     %xmm4,%xmm3
-  DB  102,15,111,197                      ; movdqa        %xmm5,%xmm0
-  DB  102,15,96,196                       ; punpcklbw     %xmm4,%xmm0
-  DB  102,15,104,236                      ; punpckhbw     %xmm4,%xmm5
-  DB  102,15,213,235                      ; pmullw        %xmm3,%xmm5
-  DB  102,15,213,198                      ; pmullw        %xmm6,%xmm0
-  DB  102,15,253,198                      ; paddw         %xmm6,%xmm0
-  DB  102,15,253,235                      ; paddw         %xmm3,%xmm5
+  DB  243,15,16,32                        ; movss         (%rax),%xmm4
+  DB  243,15,89,37,226,16,0,0             ; mulss         0x10e2(%rip),%xmm4        # 2390 <_sk_xor__sse2_8bit+0x1ad>
+  DB  243,15,44,196                       ; cvttss2si     %xmm4,%eax
+  DB  102,15,110,224                      ; movd          %eax,%xmm4
+  DB  102,15,96,228                       ; punpcklbw     %xmm4,%xmm4
+  DB  242,15,112,228,0                    ; pshuflw       $0x0,%xmm4,%xmm4
+  DB  102,68,15,112,196,80                ; pshufd        $0x50,%xmm4,%xmm8
+  DB  102,69,15,239,201                   ; pxor          %xmm9,%xmm9
+  DB  102,15,111,248                      ; movdqa        %xmm0,%xmm7
+  DB  102,65,15,96,249                    ; punpcklbw     %xmm9,%xmm7
+  DB  102,65,15,104,193                   ; punpckhbw     %xmm9,%xmm0
+  DB  102,68,15,111,217                   ; movdqa        %xmm1,%xmm11
+  DB  102,69,15,96,217                    ; punpcklbw     %xmm9,%xmm11
+  DB  102,65,15,104,201                   ; punpckhbw     %xmm9,%xmm1
+  DB  102,15,111,53,129,17,0,0            ; movdqa        0x1181(%rip),%xmm6        # 2470 <_sk_xor__sse2_8bit+0x28d>
+  DB  102,65,15,219,240                   ; pand          %xmm8,%xmm6
+  DB  102,15,111,230                      ; movdqa        %xmm6,%xmm4
+  DB  102,15,213,225                      ; pmullw        %xmm1,%xmm4
+  DB  102,68,15,111,214                   ; movdqa        %xmm6,%xmm10
+  DB  102,69,15,213,211                   ; pmullw        %xmm11,%xmm10
+  DB  102,15,111,238                      ; movdqa        %xmm6,%xmm5
+  DB  102,15,213,232                      ; pmullw        %xmm0,%xmm5
+  DB  102,15,213,247                      ; pmullw        %xmm7,%xmm6
+  DB  102,15,253,247                      ; paddw         %xmm7,%xmm6
+  DB  102,15,253,232                      ; paddw         %xmm0,%xmm5
+  DB  102,69,15,253,211                   ; paddw         %xmm11,%xmm10
+  DB  102,15,253,225                      ; paddw         %xmm1,%xmm4
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,65,15,113,210,8                 ; psrlw         $0x8,%xmm10
   DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,15,103,245                      ; packuswb      %xmm5,%xmm6
+  DB  102,68,15,103,212                   ; packuswb      %xmm4,%xmm10
+  DB  102,15,118,255                      ; pcmpeqd       %xmm7,%xmm7
+  DB  102,65,15,239,248                   ; pxor          %xmm8,%xmm7
+  DB  102,68,15,111,218                   ; movdqa        %xmm2,%xmm11
+  DB  102,15,111,234                      ; movdqa        %xmm2,%xmm5
+  DB  102,65,15,96,233                    ; punpcklbw     %xmm9,%xmm5
+  DB  102,69,15,104,217                   ; punpckhbw     %xmm9,%xmm11
+  DB  102,68,15,111,195                   ; movdqa        %xmm3,%xmm8
+  DB  102,68,15,111,227                   ; movdqa        %xmm3,%xmm12
+  DB  102,69,15,96,225                    ; punpcklbw     %xmm9,%xmm12
+  DB  102,69,15,104,193                   ; punpckhbw     %xmm9,%xmm8
+  DB  102,15,111,199                      ; movdqa        %xmm7,%xmm0
+  DB  102,65,15,96,193                    ; punpcklbw     %xmm9,%xmm0
+  DB  102,65,15,104,249                   ; punpckhbw     %xmm9,%xmm7
+  DB  102,15,111,231                      ; movdqa        %xmm7,%xmm4
+  DB  102,65,15,213,224                   ; pmullw        %xmm8,%xmm4
+  DB  102,15,111,200                      ; movdqa        %xmm0,%xmm1
+  DB  102,65,15,213,204                   ; pmullw        %xmm12,%xmm1
+  DB  102,65,15,213,251                   ; pmullw        %xmm11,%xmm7
+  DB  102,15,213,197                      ; pmullw        %xmm5,%xmm0
+  DB  102,15,253,197                      ; paddw         %xmm5,%xmm0
+  DB  102,65,15,253,251                   ; paddw         %xmm11,%xmm7
+  DB  102,65,15,253,204                   ; paddw         %xmm12,%xmm1
+  DB  102,65,15,253,224                   ; paddw         %xmm8,%xmm4
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,15,113,209,8                    ; psrlw         $0x8,%xmm1
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
   DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
-  DB  102,15,103,197                      ; packuswb      %xmm5,%xmm0
-  DB  102,15,252,194                      ; paddb         %xmm2,%xmm0
+  DB  102,15,103,199                      ; packuswb      %xmm7,%xmm0
+  DB  102,15,103,204                      ; packuswb      %xmm4,%xmm1
+  DB  102,15,252,198                      ; paddb         %xmm6,%xmm0
+  DB  102,65,15,252,202                   ; paddb         %xmm10,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
@@ -42499,276 +45218,498 @@ _sk_lerp_u8_sse2_8bit LABEL PROC
   DB  72,15,175,209                       ; imul          %rcx,%rdx
   DB  72,3,16                             ; add           (%rax),%rdx
   DB  77,133,201                          ; test          %r9,%r9
-  DB  15,133,180,0,0,0                    ; jne           bde <_sk_lerp_u8_sse2_8bit+0xd5>
-  DB  102,66,15,110,20,2                  ; movd          (%rdx,%r8,1),%xmm2
-  DB  102,15,96,208                       ; punpcklbw     %xmm0,%xmm2
-  DB  102,15,97,208                       ; punpcklwd     %xmm0,%xmm2
-  DB  102,15,114,242,24                   ; pslld         $0x18,%xmm2
-  DB  242,15,112,210,231                  ; pshuflw       $0xe7,%xmm2,%xmm2
-  DB  243,15,112,210,231                  ; pshufhw       $0xe7,%xmm2,%xmm2
-  DB  102,15,112,210,232                  ; pshufd        $0xe8,%xmm2,%xmm2
-  DB  102,15,96,210                       ; punpcklbw     %xmm2,%xmm2
-  DB  242,15,112,210,95                   ; pshuflw       $0x5f,%xmm2,%xmm2
-  DB  243,15,112,218,95                   ; pshufhw       $0x5f,%xmm2,%xmm3
-  DB  102,15,239,210                      ; pxor          %xmm2,%xmm2
-  DB  102,15,111,224                      ; movdqa        %xmm0,%xmm4
-  DB  102,15,96,226                       ; punpcklbw     %xmm2,%xmm4
-  DB  102,15,104,194                      ; punpckhbw     %xmm2,%xmm0
-  DB  102,15,111,235                      ; movdqa        %xmm3,%xmm5
-  DB  102,15,118,246                      ; pcmpeqd       %xmm6,%xmm6
-  DB  102,15,239,243                      ; pxor          %xmm3,%xmm6
-  DB  102,15,96,218                       ; punpcklbw     %xmm2,%xmm3
-  DB  102,15,104,234                      ; punpckhbw     %xmm2,%xmm5
+  DB  15,133,141,1,0,0                    ; jne           1584 <_sk_lerp_u8_sse2_8bit+0x1ae>
+  DB  243,66,15,126,44,2                  ; movq          (%rdx,%r8,1),%xmm5
+  DB  102,15,96,232                       ; punpcklbw     %xmm0,%xmm5
+  DB  102,15,84,45,119,16,0,0             ; andpd         0x1077(%rip),%xmm5        # 2480 <_sk_xor__sse2_8bit+0x29d>
+  DB  102,69,15,239,192                   ; pxor          %xmm8,%xmm8
+  DB  102,15,40,229                       ; movapd        %xmm5,%xmm4
+  DB  102,65,15,105,224                   ; punpckhwd     %xmm8,%xmm4
+  DB  102,65,15,97,232                    ; punpcklwd     %xmm8,%xmm5
+  DB  102,15,114,245,24                   ; pslld         $0x18,%xmm5
+  DB  102,15,114,244,24                   ; pslld         $0x18,%xmm4
+  DB  242,15,112,228,231                  ; pshuflw       $0xe7,%xmm4,%xmm4
+  DB  243,15,112,228,231                  ; pshufhw       $0xe7,%xmm4,%xmm4
+  DB  102,15,112,228,232                  ; pshufd        $0xe8,%xmm4,%xmm4
+  DB  102,15,96,228                       ; punpcklbw     %xmm4,%xmm4
+  DB  242,15,112,228,95                   ; pshuflw       $0x5f,%xmm4,%xmm4
+  DB  243,15,112,244,95                   ; pshufhw       $0x5f,%xmm4,%xmm6
+  DB  242,15,112,237,231                  ; pshuflw       $0xe7,%xmm5,%xmm5
+  DB  243,15,112,237,231                  ; pshufhw       $0xe7,%xmm5,%xmm5
+  DB  102,15,112,237,232                  ; pshufd        $0xe8,%xmm5,%xmm5
+  DB  102,15,96,237                       ; punpcklbw     %xmm5,%xmm5
+  DB  242,15,112,237,95                   ; pshuflw       $0x5f,%xmm5,%xmm5
+  DB  243,15,112,253,95                   ; pshufhw       $0x5f,%xmm5,%xmm7
+  DB  102,68,15,111,200                   ; movdqa        %xmm0,%xmm9
+  DB  102,69,15,96,200                    ; punpcklbw     %xmm8,%xmm9
+  DB  102,65,15,104,192                   ; punpckhbw     %xmm8,%xmm0
+  DB  102,68,15,111,209                   ; movdqa        %xmm1,%xmm10
+  DB  102,69,15,96,208                    ; punpcklbw     %xmm8,%xmm10
+  DB  102,65,15,104,200                   ; punpckhbw     %xmm8,%xmm1
+  DB  102,68,15,111,223                   ; movdqa        %xmm7,%xmm11
+  DB  102,69,15,96,216                    ; punpcklbw     %xmm8,%xmm11
+  DB  102,15,111,239                      ; movdqa        %xmm7,%xmm5
+  DB  102,65,15,104,232                   ; punpckhbw     %xmm8,%xmm5
+  DB  102,68,15,111,230                   ; movdqa        %xmm6,%xmm12
+  DB  102,69,15,96,224                    ; punpcklbw     %xmm8,%xmm12
+  DB  102,15,111,230                      ; movdqa        %xmm6,%xmm4
+  DB  102,65,15,104,224                   ; punpckhbw     %xmm8,%xmm4
+  DB  102,15,213,225                      ; pmullw        %xmm1,%xmm4
+  DB  102,69,15,213,226                   ; pmullw        %xmm10,%xmm12
   DB  102,15,213,232                      ; pmullw        %xmm0,%xmm5
-  DB  102,15,213,220                      ; pmullw        %xmm4,%xmm3
-  DB  102,15,253,220                      ; paddw         %xmm4,%xmm3
+  DB  102,69,15,213,217                   ; pmullw        %xmm9,%xmm11
+  DB  102,69,15,253,217                   ; paddw         %xmm9,%xmm11
   DB  102,15,253,232                      ; paddw         %xmm0,%xmm5
+  DB  102,69,15,253,226                   ; paddw         %xmm10,%xmm12
+  DB  102,15,253,225                      ; paddw         %xmm1,%xmm4
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,65,15,113,212,8                 ; psrlw         $0x8,%xmm12
   DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
-  DB  102,15,113,211,8                    ; psrlw         $0x8,%xmm3
-  DB  102,15,103,221                      ; packuswb      %xmm5,%xmm3
-  DB  102,15,111,225                      ; movdqa        %xmm1,%xmm4
-  DB  102,15,96,226                       ; punpcklbw     %xmm2,%xmm4
-  DB  102,15,111,233                      ; movdqa        %xmm1,%xmm5
-  DB  102,15,104,234                      ; punpckhbw     %xmm2,%xmm5
-  DB  102,15,111,198                      ; movdqa        %xmm6,%xmm0
-  DB  102,15,96,194                       ; punpcklbw     %xmm2,%xmm0
-  DB  102,15,104,242                      ; punpckhbw     %xmm2,%xmm6
-  DB  102,15,213,245                      ; pmullw        %xmm5,%xmm6
+  DB  102,65,15,113,211,8                 ; psrlw         $0x8,%xmm11
+  DB  102,68,15,103,221                   ; packuswb      %xmm5,%xmm11
+  DB  102,68,15,103,228                   ; packuswb      %xmm4,%xmm12
+  DB  102,15,118,192                      ; pcmpeqd       %xmm0,%xmm0
+  DB  102,15,239,240                      ; pxor          %xmm0,%xmm6
+  DB  102,15,239,248                      ; pxor          %xmm0,%xmm7
+  DB  102,15,111,226                      ; movdqa        %xmm2,%xmm4
+  DB  102,65,15,96,224                    ; punpcklbw     %xmm8,%xmm4
+  DB  102,15,111,234                      ; movdqa        %xmm2,%xmm5
+  DB  102,65,15,104,232                   ; punpckhbw     %xmm8,%xmm5
+  DB  102,68,15,111,203                   ; movdqa        %xmm3,%xmm9
+  DB  102,69,15,96,200                    ; punpcklbw     %xmm8,%xmm9
+  DB  102,68,15,111,211                   ; movdqa        %xmm3,%xmm10
+  DB  102,69,15,104,208                   ; punpckhbw     %xmm8,%xmm10
+  DB  102,15,111,199                      ; movdqa        %xmm7,%xmm0
+  DB  102,65,15,96,192                    ; punpcklbw     %xmm8,%xmm0
+  DB  102,65,15,104,248                   ; punpckhbw     %xmm8,%xmm7
+  DB  102,15,111,206                      ; movdqa        %xmm6,%xmm1
+  DB  102,65,15,96,200                    ; punpcklbw     %xmm8,%xmm1
+  DB  102,65,15,104,240                   ; punpckhbw     %xmm8,%xmm6
+  DB  102,65,15,213,242                   ; pmullw        %xmm10,%xmm6
+  DB  102,65,15,213,201                   ; pmullw        %xmm9,%xmm1
+  DB  102,15,213,253                      ; pmullw        %xmm5,%xmm7
   DB  102,15,213,196                      ; pmullw        %xmm4,%xmm0
   DB  102,15,253,196                      ; paddw         %xmm4,%xmm0
-  DB  102,15,253,245                      ; paddw         %xmm5,%xmm6
+  DB  102,15,253,253                      ; paddw         %xmm5,%xmm7
+  DB  102,65,15,253,201                   ; paddw         %xmm9,%xmm1
+  DB  102,65,15,253,242                   ; paddw         %xmm10,%xmm6
   DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,15,113,209,8                    ; psrlw         $0x8,%xmm1
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
   DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
-  DB  102,15,103,198                      ; packuswb      %xmm6,%xmm0
-  DB  102,15,252,195                      ; paddb         %xmm3,%xmm0
+  DB  102,15,103,199                      ; packuswb      %xmm7,%xmm0
+  DB  102,15,103,206                      ; packuswb      %xmm6,%xmm1
+  DB  102,65,15,252,195                   ; paddb         %xmm11,%xmm0
+  DB  102,65,15,252,204                   ; paddb         %xmm12,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
-  DB  65,128,225,3                        ; and           $0x3,%r9b
-  DB  65,128,249,1                        ; cmp           $0x1,%r9b
-  DB  116,61                              ; je            c25 <_sk_lerp_u8_sse2_8bit+0x11c>
-  DB  102,15,239,210                      ; pxor          %xmm2,%xmm2
-  DB  65,128,249,2                        ; cmp           $0x2,%r9b
-  DB  116,25                              ; je            c0b <_sk_lerp_u8_sse2_8bit+0x102>
-  DB  65,128,249,3                        ; cmp           $0x3,%r9b
-  DB  15,133,60,255,255,255               ; jne           b38 <_sk_lerp_u8_sse2_8bit+0x2f>
-  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
-  DB  102,15,110,208                      ; movd          %eax,%xmm2
-  DB  102,15,112,210,69                   ; pshufd        $0x45,%xmm2,%xmm2
-  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
-  DB  102,15,110,216                      ; movd          %eax,%xmm3
-  DB  102,15,96,216                       ; punpcklbw     %xmm0,%xmm3
-  DB  102,15,97,216                       ; punpcklwd     %xmm0,%xmm3
-  DB  242,15,16,211                       ; movsd         %xmm3,%xmm2
-  DB  233,19,255,255,255                  ; jmpq          b38 <_sk_lerp_u8_sse2_8bit+0x2f>
+  DB  65,128,225,7                        ; and           $0x7,%r9b
+  DB  102,15,239,237                      ; pxor          %xmm5,%xmm5
+  DB  65,254,201                          ; dec           %r9b
+  DB  65,128,249,6                        ; cmp           $0x6,%r9b
+  DB  15,135,104,254,255,255              ; ja            1401 <_sk_lerp_u8_sse2_8bit+0x2b>
+  DB  65,15,182,193                       ; movzbl        %r9b,%eax
+  DB  72,141,13,116,0,0,0                 ; lea           0x74(%rip),%rcx        # 1618 <_sk_lerp_u8_sse2_8bit+0x242>
+  DB  72,99,4,129                         ; movslq        (%rcx,%rax,4),%rax
+  DB  72,1,200                            ; add           %rcx,%rax
+  DB  255,224                             ; jmpq          *%rax
   DB  66,15,182,4,2                       ; movzbl        (%rdx,%r8,1),%eax
-  DB  102,15,110,208                      ; movd          %eax,%xmm2
-  DB  233,5,255,255,255                   ; jmpq          b38 <_sk_lerp_u8_sse2_8bit+0x2f>
+  DB  102,15,110,232                      ; movd          %eax,%xmm5
+  DB  233,70,254,255,255                  ; jmpq          1401 <_sk_lerp_u8_sse2_8bit+0x2b>
+  DB  66,15,182,68,2,2                    ; movzbl        0x2(%rdx,%r8,1),%eax
+  DB  102,15,239,237                      ; pxor          %xmm5,%xmm5
+  DB  102,15,196,232,2                    ; pinsrw        $0x2,%eax,%xmm5
+  DB  66,15,183,4,2                       ; movzwl        (%rdx,%r8,1),%eax
+  DB  102,15,110,224                      ; movd          %eax,%xmm4
+  DB  102,15,96,224                       ; punpcklbw     %xmm0,%xmm4
+  DB  243,15,16,236                       ; movss         %xmm4,%xmm5
+  DB  233,33,254,255,255                  ; jmpq          1401 <_sk_lerp_u8_sse2_8bit+0x2b>
+  DB  66,15,182,68,2,6                    ; movzbl        0x6(%rdx,%r8,1),%eax
+  DB  102,15,239,237                      ; pxor          %xmm5,%xmm5
+  DB  102,15,196,232,6                    ; pinsrw        $0x6,%eax,%xmm5
+  DB  66,15,182,68,2,5                    ; movzbl        0x5(%rdx,%r8,1),%eax
+  DB  102,15,196,232,5                    ; pinsrw        $0x5,%eax,%xmm5
+  DB  66,15,182,68,2,4                    ; movzbl        0x4(%rdx,%r8,1),%eax
+  DB  102,15,196,232,4                    ; pinsrw        $0x4,%eax,%xmm5
+  DB  102,66,15,110,36,2                  ; movd          (%rdx,%r8,1),%xmm4
+  DB  102,15,96,224                       ; punpcklbw     %xmm0,%xmm4
+  DB  242,15,16,236                       ; movsd         %xmm4,%xmm5
+  DB  233,233,253,255,255                 ; jmpq          1401 <_sk_lerp_u8_sse2_8bit+0x2b>
+  DB  149                                 ; xchg          %eax,%ebp
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,178,255,255,255,163             ; pushq         -0x5c000001(%rdx)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  237                                 ; in            (%dx),%eax
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,226                             ; jmpq          *%rdx
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,215                             ; callq         *%rdi
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255,200                             ; dec           %eax
+  DB  255                                 ; (bad)
+  DB  255                                 ; (bad)
+  DB  255                                 ; .byte         0xff
 
 PUBLIC _sk_move_src_dst_sse2_8bit
 _sk_move_src_dst_sse2_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  15,40,200                           ; movaps        %xmm0,%xmm1
+  DB  15,40,208                           ; movaps        %xmm0,%xmm2
+  DB  15,40,217                           ; movaps        %xmm1,%xmm3
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_move_dst_src_sse2_8bit
 _sk_move_dst_src_sse2_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  15,40,193                           ; movaps        %xmm1,%xmm0
+  DB  15,40,194                           ; movaps        %xmm2,%xmm0
+  DB  15,40,203                           ; movaps        %xmm3,%xmm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_black_color_sse2_8bit
 _sk_black_color_sse2_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  15,40,5,246,6,0,0                   ; movaps        0x6f6(%rip),%xmm0        # 1340 <_sk_xor__sse2_8bit+0x182>
+  DB  15,40,5,63,14,0,0                   ; movaps        0xe3f(%rip),%xmm0        # 2490 <_sk_xor__sse2_8bit+0x2ad>
+  DB  15,40,200                           ; movaps        %xmm0,%xmm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_white_color_sse2_8bit
 _sk_white_color_sse2_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  102,15,118,192                      ; pcmpeqd       %xmm0,%xmm0
+  DB  102,15,118,201                      ; pcmpeqd       %xmm1,%xmm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_clear_sse2_8bit
 _sk_clear_sse2_8bit LABEL PROC
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  15,87,192                           ; xorps         %xmm0,%xmm0
+  DB  15,87,201                           ; xorps         %xmm1,%xmm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_srcatop_sse2_8bit
 _sk_srcatop_sse2_8bit LABEL PROC
-  DB  242,15,112,209,231                  ; pshuflw       $0xe7,%xmm1,%xmm2
-  DB  243,15,112,210,231                  ; pshufhw       $0xe7,%xmm2,%xmm2
-  DB  102,15,112,210,232                  ; pshufd        $0xe8,%xmm2,%xmm2
-  DB  102,15,96,210                       ; punpcklbw     %xmm2,%xmm2
-  DB  242,15,112,210,95                   ; pshuflw       $0x5f,%xmm2,%xmm2
-  DB  243,15,112,226,95                   ; pshufhw       $0x5f,%xmm2,%xmm4
-  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
-  DB  102,15,111,232                      ; movdqa        %xmm0,%xmm5
-  DB  102,15,96,235                       ; punpcklbw     %xmm3,%xmm5
-  DB  242,15,112,240,231                  ; pshuflw       $0xe7,%xmm0,%xmm6
-  DB  102,15,104,195                      ; punpckhbw     %xmm3,%xmm0
-  DB  102,15,111,212                      ; movdqa        %xmm4,%xmm2
-  DB  102,15,96,211                       ; punpcklbw     %xmm3,%xmm2
-  DB  102,15,104,227                      ; punpckhbw     %xmm3,%xmm4
-  DB  102,15,213,224                      ; pmullw        %xmm0,%xmm4
-  DB  102,15,213,213                      ; pmullw        %xmm5,%xmm2
-  DB  102,15,253,213                      ; paddw         %xmm5,%xmm2
-  DB  102,15,253,224                      ; paddw         %xmm0,%xmm4
+  DB  242,15,112,227,231                  ; pshuflw       $0xe7,%xmm3,%xmm4
+  DB  243,15,112,228,231                  ; pshufhw       $0xe7,%xmm4,%xmm4
+  DB  102,15,112,228,232                  ; pshufd        $0xe8,%xmm4,%xmm4
+  DB  102,15,96,228                       ; punpcklbw     %xmm4,%xmm4
+  DB  242,15,112,228,95                   ; pshuflw       $0x5f,%xmm4,%xmm4
+  DB  243,68,15,112,220,95                ; pshufhw       $0x5f,%xmm4,%xmm11
+  DB  242,15,112,226,231                  ; pshuflw       $0xe7,%xmm2,%xmm4
+  DB  243,15,112,228,231                  ; pshufhw       $0xe7,%xmm4,%xmm4
+  DB  102,15,112,228,232                  ; pshufd        $0xe8,%xmm4,%xmm4
+  DB  102,15,96,228                       ; punpcklbw     %xmm4,%xmm4
+  DB  242,15,112,228,95                   ; pshuflw       $0x5f,%xmm4,%xmm4
+  DB  243,15,112,228,95                   ; pshufhw       $0x5f,%xmm4,%xmm4
+  DB  102,69,15,239,201                   ; pxor          %xmm9,%xmm9
+  DB  102,68,15,111,192                   ; movdqa        %xmm0,%xmm8
+  DB  242,68,15,112,208,231               ; pshuflw       $0xe7,%xmm0,%xmm10
+  DB  102,65,15,96,193                    ; punpcklbw     %xmm9,%xmm0
+  DB  102,69,15,104,193                   ; punpckhbw     %xmm9,%xmm8
+  DB  102,15,111,249                      ; movdqa        %xmm1,%xmm7
+  DB  242,68,15,112,225,231               ; pshuflw       $0xe7,%xmm1,%xmm12
+  DB  102,65,15,96,201                    ; punpcklbw     %xmm9,%xmm1
+  DB  102,65,15,104,249                   ; punpckhbw     %xmm9,%xmm7
+  DB  102,15,111,244                      ; movdqa        %xmm4,%xmm6
+  DB  102,65,15,96,241                    ; punpcklbw     %xmm9,%xmm6
+  DB  102,65,15,104,225                   ; punpckhbw     %xmm9,%xmm4
+  DB  102,65,15,111,235                   ; movdqa        %xmm11,%xmm5
+  DB  102,65,15,96,233                    ; punpcklbw     %xmm9,%xmm5
+  DB  102,69,15,104,217                   ; punpckhbw     %xmm9,%xmm11
+  DB  102,68,15,213,223                   ; pmullw        %xmm7,%xmm11
+  DB  102,15,213,233                      ; pmullw        %xmm1,%xmm5
+  DB  102,65,15,213,224                   ; pmullw        %xmm8,%xmm4
+  DB  102,15,213,240                      ; pmullw        %xmm0,%xmm6
+  DB  102,15,253,240                      ; paddw         %xmm0,%xmm6
+  DB  102,65,15,253,224                   ; paddw         %xmm8,%xmm4
+  DB  102,15,253,233                      ; paddw         %xmm1,%xmm5
+  DB  102,68,15,253,223                   ; paddw         %xmm7,%xmm11
+  DB  102,65,15,113,211,8                 ; psrlw         $0x8,%xmm11
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
   DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,212                      ; packuswb      %xmm4,%xmm2
-  DB  243,15,112,198,231                  ; pshufhw       $0xe7,%xmm6,%xmm0
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,15,103,244                      ; packuswb      %xmm4,%xmm6
+  DB  102,65,15,103,235                   ; packuswb      %xmm11,%xmm5
+  DB  243,65,15,112,194,231               ; pshufhw       $0xe7,%xmm10,%xmm0
   DB  102,15,112,192,232                  ; pshufd        $0xe8,%xmm0,%xmm0
   DB  102,15,96,192                       ; punpcklbw     %xmm0,%xmm0
   DB  242,15,112,192,95                   ; pshuflw       $0x5f,%xmm0,%xmm0
-  DB  243,15,112,192,95                   ; pshufhw       $0x5f,%xmm0,%xmm0
-  DB  102,15,118,228                      ; pcmpeqd       %xmm4,%xmm4
+  DB  243,15,112,224,95                   ; pshufhw       $0x5f,%xmm0,%xmm4
+  DB  243,65,15,112,196,231               ; pshufhw       $0xe7,%xmm12,%xmm0
+  DB  102,15,112,192,232                  ; pshufd        $0xe8,%xmm0,%xmm0
+  DB  102,15,96,192                       ; punpcklbw     %xmm0,%xmm0
+  DB  242,15,112,192,95                   ; pshuflw       $0x5f,%xmm0,%xmm0
+  DB  243,15,112,248,95                   ; pshufhw       $0x5f,%xmm0,%xmm7
+  DB  102,15,118,192                      ; pcmpeqd       %xmm0,%xmm0
+  DB  102,15,239,248                      ; pxor          %xmm0,%xmm7
   DB  102,15,239,224                      ; pxor          %xmm0,%xmm4
-  DB  102,15,111,233                      ; movdqa        %xmm1,%xmm5
-  DB  102,15,111,241                      ; movdqa        %xmm1,%xmm6
-  DB  102,15,96,243                       ; punpcklbw     %xmm3,%xmm6
-  DB  102,15,104,235                      ; punpckhbw     %xmm3,%xmm5
+  DB  102,68,15,111,194                   ; movdqa        %xmm2,%xmm8
+  DB  102,68,15,111,210                   ; movdqa        %xmm2,%xmm10
+  DB  102,69,15,96,209                    ; punpcklbw     %xmm9,%xmm10
+  DB  102,69,15,104,193                   ; punpckhbw     %xmm9,%xmm8
+  DB  102,68,15,111,219                   ; movdqa        %xmm3,%xmm11
+  DB  102,68,15,111,227                   ; movdqa        %xmm3,%xmm12
+  DB  102,69,15,96,225                    ; punpcklbw     %xmm9,%xmm12
+  DB  102,69,15,104,217                   ; punpckhbw     %xmm9,%xmm11
   DB  102,15,111,196                      ; movdqa        %xmm4,%xmm0
-  DB  102,15,96,195                       ; punpcklbw     %xmm3,%xmm0
-  DB  102,15,104,227                      ; punpckhbw     %xmm3,%xmm4
-  DB  102,15,213,229                      ; pmullw        %xmm5,%xmm4
-  DB  102,15,213,198                      ; pmullw        %xmm6,%xmm0
-  DB  102,15,253,198                      ; paddw         %xmm6,%xmm0
-  DB  102,15,253,229                      ; paddw         %xmm5,%xmm4
+  DB  102,65,15,96,193                    ; punpcklbw     %xmm9,%xmm0
+  DB  102,65,15,104,225                   ; punpckhbw     %xmm9,%xmm4
+  DB  102,15,111,207                      ; movdqa        %xmm7,%xmm1
+  DB  102,65,15,96,201                    ; punpcklbw     %xmm9,%xmm1
+  DB  102,65,15,104,249                   ; punpckhbw     %xmm9,%xmm7
+  DB  102,65,15,213,251                   ; pmullw        %xmm11,%xmm7
+  DB  102,65,15,213,204                   ; pmullw        %xmm12,%xmm1
+  DB  102,65,15,213,224                   ; pmullw        %xmm8,%xmm4
+  DB  102,65,15,213,194                   ; pmullw        %xmm10,%xmm0
+  DB  102,65,15,253,194                   ; paddw         %xmm10,%xmm0
+  DB  102,65,15,253,224                   ; paddw         %xmm8,%xmm4
+  DB  102,65,15,253,204                   ; paddw         %xmm12,%xmm1
+  DB  102,65,15,253,251                   ; paddw         %xmm11,%xmm7
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,113,209,8                    ; psrlw         $0x8,%xmm1
   DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
   DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
   DB  102,15,103,196                      ; packuswb      %xmm4,%xmm0
-  DB  102,15,252,194                      ; paddb         %xmm2,%xmm0
+  DB  102,15,103,207                      ; packuswb      %xmm7,%xmm1
+  DB  102,15,252,198                      ; paddb         %xmm6,%xmm0
+  DB  102,15,252,205                      ; paddb         %xmm5,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_dstatop_sse2_8bit
 _sk_dstatop_sse2_8bit LABEL PROC
-  DB  242,15,112,208,231                  ; pshuflw       $0xe7,%xmm0,%xmm2
-  DB  243,15,112,210,231                  ; pshufhw       $0xe7,%xmm2,%xmm2
-  DB  102,15,112,210,232                  ; pshufd        $0xe8,%xmm2,%xmm2
-  DB  102,15,96,210                       ; punpcklbw     %xmm2,%xmm2
-  DB  242,15,112,210,95                   ; pshuflw       $0x5f,%xmm2,%xmm2
-  DB  243,15,112,210,95                   ; pshufhw       $0x5f,%xmm2,%xmm2
-  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
-  DB  102,15,111,225                      ; movdqa        %xmm1,%xmm4
-  DB  242,15,112,233,231                  ; pshuflw       $0xe7,%xmm1,%xmm5
-  DB  102,15,111,241                      ; movdqa        %xmm1,%xmm6
-  DB  102,15,96,243                       ; punpcklbw     %xmm3,%xmm6
+  DB  242,15,112,225,231                  ; pshuflw       $0xe7,%xmm1,%xmm4
+  DB  243,15,112,228,231                  ; pshufhw       $0xe7,%xmm4,%xmm4
+  DB  102,15,112,228,232                  ; pshufd        $0xe8,%xmm4,%xmm4
+  DB  102,15,96,228                       ; punpcklbw     %xmm4,%xmm4
+  DB  242,15,112,228,95                   ; pshuflw       $0x5f,%xmm4,%xmm4
+  DB  243,15,112,228,95                   ; pshufhw       $0x5f,%xmm4,%xmm4
+  DB  242,15,112,232,231                  ; pshuflw       $0xe7,%xmm0,%xmm5
+  DB  243,15,112,237,231                  ; pshufhw       $0xe7,%xmm5,%xmm5
+  DB  102,15,112,237,232                  ; pshufd        $0xe8,%xmm5,%xmm5
+  DB  102,15,96,237                       ; punpcklbw     %xmm5,%xmm5
+  DB  242,15,112,237,95                   ; pshuflw       $0x5f,%xmm5,%xmm5
+  DB  243,15,112,237,95                   ; pshufhw       $0x5f,%xmm5,%xmm5
+  DB  102,69,15,239,192                   ; pxor          %xmm8,%xmm8
+  DB  102,68,15,111,210                   ; movdqa        %xmm2,%xmm10
+  DB  242,68,15,112,218,231               ; pshuflw       $0xe7,%xmm2,%xmm11
   DB  102,15,111,250                      ; movdqa        %xmm2,%xmm7
-  DB  102,15,96,251                       ; punpcklbw     %xmm3,%xmm7
-  DB  102,15,213,254                      ; pmullw        %xmm6,%xmm7
-  DB  102,15,253,254                      ; paddw         %xmm6,%xmm7
-  DB  102,15,104,227                      ; punpckhbw     %xmm3,%xmm4
-  DB  102,15,104,211                      ; punpckhbw     %xmm3,%xmm2
-  DB  102,15,213,212                      ; pmullw        %xmm4,%xmm2
-  DB  102,15,253,212                      ; paddw         %xmm4,%xmm2
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
-  DB  102,15,103,250                      ; packuswb      %xmm2,%xmm7
-  DB  243,15,112,213,231                  ; pshufhw       $0xe7,%xmm5,%xmm2
-  DB  102,15,112,210,232                  ; pshufd        $0xe8,%xmm2,%xmm2
-  DB  102,15,96,210                       ; punpcklbw     %xmm2,%xmm2
-  DB  242,15,112,210,95                   ; pshuflw       $0x5f,%xmm2,%xmm2
-  DB  243,15,112,210,95                   ; pshufhw       $0x5f,%xmm2,%xmm2
-  DB  102,15,118,228                      ; pcmpeqd       %xmm4,%xmm4
-  DB  102,15,239,226                      ; pxor          %xmm2,%xmm4
-  DB  102,15,111,208                      ; movdqa        %xmm0,%xmm2
-  DB  102,15,96,211                       ; punpcklbw     %xmm3,%xmm2
-  DB  102,15,104,195                      ; punpckhbw     %xmm3,%xmm0
-  DB  102,15,111,236                      ; movdqa        %xmm4,%xmm5
-  DB  102,15,96,235                       ; punpcklbw     %xmm3,%xmm5
-  DB  102,15,104,227                      ; punpckhbw     %xmm3,%xmm4
-  DB  102,15,213,224                      ; pmullw        %xmm0,%xmm4
-  DB  102,15,213,234                      ; pmullw        %xmm2,%xmm5
-  DB  102,15,253,213                      ; paddw         %xmm5,%xmm2
-  DB  102,15,253,224                      ; paddw         %xmm0,%xmm4
+  DB  102,65,15,96,248                    ; punpcklbw     %xmm8,%xmm7
+  DB  102,69,15,104,208                   ; punpckhbw     %xmm8,%xmm10
+  DB  102,15,111,243                      ; movdqa        %xmm3,%xmm6
+  DB  102,68,15,111,205                   ; movdqa        %xmm5,%xmm9
+  DB  102,69,15,96,200                    ; punpcklbw     %xmm8,%xmm9
+  DB  102,68,15,213,207                   ; pmullw        %xmm7,%xmm9
+  DB  102,68,15,253,207                   ; paddw         %xmm7,%xmm9
+  DB  242,68,15,112,227,231               ; pshuflw       $0xe7,%xmm3,%xmm12
+  DB  102,15,111,251                      ; movdqa        %xmm3,%xmm7
+  DB  102,65,15,96,248                    ; punpcklbw     %xmm8,%xmm7
+  DB  102,65,15,104,240                   ; punpckhbw     %xmm8,%xmm6
+  DB  102,65,15,104,232                   ; punpckhbw     %xmm8,%xmm5
+  DB  102,65,15,213,234                   ; pmullw        %xmm10,%xmm5
+  DB  102,65,15,253,234                   ; paddw         %xmm10,%xmm5
+  DB  102,68,15,111,212                   ; movdqa        %xmm4,%xmm10
+  DB  102,69,15,96,208                    ; punpcklbw     %xmm8,%xmm10
+  DB  102,65,15,104,224                   ; punpckhbw     %xmm8,%xmm4
+  DB  102,15,213,230                      ; pmullw        %xmm6,%xmm4
+  DB  102,68,15,213,215                   ; pmullw        %xmm7,%xmm10
+  DB  102,68,15,253,215                   ; paddw         %xmm7,%xmm10
+  DB  102,15,253,230                      ; paddw         %xmm6,%xmm4
   DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,212                      ; packuswb      %xmm4,%xmm2
-  DB  102,15,252,215                      ; paddb         %xmm7,%xmm2
+  DB  102,65,15,113,210,8                 ; psrlw         $0x8,%xmm10
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,65,15,113,209,8                 ; psrlw         $0x8,%xmm9
+  DB  102,68,15,103,205                   ; packuswb      %xmm5,%xmm9
+  DB  102,68,15,103,212                   ; packuswb      %xmm4,%xmm10
+  DB  243,65,15,112,227,231               ; pshufhw       $0xe7,%xmm11,%xmm4
+  DB  102,15,112,228,232                  ; pshufd        $0xe8,%xmm4,%xmm4
+  DB  102,15,96,228                       ; punpcklbw     %xmm4,%xmm4
+  DB  242,15,112,228,95                   ; pshuflw       $0x5f,%xmm4,%xmm4
+  DB  243,15,112,252,95                   ; pshufhw       $0x5f,%xmm4,%xmm7
+  DB  243,65,15,112,228,231               ; pshufhw       $0xe7,%xmm12,%xmm4
+  DB  102,15,112,228,232                  ; pshufd        $0xe8,%xmm4,%xmm4
+  DB  102,15,96,228                       ; punpcklbw     %xmm4,%xmm4
+  DB  242,15,112,228,95                   ; pshuflw       $0x5f,%xmm4,%xmm4
+  DB  243,15,112,244,95                   ; pshufhw       $0x5f,%xmm4,%xmm6
+  DB  102,15,118,228                      ; pcmpeqd       %xmm4,%xmm4
+  DB  102,15,239,244                      ; pxor          %xmm4,%xmm6
+  DB  102,15,239,252                      ; pxor          %xmm4,%xmm7
+  DB  102,15,111,224                      ; movdqa        %xmm0,%xmm4
+  DB  102,65,15,96,224                    ; punpcklbw     %xmm8,%xmm4
+  DB  102,65,15,104,192                   ; punpckhbw     %xmm8,%xmm0
+  DB  102,15,111,233                      ; movdqa        %xmm1,%xmm5
+  DB  102,65,15,96,232                    ; punpcklbw     %xmm8,%xmm5
+  DB  102,65,15,104,200                   ; punpckhbw     %xmm8,%xmm1
+  DB  102,68,15,111,223                   ; movdqa        %xmm7,%xmm11
+  DB  102,69,15,96,216                    ; punpcklbw     %xmm8,%xmm11
+  DB  102,65,15,104,248                   ; punpckhbw     %xmm8,%xmm7
+  DB  102,68,15,111,230                   ; movdqa        %xmm6,%xmm12
+  DB  102,69,15,96,224                    ; punpcklbw     %xmm8,%xmm12
+  DB  102,65,15,104,240                   ; punpckhbw     %xmm8,%xmm6
+  DB  102,15,213,241                      ; pmullw        %xmm1,%xmm6
+  DB  102,68,15,213,229                   ; pmullw        %xmm5,%xmm12
+  DB  102,15,213,248                      ; pmullw        %xmm0,%xmm7
+  DB  102,68,15,213,220                   ; pmullw        %xmm4,%xmm11
+  DB  102,65,15,253,227                   ; paddw         %xmm11,%xmm4
+  DB  102,15,253,248                      ; paddw         %xmm0,%xmm7
+  DB  102,65,15,253,236                   ; paddw         %xmm12,%xmm5
+  DB  102,15,253,241                      ; paddw         %xmm1,%xmm6
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,15,103,231                      ; packuswb      %xmm7,%xmm4
+  DB  102,15,103,238                      ; packuswb      %xmm6,%xmm5
+  DB  102,65,15,252,225                   ; paddb         %xmm9,%xmm4
+  DB  102,65,15,252,234                   ; paddb         %xmm10,%xmm5
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  102,15,111,194                      ; movdqa        %xmm2,%xmm0
+  DB  102,15,111,196                      ; movdqa        %xmm4,%xmm0
+  DB  102,15,111,205                      ; movdqa        %xmm5,%xmm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_srcin_sse2_8bit
 _sk_srcin_sse2_8bit LABEL PROC
-  DB  242,15,112,209,231                  ; pshuflw       $0xe7,%xmm1,%xmm2
-  DB  243,15,112,210,231                  ; pshufhw       $0xe7,%xmm2,%xmm2
-  DB  102,15,112,210,232                  ; pshufd        $0xe8,%xmm2,%xmm2
-  DB  102,15,96,210                       ; punpcklbw     %xmm2,%xmm2
-  DB  242,15,112,210,95                   ; pshuflw       $0x5f,%xmm2,%xmm2
-  DB  243,15,112,218,95                   ; pshufhw       $0x5f,%xmm2,%xmm3
-  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
-  DB  102,15,111,208                      ; movdqa        %xmm0,%xmm2
-  DB  102,15,96,212                       ; punpcklbw     %xmm4,%xmm2
-  DB  102,15,104,196                      ; punpckhbw     %xmm4,%xmm0
-  DB  102,15,111,235                      ; movdqa        %xmm3,%xmm5
-  DB  102,15,96,236                       ; punpcklbw     %xmm4,%xmm5
-  DB  102,15,104,220                      ; punpckhbw     %xmm4,%xmm3
-  DB  102,15,213,216                      ; pmullw        %xmm0,%xmm3
-  DB  102,15,213,234                      ; pmullw        %xmm2,%xmm5
-  DB  102,15,253,213                      ; paddw         %xmm5,%xmm2
-  DB  102,15,253,216                      ; paddw         %xmm0,%xmm3
-  DB  102,15,113,211,8                    ; psrlw         $0x8,%xmm3
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,211                      ; packuswb      %xmm3,%xmm2
+  DB  102,68,15,111,192                   ; movdqa        %xmm0,%xmm8
+  DB  242,15,112,195,231                  ; pshuflw       $0xe7,%xmm3,%xmm0
+  DB  243,15,112,192,231                  ; pshufhw       $0xe7,%xmm0,%xmm0
+  DB  102,15,112,192,232                  ; pshufd        $0xe8,%xmm0,%xmm0
+  DB  102,15,96,192                       ; punpcklbw     %xmm0,%xmm0
+  DB  242,15,112,192,95                   ; pshuflw       $0x5f,%xmm0,%xmm0
+  DB  243,15,112,240,95                   ; pshufhw       $0x5f,%xmm0,%xmm6
+  DB  242,15,112,194,231                  ; pshuflw       $0xe7,%xmm2,%xmm0
+  DB  243,15,112,192,231                  ; pshufhw       $0xe7,%xmm0,%xmm0
+  DB  102,15,112,192,232                  ; pshufd        $0xe8,%xmm0,%xmm0
+  DB  102,15,96,192                       ; punpcklbw     %xmm0,%xmm0
+  DB  242,15,112,192,95                   ; pshuflw       $0x5f,%xmm0,%xmm0
+  DB  243,15,112,248,95                   ; pshufhw       $0x5f,%xmm0,%xmm7
+  DB  102,69,15,239,201                   ; pxor          %xmm9,%xmm9
+  DB  102,65,15,111,192                   ; movdqa        %xmm8,%xmm0
+  DB  102,65,15,96,193                    ; punpcklbw     %xmm9,%xmm0
+  DB  102,69,15,104,193                   ; punpckhbw     %xmm9,%xmm8
+  DB  102,15,111,225                      ; movdqa        %xmm1,%xmm4
+  DB  102,65,15,96,225                    ; punpcklbw     %xmm9,%xmm4
+  DB  102,65,15,104,201                   ; punpckhbw     %xmm9,%xmm1
+  DB  102,15,111,239                      ; movdqa        %xmm7,%xmm5
+  DB  102,65,15,96,233                    ; punpcklbw     %xmm9,%xmm5
+  DB  102,65,15,104,249                   ; punpckhbw     %xmm9,%xmm7
+  DB  102,68,15,111,214                   ; movdqa        %xmm6,%xmm10
+  DB  102,69,15,96,209                    ; punpcklbw     %xmm9,%xmm10
+  DB  102,65,15,104,241                   ; punpckhbw     %xmm9,%xmm6
+  DB  102,15,213,241                      ; pmullw        %xmm1,%xmm6
+  DB  102,68,15,213,212                   ; pmullw        %xmm4,%xmm10
+  DB  102,65,15,213,248                   ; pmullw        %xmm8,%xmm7
+  DB  102,15,213,232                      ; pmullw        %xmm0,%xmm5
+  DB  102,15,253,197                      ; paddw         %xmm5,%xmm0
+  DB  102,65,15,253,248                   ; paddw         %xmm8,%xmm7
+  DB  102,65,15,253,226                   ; paddw         %xmm10,%xmm4
+  DB  102,15,253,241                      ; paddw         %xmm1,%xmm6
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
+  DB  102,15,103,199                      ; packuswb      %xmm7,%xmm0
+  DB  102,15,103,230                      ; packuswb      %xmm6,%xmm4
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  102,15,111,194                      ; movdqa        %xmm2,%xmm0
+  DB  102,15,111,204                      ; movdqa        %xmm4,%xmm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_dstin_sse2_8bit
 _sk_dstin_sse2_8bit LABEL PROC
+  DB  242,15,112,201,231                  ; pshuflw       $0xe7,%xmm1,%xmm1
+  DB  243,15,112,201,231                  ; pshufhw       $0xe7,%xmm1,%xmm1
+  DB  102,15,112,201,232                  ; pshufd        $0xe8,%xmm1,%xmm1
+  DB  102,15,96,201                       ; punpcklbw     %xmm1,%xmm1
+  DB  242,15,112,201,95                   ; pshuflw       $0x5f,%xmm1,%xmm1
+  DB  243,15,112,225,95                   ; pshufhw       $0x5f,%xmm1,%xmm4
   DB  242,15,112,192,231                  ; pshuflw       $0xe7,%xmm0,%xmm0
   DB  243,15,112,192,231                  ; pshufhw       $0xe7,%xmm0,%xmm0
   DB  102,15,112,192,232                  ; pshufd        $0xe8,%xmm0,%xmm0
   DB  102,15,96,192                       ; punpcklbw     %xmm0,%xmm0
   DB  242,15,112,192,95                   ; pshuflw       $0x5f,%xmm0,%xmm0
-  DB  243,15,112,208,95                   ; pshufhw       $0x5f,%xmm0,%xmm2
-  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
-  DB  102,15,111,225                      ; movdqa        %xmm1,%xmm4
-  DB  102,15,111,233                      ; movdqa        %xmm1,%xmm5
-  DB  102,15,96,235                       ; punpcklbw     %xmm3,%xmm5
-  DB  102,15,104,227                      ; punpckhbw     %xmm3,%xmm4
-  DB  102,15,111,194                      ; movdqa        %xmm2,%xmm0
-  DB  102,15,96,195                       ; punpcklbw     %xmm3,%xmm0
-  DB  102,15,104,211                      ; punpckhbw     %xmm3,%xmm2
-  DB  102,15,213,212                      ; pmullw        %xmm4,%xmm2
-  DB  102,15,213,197                      ; pmullw        %xmm5,%xmm0
-  DB  102,15,253,197                      ; paddw         %xmm5,%xmm0
-  DB  102,15,253,212                      ; paddw         %xmm4,%xmm2
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
+  DB  243,15,112,232,95                   ; pshufhw       $0x5f,%xmm0,%xmm5
+  DB  102,15,239,246                      ; pxor          %xmm6,%xmm6
+  DB  102,68,15,111,194                   ; movdqa        %xmm2,%xmm8
+  DB  102,15,111,250                      ; movdqa        %xmm2,%xmm7
+  DB  102,15,96,254                       ; punpcklbw     %xmm6,%xmm7
+  DB  102,68,15,104,198                   ; punpckhbw     %xmm6,%xmm8
+  DB  102,68,15,111,203                   ; movdqa        %xmm3,%xmm9
+  DB  102,68,15,111,211                   ; movdqa        %xmm3,%xmm10
+  DB  102,68,15,96,214                    ; punpcklbw     %xmm6,%xmm10
+  DB  102,68,15,104,206                   ; punpckhbw     %xmm6,%xmm9
+  DB  102,15,111,197                      ; movdqa        %xmm5,%xmm0
+  DB  102,15,96,198                       ; punpcklbw     %xmm6,%xmm0
+  DB  102,15,104,238                      ; punpckhbw     %xmm6,%xmm5
+  DB  102,15,111,204                      ; movdqa        %xmm4,%xmm1
+  DB  102,15,96,206                       ; punpcklbw     %xmm6,%xmm1
+  DB  102,15,104,230                      ; punpckhbw     %xmm6,%xmm4
+  DB  102,65,15,213,225                   ; pmullw        %xmm9,%xmm4
+  DB  102,65,15,213,202                   ; pmullw        %xmm10,%xmm1
+  DB  102,65,15,213,232                   ; pmullw        %xmm8,%xmm5
+  DB  102,15,213,199                      ; pmullw        %xmm7,%xmm0
+  DB  102,15,253,199                      ; paddw         %xmm7,%xmm0
+  DB  102,65,15,253,232                   ; paddw         %xmm8,%xmm5
+  DB  102,65,15,253,202                   ; paddw         %xmm10,%xmm1
+  DB  102,65,15,253,225                   ; paddw         %xmm9,%xmm4
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,15,113,209,8                    ; psrlw         $0x8,%xmm1
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
   DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
-  DB  102,15,103,194                      ; packuswb      %xmm2,%xmm0
+  DB  102,15,103,197                      ; packuswb      %xmm5,%xmm0
+  DB  102,15,103,204                      ; packuswb      %xmm4,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_srcout_sse2_8bit
 _sk_srcout_sse2_8bit LABEL PROC
-  DB  242,15,112,209,231                  ; pshuflw       $0xe7,%xmm1,%xmm2
-  DB  243,15,112,210,231                  ; pshufhw       $0xe7,%xmm2,%xmm2
-  DB  102,15,112,210,232                  ; pshufd        $0xe8,%xmm2,%xmm2
-  DB  102,15,96,210                       ; punpcklbw     %xmm2,%xmm2
-  DB  242,15,112,210,95                   ; pshuflw       $0x5f,%xmm2,%xmm2
-  DB  243,15,112,210,95                   ; pshufhw       $0x5f,%xmm2,%xmm2
-  DB  102,15,118,219                      ; pcmpeqd       %xmm3,%xmm3
-  DB  102,15,239,218                      ; pxor          %xmm2,%xmm3
-  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
-  DB  102,15,111,208                      ; movdqa        %xmm0,%xmm2
-  DB  102,15,96,212                       ; punpcklbw     %xmm4,%xmm2
-  DB  102,15,104,196                      ; punpckhbw     %xmm4,%xmm0
-  DB  102,15,111,235                      ; movdqa        %xmm3,%xmm5
-  DB  102,15,96,236                       ; punpcklbw     %xmm4,%xmm5
-  DB  102,15,104,220                      ; punpckhbw     %xmm4,%xmm3
-  DB  102,15,213,216                      ; pmullw        %xmm0,%xmm3
-  DB  102,15,213,234                      ; pmullw        %xmm2,%xmm5
-  DB  102,15,253,213                      ; paddw         %xmm5,%xmm2
-  DB  102,15,253,216                      ; paddw         %xmm0,%xmm3
-  DB  102,15,113,211,8                    ; psrlw         $0x8,%xmm3
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,211                      ; packuswb      %xmm3,%xmm2
+  DB  102,68,15,111,192                   ; movdqa        %xmm0,%xmm8
+  DB  242,15,112,194,231                  ; pshuflw       $0xe7,%xmm2,%xmm0
+  DB  243,15,112,192,231                  ; pshufhw       $0xe7,%xmm0,%xmm0
+  DB  102,15,112,192,232                  ; pshufd        $0xe8,%xmm0,%xmm0
+  DB  102,15,96,192                       ; punpcklbw     %xmm0,%xmm0
+  DB  242,15,112,192,95                   ; pshuflw       $0x5f,%xmm0,%xmm0
+  DB  243,15,112,240,95                   ; pshufhw       $0x5f,%xmm0,%xmm6
+  DB  242,15,112,195,231                  ; pshuflw       $0xe7,%xmm3,%xmm0
+  DB  243,15,112,192,231                  ; pshufhw       $0xe7,%xmm0,%xmm0
+  DB  102,15,112,192,232                  ; pshufd        $0xe8,%xmm0,%xmm0
+  DB  102,15,96,192                       ; punpcklbw     %xmm0,%xmm0
+  DB  242,15,112,192,95                   ; pshuflw       $0x5f,%xmm0,%xmm0
+  DB  243,15,112,248,95                   ; pshufhw       $0x5f,%xmm0,%xmm7
+  DB  102,15,118,192                      ; pcmpeqd       %xmm0,%xmm0
+  DB  102,15,239,248                      ; pxor          %xmm0,%xmm7
+  DB  102,15,239,240                      ; pxor          %xmm0,%xmm6
+  DB  102,69,15,239,201                   ; pxor          %xmm9,%xmm9
+  DB  102,65,15,111,192                   ; movdqa        %xmm8,%xmm0
+  DB  102,65,15,96,193                    ; punpcklbw     %xmm9,%xmm0
+  DB  102,69,15,104,193                   ; punpckhbw     %xmm9,%xmm8
+  DB  102,15,111,233                      ; movdqa        %xmm1,%xmm5
+  DB  102,65,15,96,233                    ; punpcklbw     %xmm9,%xmm5
+  DB  102,65,15,104,201                   ; punpckhbw     %xmm9,%xmm1
+  DB  102,15,111,230                      ; movdqa        %xmm6,%xmm4
+  DB  102,65,15,96,225                    ; punpcklbw     %xmm9,%xmm4
+  DB  102,65,15,104,241                   ; punpckhbw     %xmm9,%xmm6
+  DB  102,68,15,111,215                   ; movdqa        %xmm7,%xmm10
+  DB  102,69,15,96,209                    ; punpcklbw     %xmm9,%xmm10
+  DB  102,65,15,104,249                   ; punpckhbw     %xmm9,%xmm7
+  DB  102,15,213,249                      ; pmullw        %xmm1,%xmm7
+  DB  102,68,15,213,213                   ; pmullw        %xmm5,%xmm10
+  DB  102,65,15,213,240                   ; pmullw        %xmm8,%xmm6
+  DB  102,15,213,224                      ; pmullw        %xmm0,%xmm4
+  DB  102,15,253,196                      ; paddw         %xmm4,%xmm0
+  DB  102,65,15,253,240                   ; paddw         %xmm8,%xmm6
+  DB  102,65,15,253,234                   ; paddw         %xmm10,%xmm5
+  DB  102,15,253,249                      ; paddw         %xmm1,%xmm7
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
+  DB  102,15,103,198                      ; packuswb      %xmm6,%xmm0
+  DB  102,15,103,239                      ; packuswb      %xmm7,%xmm5
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  102,15,111,194                      ; movdqa        %xmm2,%xmm0
+  DB  102,15,111,205                      ; movdqa        %xmm5,%xmm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_dstout_sse2_8bit
@@ -42778,242 +45719,438 @@ _sk_dstout_sse2_8bit LABEL PROC
   DB  102,15,112,192,232                  ; pshufd        $0xe8,%xmm0,%xmm0
   DB  102,15,96,192                       ; punpcklbw     %xmm0,%xmm0
   DB  242,15,112,192,95                   ; pshuflw       $0x5f,%xmm0,%xmm0
-  DB  243,15,112,192,95                   ; pshufhw       $0x5f,%xmm0,%xmm0
-  DB  102,15,118,210                      ; pcmpeqd       %xmm2,%xmm2
-  DB  102,15,239,208                      ; pxor          %xmm0,%xmm2
-  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
-  DB  102,15,111,225                      ; movdqa        %xmm1,%xmm4
-  DB  102,15,111,233                      ; movdqa        %xmm1,%xmm5
-  DB  102,15,96,235                       ; punpcklbw     %xmm3,%xmm5
-  DB  102,15,104,227                      ; punpckhbw     %xmm3,%xmm4
-  DB  102,15,111,194                      ; movdqa        %xmm2,%xmm0
-  DB  102,15,96,195                       ; punpcklbw     %xmm3,%xmm0
-  DB  102,15,104,211                      ; punpckhbw     %xmm3,%xmm2
-  DB  102,15,213,212                      ; pmullw        %xmm4,%xmm2
-  DB  102,15,213,197                      ; pmullw        %xmm5,%xmm0
-  DB  102,15,253,197                      ; paddw         %xmm5,%xmm0
-  DB  102,15,253,212                      ; paddw         %xmm4,%xmm2
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
-  DB  102,15,103,194                      ; packuswb      %xmm2,%xmm0
-  DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  255,224                             ; jmpq          *%rax
-
-PUBLIC _sk_srcover_sse2_8bit
-_sk_srcover_sse2_8bit LABEL PROC
-  DB  242,15,112,208,231                  ; pshuflw       $0xe7,%xmm0,%xmm2
-  DB  243,15,112,210,231                  ; pshufhw       $0xe7,%xmm2,%xmm2
-  DB  102,15,112,210,232                  ; pshufd        $0xe8,%xmm2,%xmm2
-  DB  102,15,96,210                       ; punpcklbw     %xmm2,%xmm2
-  DB  242,15,112,210,95                   ; pshuflw       $0x5f,%xmm2,%xmm2
-  DB  243,15,112,210,95                   ; pshufhw       $0x5f,%xmm2,%xmm2
-  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
-  DB  102,15,111,225                      ; movdqa        %xmm1,%xmm4
-  DB  102,15,252,193                      ; paddb         %xmm1,%xmm0
-  DB  102,15,111,233                      ; movdqa        %xmm1,%xmm5
-  DB  102,15,96,235                       ; punpcklbw     %xmm3,%xmm5
-  DB  102,15,104,227                      ; punpckhbw     %xmm3,%xmm4
-  DB  102,15,111,242                      ; movdqa        %xmm2,%xmm6
-  DB  102,15,96,243                       ; punpcklbw     %xmm3,%xmm6
-  DB  102,15,104,211                      ; punpckhbw     %xmm3,%xmm2
-  DB  102,15,213,212                      ; pmullw        %xmm4,%xmm2
-  DB  102,15,213,245                      ; pmullw        %xmm5,%xmm6
-  DB  102,15,253,245                      ; paddw         %xmm5,%xmm6
-  DB  102,15,253,212                      ; paddw         %xmm4,%xmm2
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
-  DB  102,15,103,242                      ; packuswb      %xmm2,%xmm6
-  DB  102,15,248,198                      ; psubb         %xmm6,%xmm0
-  DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  255,224                             ; jmpq          *%rax
-
-PUBLIC _sk_dstover_sse2_8bit
-_sk_dstover_sse2_8bit LABEL PROC
-  DB  102,15,111,208                      ; movdqa        %xmm0,%xmm2
+  DB  243,15,112,224,95                   ; pshufhw       $0x5f,%xmm0,%xmm4
   DB  242,15,112,193,231                  ; pshuflw       $0xe7,%xmm1,%xmm0
   DB  243,15,112,192,231                  ; pshufhw       $0xe7,%xmm0,%xmm0
   DB  102,15,112,192,232                  ; pshufd        $0xe8,%xmm0,%xmm0
   DB  102,15,96,192                       ; punpcklbw     %xmm0,%xmm0
   DB  242,15,112,192,95                   ; pshuflw       $0x5f,%xmm0,%xmm0
-  DB  243,15,112,216,95                   ; pshufhw       $0x5f,%xmm0,%xmm3
-  DB  102,15,239,228                      ; pxor          %xmm4,%xmm4
-  DB  102,15,111,234                      ; movdqa        %xmm2,%xmm5
-  DB  102,15,96,236                       ; punpcklbw     %xmm4,%xmm5
-  DB  102,15,111,193                      ; movdqa        %xmm1,%xmm0
+  DB  243,15,112,232,95                   ; pshufhw       $0x5f,%xmm0,%xmm5
+  DB  102,15,118,192                      ; pcmpeqd       %xmm0,%xmm0
+  DB  102,15,239,232                      ; pxor          %xmm0,%xmm5
+  DB  102,15,239,224                      ; pxor          %xmm0,%xmm4
+  DB  102,15,239,246                      ; pxor          %xmm6,%xmm6
+  DB  102,68,15,111,194                   ; movdqa        %xmm2,%xmm8
+  DB  102,15,111,250                      ; movdqa        %xmm2,%xmm7
+  DB  102,15,96,254                       ; punpcklbw     %xmm6,%xmm7
+  DB  102,68,15,104,198                   ; punpckhbw     %xmm6,%xmm8
+  DB  102,68,15,111,203                   ; movdqa        %xmm3,%xmm9
+  DB  102,68,15,111,211                   ; movdqa        %xmm3,%xmm10
+  DB  102,68,15,96,214                    ; punpcklbw     %xmm6,%xmm10
+  DB  102,68,15,104,206                   ; punpckhbw     %xmm6,%xmm9
+  DB  102,15,111,196                      ; movdqa        %xmm4,%xmm0
+  DB  102,15,96,198                       ; punpcklbw     %xmm6,%xmm0
+  DB  102,15,104,230                      ; punpckhbw     %xmm6,%xmm4
+  DB  102,15,111,205                      ; movdqa        %xmm5,%xmm1
+  DB  102,15,96,206                       ; punpcklbw     %xmm6,%xmm1
+  DB  102,15,104,238                      ; punpckhbw     %xmm6,%xmm5
+  DB  102,65,15,213,233                   ; pmullw        %xmm9,%xmm5
+  DB  102,65,15,213,202                   ; pmullw        %xmm10,%xmm1
+  DB  102,65,15,213,224                   ; pmullw        %xmm8,%xmm4
+  DB  102,15,213,199                      ; pmullw        %xmm7,%xmm0
+  DB  102,15,253,199                      ; paddw         %xmm7,%xmm0
+  DB  102,65,15,253,224                   ; paddw         %xmm8,%xmm4
+  DB  102,65,15,253,202                   ; paddw         %xmm10,%xmm1
+  DB  102,65,15,253,233                   ; paddw         %xmm9,%xmm5
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,209,8                    ; psrlw         $0x8,%xmm1
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
+  DB  102,15,103,196                      ; packuswb      %xmm4,%xmm0
+  DB  102,15,103,205                      ; packuswb      %xmm5,%xmm1
+  DB  72,173                              ; lods          %ds:(%rsi),%rax
+  DB  255,224                             ; jmpq          *%rax
+
+PUBLIC _sk_srcover_sse2_8bit
+_sk_srcover_sse2_8bit LABEL PROC
+  DB  242,15,112,225,231                  ; pshuflw       $0xe7,%xmm1,%xmm4
+  DB  243,15,112,228,231                  ; pshufhw       $0xe7,%xmm4,%xmm4
+  DB  102,15,112,228,232                  ; pshufd        $0xe8,%xmm4,%xmm4
+  DB  102,15,96,228                       ; punpcklbw     %xmm4,%xmm4
+  DB  242,15,112,228,95                   ; pshuflw       $0x5f,%xmm4,%xmm4
+  DB  243,68,15,112,212,95                ; pshufhw       $0x5f,%xmm4,%xmm10
+  DB  242,15,112,232,231                  ; pshuflw       $0xe7,%xmm0,%xmm5
+  DB  243,15,112,237,231                  ; pshufhw       $0xe7,%xmm5,%xmm5
+  DB  102,15,112,237,232                  ; pshufd        $0xe8,%xmm5,%xmm5
+  DB  102,15,96,237                       ; punpcklbw     %xmm5,%xmm5
+  DB  242,15,112,237,95                   ; pshuflw       $0x5f,%xmm5,%xmm5
+  DB  243,68,15,112,221,95                ; pshufhw       $0x5f,%xmm5,%xmm11
+  DB  102,69,15,239,192                   ; pxor          %xmm8,%xmm8
+  DB  102,68,15,111,202                   ; movdqa        %xmm2,%xmm9
   DB  102,15,252,194                      ; paddb         %xmm2,%xmm0
-  DB  102,15,104,212                      ; punpckhbw     %xmm4,%xmm2
-  DB  102,15,111,243                      ; movdqa        %xmm3,%xmm6
-  DB  102,15,96,244                       ; punpcklbw     %xmm4,%xmm6
-  DB  102,15,104,220                      ; punpckhbw     %xmm4,%xmm3
-  DB  102,15,213,218                      ; pmullw        %xmm2,%xmm3
-  DB  102,15,213,245                      ; pmullw        %xmm5,%xmm6
-  DB  102,15,253,245                      ; paddw         %xmm5,%xmm6
-  DB  102,15,253,218                      ; paddw         %xmm2,%xmm3
-  DB  102,15,113,211,8                    ; psrlw         $0x8,%xmm3
+  DB  102,15,111,242                      ; movdqa        %xmm2,%xmm6
+  DB  102,65,15,96,240                    ; punpcklbw     %xmm8,%xmm6
+  DB  102,69,15,104,200                   ; punpckhbw     %xmm8,%xmm9
+  DB  102,68,15,111,227                   ; movdqa        %xmm3,%xmm12
+  DB  102,15,252,203                      ; paddb         %xmm3,%xmm1
+  DB  102,15,111,227                      ; movdqa        %xmm3,%xmm4
+  DB  102,65,15,96,224                    ; punpcklbw     %xmm8,%xmm4
+  DB  102,69,15,104,224                   ; punpckhbw     %xmm8,%xmm12
+  DB  102,65,15,111,235                   ; movdqa        %xmm11,%xmm5
+  DB  102,65,15,96,232                    ; punpcklbw     %xmm8,%xmm5
+  DB  102,69,15,104,216                   ; punpckhbw     %xmm8,%xmm11
+  DB  102,65,15,111,250                   ; movdqa        %xmm10,%xmm7
+  DB  102,65,15,96,248                    ; punpcklbw     %xmm8,%xmm7
+  DB  102,69,15,104,208                   ; punpckhbw     %xmm8,%xmm10
+  DB  102,69,15,213,212                   ; pmullw        %xmm12,%xmm10
+  DB  102,15,213,252                      ; pmullw        %xmm4,%xmm7
+  DB  102,69,15,213,217                   ; pmullw        %xmm9,%xmm11
+  DB  102,15,213,238                      ; pmullw        %xmm6,%xmm5
+  DB  102,15,253,238                      ; paddw         %xmm6,%xmm5
+  DB  102,69,15,253,217                   ; paddw         %xmm9,%xmm11
+  DB  102,15,253,252                      ; paddw         %xmm4,%xmm7
+  DB  102,69,15,253,212                   ; paddw         %xmm12,%xmm10
+  DB  102,65,15,113,210,8                 ; psrlw         $0x8,%xmm10
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,65,15,113,211,8                 ; psrlw         $0x8,%xmm11
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,65,15,103,235                   ; packuswb      %xmm11,%xmm5
+  DB  102,65,15,103,250                   ; packuswb      %xmm10,%xmm7
+  DB  102,15,248,197                      ; psubb         %xmm5,%xmm0
+  DB  102,15,248,207                      ; psubb         %xmm7,%xmm1
+  DB  72,173                              ; lods          %ds:(%rsi),%rax
+  DB  255,224                             ; jmpq          *%rax
+
+PUBLIC _sk_dstover_sse2_8bit
+_sk_dstover_sse2_8bit LABEL PROC
+  DB  242,15,112,227,231                  ; pshuflw       $0xe7,%xmm3,%xmm4
+  DB  243,15,112,228,231                  ; pshufhw       $0xe7,%xmm4,%xmm4
+  DB  102,15,112,228,232                  ; pshufd        $0xe8,%xmm4,%xmm4
+  DB  102,15,96,228                       ; punpcklbw     %xmm4,%xmm4
+  DB  242,15,112,228,95                   ; pshuflw       $0x5f,%xmm4,%xmm4
+  DB  243,15,112,228,95                   ; pshufhw       $0x5f,%xmm4,%xmm4
+  DB  242,15,112,234,231                  ; pshuflw       $0xe7,%xmm2,%xmm5
+  DB  243,15,112,237,231                  ; pshufhw       $0xe7,%xmm5,%xmm5
+  DB  102,15,112,237,232                  ; pshufd        $0xe8,%xmm5,%xmm5
+  DB  102,15,96,237                       ; punpcklbw     %xmm5,%xmm5
+  DB  242,15,112,237,95                   ; pshuflw       $0x5f,%xmm5,%xmm5
+  DB  243,15,112,237,95                   ; pshufhw       $0x5f,%xmm5,%xmm5
+  DB  102,69,15,239,192                   ; pxor          %xmm8,%xmm8
+  DB  102,68,15,111,200                   ; movdqa        %xmm0,%xmm9
+  DB  102,69,15,96,200                    ; punpcklbw     %xmm8,%xmm9
+  DB  102,68,15,111,208                   ; movdqa        %xmm0,%xmm10
+  DB  102,69,15,104,208                   ; punpckhbw     %xmm8,%xmm10
+  DB  102,68,15,111,217                   ; movdqa        %xmm1,%xmm11
+  DB  102,69,15,96,216                    ; punpcklbw     %xmm8,%xmm11
+  DB  102,68,15,111,225                   ; movdqa        %xmm1,%xmm12
+  DB  102,69,15,104,224                   ; punpckhbw     %xmm8,%xmm12
+  DB  102,15,111,245                      ; movdqa        %xmm5,%xmm6
+  DB  102,65,15,96,240                    ; punpcklbw     %xmm8,%xmm6
+  DB  102,65,15,104,232                   ; punpckhbw     %xmm8,%xmm5
+  DB  102,15,111,252                      ; movdqa        %xmm4,%xmm7
+  DB  102,65,15,96,248                    ; punpcklbw     %xmm8,%xmm7
+  DB  102,65,15,104,224                   ; punpckhbw     %xmm8,%xmm4
+  DB  102,65,15,213,228                   ; pmullw        %xmm12,%xmm4
+  DB  102,65,15,213,251                   ; pmullw        %xmm11,%xmm7
+  DB  102,65,15,213,234                   ; pmullw        %xmm10,%xmm5
+  DB  102,65,15,213,241                   ; pmullw        %xmm9,%xmm6
+  DB  102,65,15,253,241                   ; paddw         %xmm9,%xmm6
+  DB  102,65,15,253,234                   ; paddw         %xmm10,%xmm5
+  DB  102,65,15,253,251                   ; paddw         %xmm11,%xmm7
+  DB  102,65,15,253,228                   ; paddw         %xmm12,%xmm4
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
   DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
-  DB  102,15,103,243                      ; packuswb      %xmm3,%xmm6
+  DB  102,15,103,245                      ; packuswb      %xmm5,%xmm6
+  DB  102,15,103,252                      ; packuswb      %xmm4,%xmm7
+  DB  102,15,252,203                      ; paddb         %xmm3,%xmm1
+  DB  102,15,252,194                      ; paddb         %xmm2,%xmm0
   DB  102,15,248,198                      ; psubb         %xmm6,%xmm0
+  DB  102,15,248,207                      ; psubb         %xmm7,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_modulate_sse2_8bit
 _sk_modulate_sse2_8bit LABEL PROC
-  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
-  DB  102,15,111,208                      ; movdqa        %xmm0,%xmm2
-  DB  102,15,96,211                       ; punpcklbw     %xmm3,%xmm2
-  DB  102,15,104,195                      ; punpckhbw     %xmm3,%xmm0
-  DB  102,15,111,225                      ; movdqa        %xmm1,%xmm4
-  DB  102,15,111,233                      ; movdqa        %xmm1,%xmm5
-  DB  102,15,96,235                       ; punpcklbw     %xmm3,%xmm5
-  DB  102,15,104,227                      ; punpckhbw     %xmm3,%xmm4
+  DB  102,68,15,111,193                   ; movdqa        %xmm1,%xmm8
+  DB  102,68,15,111,200                   ; movdqa        %xmm0,%xmm9
+  DB  102,69,15,239,210                   ; pxor          %xmm10,%xmm10
+  DB  102,65,15,96,194                    ; punpcklbw     %xmm10,%xmm0
+  DB  102,69,15,104,202                   ; punpckhbw     %xmm10,%xmm9
+  DB  102,65,15,96,202                    ; punpcklbw     %xmm10,%xmm1
+  DB  102,69,15,104,194                   ; punpckhbw     %xmm10,%xmm8
+  DB  102,15,111,250                      ; movdqa        %xmm2,%xmm7
+  DB  102,15,111,226                      ; movdqa        %xmm2,%xmm4
+  DB  102,65,15,96,226                    ; punpcklbw     %xmm10,%xmm4
+  DB  102,65,15,104,250                   ; punpckhbw     %xmm10,%xmm7
+  DB  102,15,111,235                      ; movdqa        %xmm3,%xmm5
+  DB  102,15,111,243                      ; movdqa        %xmm3,%xmm6
+  DB  102,65,15,96,242                    ; punpcklbw     %xmm10,%xmm6
+  DB  102,65,15,104,234                   ; punpckhbw     %xmm10,%xmm5
+  DB  102,65,15,213,232                   ; pmullw        %xmm8,%xmm5
+  DB  102,15,213,241                      ; pmullw        %xmm1,%xmm6
+  DB  102,65,15,213,249                   ; pmullw        %xmm9,%xmm7
   DB  102,15,213,224                      ; pmullw        %xmm0,%xmm4
-  DB  102,15,213,234                      ; pmullw        %xmm2,%xmm5
-  DB  102,15,253,213                      ; paddw         %xmm5,%xmm2
-  DB  102,15,253,224                      ; paddw         %xmm0,%xmm4
-  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,212                      ; packuswb      %xmm4,%xmm2
+  DB  102,15,253,196                      ; paddw         %xmm4,%xmm0
+  DB  102,65,15,253,249                   ; paddw         %xmm9,%xmm7
+  DB  102,15,253,206                      ; paddw         %xmm6,%xmm1
+  DB  102,65,15,253,232                   ; paddw         %xmm8,%xmm5
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,209,8                    ; psrlw         $0x8,%xmm1
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
+  DB  102,15,103,199                      ; packuswb      %xmm7,%xmm0
+  DB  102,15,103,205                      ; packuswb      %xmm5,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  102,15,111,194                      ; movdqa        %xmm2,%xmm0
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_multiply_sse2_8bit
 _sk_multiply_sse2_8bit LABEL PROC
-  DB  242,15,112,209,231                  ; pshuflw       $0xe7,%xmm1,%xmm2
+  DB  72,131,236,24                       ; sub           $0x18,%rsp
+  DB  102,68,15,111,243                   ; movdqa        %xmm3,%xmm14
+  DB  102,15,111,218                      ; movdqa        %xmm2,%xmm3
+  DB  242,15,112,211,231                  ; pshuflw       $0xe7,%xmm3,%xmm2
   DB  243,15,112,210,231                  ; pshufhw       $0xe7,%xmm2,%xmm2
   DB  102,15,112,210,232                  ; pshufd        $0xe8,%xmm2,%xmm2
   DB  102,15,96,210                       ; punpcklbw     %xmm2,%xmm2
   DB  242,15,112,210,95                   ; pshuflw       $0x5f,%xmm2,%xmm2
-  DB  243,15,112,242,95                   ; pshufhw       $0x5f,%xmm2,%xmm6
-  DB  102,15,118,237                      ; pcmpeqd       %xmm5,%xmm5
-  DB  102,15,239,245                      ; pxor          %xmm5,%xmm6
-  DB  102,69,15,239,192                   ; pxor          %xmm8,%xmm8
-  DB  102,15,111,216                      ; movdqa        %xmm0,%xmm3
-  DB  102,65,15,96,216                    ; punpcklbw     %xmm8,%xmm3
-  DB  242,15,112,248,231                  ; pshuflw       $0xe7,%xmm0,%xmm7
-  DB  102,65,15,104,192                   ; punpckhbw     %xmm8,%xmm0
-  DB  102,15,111,230                      ; movdqa        %xmm6,%xmm4
-  DB  102,65,15,96,224                    ; punpcklbw     %xmm8,%xmm4
-  DB  102,65,15,104,240                   ; punpckhbw     %xmm8,%xmm6
-  DB  102,15,213,240                      ; pmullw        %xmm0,%xmm6
-  DB  102,15,213,227                      ; pmullw        %xmm3,%xmm4
-  DB  102,15,253,227                      ; paddw         %xmm3,%xmm4
-  DB  102,15,253,240                      ; paddw         %xmm0,%xmm6
-  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  243,15,112,250,95                   ; pshufhw       $0x5f,%xmm2,%xmm7
+  DB  242,65,15,112,214,231               ; pshuflw       $0xe7,%xmm14,%xmm2
+  DB  243,15,112,210,231                  ; pshufhw       $0xe7,%xmm2,%xmm2
+  DB  102,15,112,210,232                  ; pshufd        $0xe8,%xmm2,%xmm2
+  DB  102,15,96,210                       ; punpcklbw     %xmm2,%xmm2
+  DB  242,15,112,210,95                   ; pshuflw       $0x5f,%xmm2,%xmm2
+  DB  243,15,112,226,95                   ; pshufhw       $0x5f,%xmm2,%xmm4
+  DB  102,69,15,118,192                   ; pcmpeqd       %xmm8,%xmm8
+  DB  102,65,15,239,224                   ; pxor          %xmm8,%xmm4
+  DB  102,65,15,239,248                   ; pxor          %xmm8,%xmm7
+  DB  102,69,15,239,237                   ; pxor          %xmm13,%xmm13
+  DB  102,68,15,111,200                   ; movdqa        %xmm0,%xmm9
+  DB  242,15,112,208,231                  ; pshuflw       $0xe7,%xmm0,%xmm2
+  DB  102,68,15,111,216                   ; movdqa        %xmm0,%xmm11
+  DB  102,69,15,96,221                    ; punpcklbw     %xmm13,%xmm11
+  DB  102,69,15,104,205                   ; punpckhbw     %xmm13,%xmm9
+  DB  102,68,15,111,209                   ; movdqa        %xmm1,%xmm10
+  DB  242,15,112,241,231                  ; pshuflw       $0xe7,%xmm1,%xmm6
+  DB  102,68,15,111,225                   ; movdqa        %xmm1,%xmm12
+  DB  102,69,15,96,229                    ; punpcklbw     %xmm13,%xmm12
+  DB  102,69,15,104,213                   ; punpckhbw     %xmm13,%xmm10
+  DB  102,68,15,111,255                   ; movdqa        %xmm7,%xmm15
+  DB  102,69,15,96,253                    ; punpcklbw     %xmm13,%xmm15
+  DB  102,65,15,104,253                   ; punpckhbw     %xmm13,%xmm7
+  DB  102,15,111,236                      ; movdqa        %xmm4,%xmm5
+  DB  102,65,15,96,237                    ; punpcklbw     %xmm13,%xmm5
+  DB  102,65,15,104,229                   ; punpckhbw     %xmm13,%xmm4
+  DB  102,65,15,213,226                   ; pmullw        %xmm10,%xmm4
+  DB  102,65,15,213,236                   ; pmullw        %xmm12,%xmm5
+  DB  102,65,15,213,249                   ; pmullw        %xmm9,%xmm7
+  DB  102,69,15,213,251                   ; pmullw        %xmm11,%xmm15
+  DB  102,69,15,253,251                   ; paddw         %xmm11,%xmm15
+  DB  102,65,15,253,249                   ; paddw         %xmm9,%xmm7
+  DB  102,65,15,253,236                   ; paddw         %xmm12,%xmm5
+  DB  102,65,15,253,226                   ; paddw         %xmm10,%xmm4
   DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
-  DB  102,15,103,230                      ; packuswb      %xmm6,%xmm4
-  DB  243,15,112,247,231                  ; pshufhw       $0xe7,%xmm7,%xmm6
-  DB  102,15,112,246,232                  ; pshufd        $0xe8,%xmm6,%xmm6
-  DB  102,15,96,246                       ; punpcklbw     %xmm6,%xmm6
-  DB  242,15,112,246,95                   ; pshuflw       $0x5f,%xmm6,%xmm6
-  DB  243,15,112,214,95                   ; pshufhw       $0x5f,%xmm6,%xmm2
-  DB  102,15,239,213                      ; pxor          %xmm5,%xmm2
-  DB  102,15,111,249                      ; movdqa        %xmm1,%xmm7
-  DB  102,15,111,241                      ; movdqa        %xmm1,%xmm6
-  DB  102,65,15,96,240                    ; punpcklbw     %xmm8,%xmm6
-  DB  102,65,15,104,248                   ; punpckhbw     %xmm8,%xmm7
-  DB  102,15,111,234                      ; movdqa        %xmm2,%xmm5
-  DB  102,65,15,96,232                    ; punpcklbw     %xmm8,%xmm5
-  DB  102,65,15,104,208                   ; punpckhbw     %xmm8,%xmm2
-  DB  102,15,213,215                      ; pmullw        %xmm7,%xmm2
-  DB  102,15,213,238                      ; pmullw        %xmm6,%xmm5
-  DB  102,15,253,238                      ; paddw         %xmm6,%xmm5
-  DB  102,15,253,215                      ; paddw         %xmm7,%xmm2
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
   DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
-  DB  102,15,103,234                      ; packuswb      %xmm2,%xmm5
-  DB  102,15,252,236                      ; paddb         %xmm4,%xmm5
-  DB  102,15,213,248                      ; pmullw        %xmm0,%xmm7
-  DB  102,15,213,243                      ; pmullw        %xmm3,%xmm6
-  DB  102,15,253,243                      ; paddw         %xmm3,%xmm6
-  DB  102,15,253,248                      ; paddw         %xmm0,%xmm7
   DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,65,15,113,215,8                 ; psrlw         $0x8,%xmm15
+  DB  102,68,15,103,255                   ; packuswb      %xmm7,%xmm15
+  DB  102,15,103,236                      ; packuswb      %xmm4,%xmm5
+  DB  243,15,112,194,231                  ; pshufhw       $0xe7,%xmm2,%xmm0
+  DB  102,15,112,192,232                  ; pshufd        $0xe8,%xmm0,%xmm0
+  DB  102,15,96,192                       ; punpcklbw     %xmm0,%xmm0
+  DB  242,15,112,192,95                   ; pshuflw       $0x5f,%xmm0,%xmm0
+  DB  243,15,112,192,95                   ; pshufhw       $0x5f,%xmm0,%xmm0
+  DB  243,15,112,206,231                  ; pshufhw       $0xe7,%xmm6,%xmm1
+  DB  102,15,112,201,232                  ; pshufd        $0xe8,%xmm1,%xmm1
+  DB  102,15,96,201                       ; punpcklbw     %xmm1,%xmm1
+  DB  242,15,112,201,95                   ; pshuflw       $0x5f,%xmm1,%xmm1
+  DB  243,15,112,241,95                   ; pshufhw       $0x5f,%xmm1,%xmm6
+  DB  102,65,15,239,240                   ; pxor          %xmm8,%xmm6
+  DB  102,65,15,239,192                   ; pxor          %xmm8,%xmm0
+  DB  102,68,15,111,195                   ; movdqa        %xmm3,%xmm8
+  DB  102,15,111,211                      ; movdqa        %xmm3,%xmm2
+  DB  102,65,15,96,213                    ; punpcklbw     %xmm13,%xmm2
+  DB  102,69,15,104,197                   ; punpckhbw     %xmm13,%xmm8
+  DB  102,65,15,111,206                   ; movdqa        %xmm14,%xmm1
+  DB  102,15,127,12,36                    ; movdqa        %xmm1,(%rsp)
+  DB  102,15,111,249                      ; movdqa        %xmm1,%xmm7
+  DB  102,65,15,96,253                    ; punpcklbw     %xmm13,%xmm7
+  DB  102,69,15,104,245                   ; punpckhbw     %xmm13,%xmm14
+  DB  102,15,111,224                      ; movdqa        %xmm0,%xmm4
+  DB  102,65,15,96,229                    ; punpcklbw     %xmm13,%xmm4
+  DB  102,65,15,104,197                   ; punpckhbw     %xmm13,%xmm0
+  DB  102,15,111,206                      ; movdqa        %xmm6,%xmm1
+  DB  102,65,15,96,205                    ; punpcklbw     %xmm13,%xmm1
+  DB  102,65,15,104,245                   ; punpckhbw     %xmm13,%xmm6
+  DB  102,65,15,213,192                   ; pmullw        %xmm8,%xmm0
+  DB  102,15,213,226                      ; pmullw        %xmm2,%xmm4
+  DB  102,15,253,226                      ; paddw         %xmm2,%xmm4
+  DB  102,65,15,253,192                   ; paddw         %xmm8,%xmm0
+  DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
+  DB  102,15,103,224                      ; packuswb      %xmm0,%xmm4
+  DB  102,65,15,213,246                   ; pmullw        %xmm14,%xmm6
+  DB  102,15,213,207                      ; pmullw        %xmm7,%xmm1
+  DB  102,15,253,207                      ; paddw         %xmm7,%xmm1
+  DB  102,65,15,253,246                   ; paddw         %xmm14,%xmm6
   DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
-  DB  102,15,103,247                      ; packuswb      %xmm7,%xmm6
-  DB  102,15,252,238                      ; paddb         %xmm6,%xmm5
+  DB  102,15,113,209,8                    ; psrlw         $0x8,%xmm1
+  DB  102,15,103,206                      ; packuswb      %xmm6,%xmm1
+  DB  102,15,252,205                      ; paddb         %xmm5,%xmm1
+  DB  102,65,15,252,231                   ; paddb         %xmm15,%xmm4
+  DB  102,65,15,213,211                   ; pmullw        %xmm11,%xmm2
+  DB  102,65,15,253,211                   ; paddw         %xmm11,%xmm2
+  DB  102,69,15,213,193                   ; pmullw        %xmm9,%xmm8
+  DB  102,69,15,253,193                   ; paddw         %xmm9,%xmm8
+  DB  102,65,15,213,252                   ; pmullw        %xmm12,%xmm7
+  DB  102,65,15,253,252                   ; paddw         %xmm12,%xmm7
+  DB  102,69,15,213,242                   ; pmullw        %xmm10,%xmm14
+  DB  102,69,15,253,242                   ; paddw         %xmm10,%xmm14
+  DB  102,65,15,113,208,8                 ; psrlw         $0x8,%xmm8
+  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
+  DB  102,65,15,103,208                   ; packuswb      %xmm8,%xmm2
+  DB  102,65,15,113,214,8                 ; psrlw         $0x8,%xmm14
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,65,15,103,254                   ; packuswb      %xmm14,%xmm7
+  DB  102,15,252,226                      ; paddb         %xmm2,%xmm4
+  DB  102,15,252,207                      ; paddb         %xmm7,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
-  DB  102,15,111,197                      ; movdqa        %xmm5,%xmm0
+  DB  102,15,111,211                      ; movdqa        %xmm3,%xmm2
+  DB  15,40,28,36                         ; movaps        (%rsp),%xmm3
+  DB  102,15,111,196                      ; movdqa        %xmm4,%xmm0
+  DB  72,131,196,24                       ; add           $0x18,%rsp
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_screen_sse2_8bit
 _sk_screen_sse2_8bit LABEL PROC
-  DB  102,15,118,210                      ; pcmpeqd       %xmm2,%xmm2
-  DB  102,15,239,208                      ; pxor          %xmm0,%xmm2
-  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
-  DB  102,15,111,226                      ; movdqa        %xmm2,%xmm4
-  DB  102,15,96,227                       ; punpcklbw     %xmm3,%xmm4
-  DB  102,15,104,211                      ; punpckhbw     %xmm3,%xmm2
-  DB  102,15,111,233                      ; movdqa        %xmm1,%xmm5
-  DB  102,15,111,241                      ; movdqa        %xmm1,%xmm6
-  DB  102,15,96,243                       ; punpcklbw     %xmm3,%xmm6
-  DB  102,15,104,235                      ; punpckhbw     %xmm3,%xmm5
-  DB  102,15,213,234                      ; pmullw        %xmm2,%xmm5
-  DB  102,15,213,244                      ; pmullw        %xmm4,%xmm6
-  DB  102,15,253,230                      ; paddw         %xmm6,%xmm4
-  DB  102,15,253,234                      ; paddw         %xmm2,%xmm5
-  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,69,15,118,219                   ; pcmpeqd       %xmm11,%xmm11
+  DB  102,68,15,111,201                   ; movdqa        %xmm1,%xmm9
+  DB  102,69,15,239,203                   ; pxor          %xmm11,%xmm9
+  DB  102,68,15,239,216                   ; pxor          %xmm0,%xmm11
+  DB  102,69,15,239,192                   ; pxor          %xmm8,%xmm8
+  DB  102,65,15,111,235                   ; movdqa        %xmm11,%xmm5
+  DB  102,65,15,96,232                    ; punpcklbw     %xmm8,%xmm5
+  DB  102,69,15,104,216                   ; punpckhbw     %xmm8,%xmm11
+  DB  102,65,15,111,225                   ; movdqa        %xmm9,%xmm4
+  DB  102,65,15,96,224                    ; punpcklbw     %xmm8,%xmm4
+  DB  102,69,15,104,200                   ; punpckhbw     %xmm8,%xmm9
+  DB  102,15,111,242                      ; movdqa        %xmm2,%xmm6
+  DB  102,68,15,111,210                   ; movdqa        %xmm2,%xmm10
+  DB  102,69,15,96,208                    ; punpcklbw     %xmm8,%xmm10
+  DB  102,65,15,104,240                   ; punpckhbw     %xmm8,%xmm6
+  DB  102,15,111,251                      ; movdqa        %xmm3,%xmm7
+  DB  102,68,15,111,227                   ; movdqa        %xmm3,%xmm12
+  DB  102,69,15,96,224                    ; punpcklbw     %xmm8,%xmm12
+  DB  102,65,15,104,248                   ; punpckhbw     %xmm8,%xmm7
+  DB  102,65,15,213,249                   ; pmullw        %xmm9,%xmm7
+  DB  102,68,15,213,228                   ; pmullw        %xmm4,%xmm12
+  DB  102,65,15,213,243                   ; pmullw        %xmm11,%xmm6
+  DB  102,68,15,213,213                   ; pmullw        %xmm5,%xmm10
+  DB  102,65,15,253,234                   ; paddw         %xmm10,%xmm5
+  DB  102,65,15,253,243                   ; paddw         %xmm11,%xmm6
+  DB  102,65,15,253,228                   ; paddw         %xmm12,%xmm4
+  DB  102,65,15,253,249                   ; paddw         %xmm9,%xmm7
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
   DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
-  DB  102,15,103,229                      ; packuswb      %xmm5,%xmm4
-  DB  102,15,252,196                      ; paddb         %xmm4,%xmm0
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,103,238                      ; packuswb      %xmm6,%xmm5
+  DB  102,15,103,231                      ; packuswb      %xmm7,%xmm4
+  DB  102,15,252,197                      ; paddb         %xmm5,%xmm0
+  DB  102,15,252,225                      ; paddb         %xmm1,%xmm4
   DB  72,173                              ; lods          %ds:(%rsi),%rax
+  DB  102,15,111,204                      ; movdqa        %xmm4,%xmm1
   DB  255,224                             ; jmpq          *%rax
 
 PUBLIC _sk_xor__sse2_8bit
 _sk_xor__sse2_8bit LABEL PROC
-  DB  242,15,112,209,231                  ; pshuflw       $0xe7,%xmm1,%xmm2
-  DB  243,15,112,210,231                  ; pshufhw       $0xe7,%xmm2,%xmm2
-  DB  102,15,112,210,232                  ; pshufd        $0xe8,%xmm2,%xmm2
-  DB  102,15,96,210                       ; punpcklbw     %xmm2,%xmm2
-  DB  242,15,112,210,95                   ; pshuflw       $0x5f,%xmm2,%xmm2
-  DB  243,15,112,234,95                   ; pshufhw       $0x5f,%xmm2,%xmm5
-  DB  102,15,118,228                      ; pcmpeqd       %xmm4,%xmm4
-  DB  102,15,239,236                      ; pxor          %xmm4,%xmm5
-  DB  102,15,239,219                      ; pxor          %xmm3,%xmm3
-  DB  102,15,111,240                      ; movdqa        %xmm0,%xmm6
-  DB  102,15,96,243                       ; punpcklbw     %xmm3,%xmm6
-  DB  242,15,112,248,231                  ; pshuflw       $0xe7,%xmm0,%xmm7
-  DB  102,15,104,195                      ; punpckhbw     %xmm3,%xmm0
-  DB  102,15,111,213                      ; movdqa        %xmm5,%xmm2
-  DB  102,15,96,211                       ; punpcklbw     %xmm3,%xmm2
-  DB  102,15,104,235                      ; punpckhbw     %xmm3,%xmm5
-  DB  102,15,213,232                      ; pmullw        %xmm0,%xmm5
-  DB  102,15,213,214                      ; pmullw        %xmm6,%xmm2
-  DB  102,15,253,214                      ; paddw         %xmm6,%xmm2
-  DB  102,15,253,232                      ; paddw         %xmm0,%xmm5
+  DB  242,15,112,226,231                  ; pshuflw       $0xe7,%xmm2,%xmm4
+  DB  243,15,112,228,231                  ; pshufhw       $0xe7,%xmm4,%xmm4
+  DB  102,15,112,228,232                  ; pshufd        $0xe8,%xmm4,%xmm4
+  DB  102,15,96,228                       ; punpcklbw     %xmm4,%xmm4
+  DB  242,15,112,228,95                   ; pshuflw       $0x5f,%xmm4,%xmm4
+  DB  243,68,15,112,228,95                ; pshufhw       $0x5f,%xmm4,%xmm12
+  DB  242,15,112,235,231                  ; pshuflw       $0xe7,%xmm3,%xmm5
+  DB  243,15,112,237,231                  ; pshufhw       $0xe7,%xmm5,%xmm5
+  DB  102,15,112,237,232                  ; pshufd        $0xe8,%xmm5,%xmm5
+  DB  102,15,96,237                       ; punpcklbw     %xmm5,%xmm5
+  DB  242,15,112,237,95                   ; pshuflw       $0x5f,%xmm5,%xmm5
+  DB  243,15,112,237,95                   ; pshufhw       $0x5f,%xmm5,%xmm5
+  DB  102,69,15,118,192                   ; pcmpeqd       %xmm8,%xmm8
+  DB  102,65,15,239,232                   ; pxor          %xmm8,%xmm5
+  DB  102,69,15,239,224                   ; pxor          %xmm8,%xmm12
+  DB  102,69,15,239,210                   ; pxor          %xmm10,%xmm10
+  DB  102,68,15,111,200                   ; movdqa        %xmm0,%xmm9
+  DB  242,68,15,112,216,231               ; pshuflw       $0xe7,%xmm0,%xmm11
+  DB  102,65,15,96,194                    ; punpcklbw     %xmm10,%xmm0
+  DB  102,69,15,104,202                   ; punpckhbw     %xmm10,%xmm9
+  DB  102,15,111,225                      ; movdqa        %xmm1,%xmm4
+  DB  242,68,15,112,233,231               ; pshuflw       $0xe7,%xmm1,%xmm13
+  DB  102,65,15,96,202                    ; punpcklbw     %xmm10,%xmm1
+  DB  102,65,15,104,226                   ; punpckhbw     %xmm10,%xmm4
+  DB  102,65,15,111,244                   ; movdqa        %xmm12,%xmm6
+  DB  102,65,15,96,242                    ; punpcklbw     %xmm10,%xmm6
+  DB  102,69,15,104,226                   ; punpckhbw     %xmm10,%xmm12
+  DB  102,15,111,253                      ; movdqa        %xmm5,%xmm7
+  DB  102,65,15,96,250                    ; punpcklbw     %xmm10,%xmm7
+  DB  102,65,15,104,234                   ; punpckhbw     %xmm10,%xmm5
+  DB  102,15,213,236                      ; pmullw        %xmm4,%xmm5
+  DB  102,15,213,249                      ; pmullw        %xmm1,%xmm7
+  DB  102,69,15,213,225                   ; pmullw        %xmm9,%xmm12
+  DB  102,15,213,240                      ; pmullw        %xmm0,%xmm6
+  DB  102,15,253,240                      ; paddw         %xmm0,%xmm6
+  DB  102,69,15,253,225                   ; paddw         %xmm9,%xmm12
+  DB  102,15,253,249                      ; paddw         %xmm1,%xmm7
+  DB  102,15,253,236                      ; paddw         %xmm4,%xmm5
   DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
-  DB  102,15,113,210,8                    ; psrlw         $0x8,%xmm2
-  DB  102,15,103,213                      ; packuswb      %xmm5,%xmm2
-  DB  243,15,112,199,231                  ; pshufhw       $0xe7,%xmm7,%xmm0
+  DB  102,15,113,215,8                    ; psrlw         $0x8,%xmm7
+  DB  102,65,15,113,212,8                 ; psrlw         $0x8,%xmm12
+  DB  102,15,113,214,8                    ; psrlw         $0x8,%xmm6
+  DB  102,65,15,103,244                   ; packuswb      %xmm12,%xmm6
+  DB  102,15,103,253                      ; packuswb      %xmm5,%xmm7
+  DB  243,65,15,112,195,231               ; pshufhw       $0xe7,%xmm11,%xmm0
+  DB  102,15,112,192,232                  ; pshufd        $0xe8,%xmm0,%xmm0
+  DB  102,15,96,192                       ; punpcklbw     %xmm0,%xmm0
+  DB  242,15,112,192,95                   ; pshuflw       $0x5f,%xmm0,%xmm0
+  DB  243,15,112,224,95                   ; pshufhw       $0x5f,%xmm0,%xmm4
+  DB  243,65,15,112,197,231               ; pshufhw       $0xe7,%xmm13,%xmm0
   DB  102,15,112,192,232                  ; pshufd        $0xe8,%xmm0,%xmm0
   DB  102,15,96,192                       ; punpcklbw     %xmm0,%xmm0
   DB  242,15,112,192,95                   ; pshuflw       $0x5f,%xmm0,%xmm0
   DB  243,15,112,232,95                   ; pshufhw       $0x5f,%xmm0,%xmm5
-  DB  102,15,239,236                      ; pxor          %xmm4,%xmm5
-  DB  102,15,111,225                      ; movdqa        %xmm1,%xmm4
-  DB  102,15,111,241                      ; movdqa        %xmm1,%xmm6
-  DB  102,15,96,243                       ; punpcklbw     %xmm3,%xmm6
-  DB  102,15,104,227                      ; punpckhbw     %xmm3,%xmm4
-  DB  102,15,111,197                      ; movdqa        %xmm5,%xmm0
-  DB  102,15,96,195                       ; punpcklbw     %xmm3,%xmm0
-  DB  102,15,104,235                      ; punpckhbw     %xmm3,%xmm5
-  DB  102,15,213,236                      ; pmullw        %xmm4,%xmm5
-  DB  102,15,213,198                      ; pmullw        %xmm6,%xmm0
-  DB  102,15,253,198                      ; paddw         %xmm6,%xmm0
-  DB  102,15,253,236                      ; paddw         %xmm4,%xmm5
+  DB  102,65,15,239,232                   ; pxor          %xmm8,%xmm5
+  DB  102,65,15,239,224                   ; pxor          %xmm8,%xmm4
+  DB  102,68,15,111,194                   ; movdqa        %xmm2,%xmm8
+  DB  102,68,15,111,202                   ; movdqa        %xmm2,%xmm9
+  DB  102,69,15,96,202                    ; punpcklbw     %xmm10,%xmm9
+  DB  102,69,15,104,194                   ; punpckhbw     %xmm10,%xmm8
+  DB  102,68,15,111,219                   ; movdqa        %xmm3,%xmm11
+  DB  102,68,15,111,227                   ; movdqa        %xmm3,%xmm12
+  DB  102,69,15,96,226                    ; punpcklbw     %xmm10,%xmm12
+  DB  102,69,15,104,218                   ; punpckhbw     %xmm10,%xmm11
+  DB  102,15,111,196                      ; movdqa        %xmm4,%xmm0
+  DB  102,65,15,96,194                    ; punpcklbw     %xmm10,%xmm0
+  DB  102,65,15,104,226                   ; punpckhbw     %xmm10,%xmm4
+  DB  102,15,111,205                      ; movdqa        %xmm5,%xmm1
+  DB  102,65,15,96,202                    ; punpcklbw     %xmm10,%xmm1
+  DB  102,65,15,104,234                   ; punpckhbw     %xmm10,%xmm5
+  DB  102,65,15,213,235                   ; pmullw        %xmm11,%xmm5
+  DB  102,65,15,213,204                   ; pmullw        %xmm12,%xmm1
+  DB  102,65,15,213,224                   ; pmullw        %xmm8,%xmm4
+  DB  102,65,15,213,193                   ; pmullw        %xmm9,%xmm0
+  DB  102,65,15,253,193                   ; paddw         %xmm9,%xmm0
+  DB  102,65,15,253,224                   ; paddw         %xmm8,%xmm4
+  DB  102,65,15,253,204                   ; paddw         %xmm12,%xmm1
+  DB  102,65,15,253,235                   ; paddw         %xmm11,%xmm5
   DB  102,15,113,213,8                    ; psrlw         $0x8,%xmm5
+  DB  102,15,113,209,8                    ; psrlw         $0x8,%xmm1
+  DB  102,15,113,212,8                    ; psrlw         $0x8,%xmm4
   DB  102,15,113,208,8                    ; psrlw         $0x8,%xmm0
-  DB  102,15,103,197                      ; packuswb      %xmm5,%xmm0
-  DB  102,15,252,194                      ; paddb         %xmm2,%xmm0
+  DB  102,15,103,196                      ; packuswb      %xmm4,%xmm0
+  DB  102,15,103,205                      ; packuswb      %xmm5,%xmm1
+  DB  102,15,252,198                      ; paddb         %xmm6,%xmm0
+  DB  102,15,252,207                      ; paddb         %xmm7,%xmm1
   DB  72,173                              ; lods          %ds:(%rsi),%rax
   DB  255,224                             ; jmpq          *%rax
 
 ALIGN 4
   DB  0,0                                 ; add           %al,(%rax)
-  DB  127,67                              ; jg            12c7 <_sk_xor__sse2_8bit+0x109>
+  DB  127,67                              ; jg            23cf <_sk_xor__sse2_8bit+0x1ec>
   DB  0,0                                 ; add           %al,(%rax)
-  DB  127,67                              ; jg            12cb <_sk_xor__sse2_8bit+0x10d>
+  DB  127,67                              ; jg            23d3 <_sk_xor__sse2_8bit+0x1f0>
   DB  0,0                                 ; add           %al,(%rax)
-  DB  127,67                              ; jg            12cf <_sk_xor__sse2_8bit+0x111>
+  DB  127,67                              ; jg            23d7 <_sk_xor__sse2_8bit+0x1f4>
 
 ALIGN 16
   DB  0,0                                 ; add           %al,(%rax)
@@ -43033,21 +46170,37 @@ ALIGN 16
   DB  0,0                                 ; add           %al,(%rax)
   DB  0,255                               ; add           %bh,%bh
   DB  255,0                               ; incl          (%rax)
-  DB  0,0                                 ; add           %al,(%rax)
   DB  255,0                               ; incl          (%rax)
-  DB  0,0                                 ; add           %al,(%rax)
   DB  255,0                               ; incl          (%rax)
-  DB  0,0                                 ; add           %al,(%rax)
   DB  255,0                               ; incl          (%rax)
-  DB  0,0                                 ; add           %al,(%rax)
   DB  255,0                               ; incl          (%rax)
-  DB  0,0                                 ; add           %al,(%rax)
   DB  255,0                               ; incl          (%rax)
-  DB  0,0                                 ; add           %al,(%rax)
   DB  255,0                               ; incl          (%rax)
-  DB  0,0                                 ; add           %al,(%rax)
   DB  255,0                               ; incl          (%rax)
-  DB  0,0                                 ; add           %al,(%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
   DB  1,1                                 ; add           %eax,(%rcx)
   DB  1,0                                 ; add           %eax,(%rax)
   DB  1,1                                 ; add           %eax,(%rcx)
@@ -43065,13 +46218,13 @@ ALIGN 16
   DB  0,0                                 ; add           %al,(%rax)
   DB  0,255                               ; add           %bh,%bh
   DB  255,0                               ; incl          (%rax)
-  DB  0,0                                 ; add           %al,(%rax)
   DB  255,0                               ; incl          (%rax)
-  DB  0,0                                 ; add           %al,(%rax)
   DB  255,0                               ; incl          (%rax)
-  DB  0,0                                 ; add           %al,(%rax)
   DB  255,0                               ; incl          (%rax)
-  DB  0,0                                 ; add           %al,(%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
   DB  1,1                                 ; add           %eax,(%rcx)
   DB  1,0                                 ; add           %eax,(%rax)
   DB  1,1                                 ; add           %eax,(%rcx)
@@ -43088,6 +46241,22 @@ ALIGN 16
   DB  0,255                               ; add           %bh,%bh
   DB  0,0                                 ; add           %al,(%rax)
   DB  0,255                               ; add           %bh,%bh
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
+  DB  255,0                               ; incl          (%rax)
   DB  255,0                               ; incl          (%rax)
   DB  255,0                               ; incl          (%rax)
   DB  255,0                               ; incl          (%rax)

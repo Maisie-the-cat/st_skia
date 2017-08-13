@@ -56656,7 +56656,7 @@ HIDDEN _sk_set_rgb_hsw_8bit
 FUNCTION(_sk_set_rgb_hsw_8bit)
 _sk_set_rgb_hsw_8bit:
   .byte  72,173                              // lods          %ds:(%rsi),%rax
-  .byte  197,250,16,37,194,40,0,0            // vmovss        0x28c2(%rip),%xmm4        # 2984 <_sk_darken_hsw_8bit+0x187>
+  .byte  197,250,16,37,66,45,0,0             // vmovss        0x2d42(%rip),%xmm4        # 2e04 <_sk_exclusion_hsw_8bit+0x16a>
   .byte  197,218,89,40                       // vmulss        (%rax),%xmm4,%xmm5
   .byte  196,225,250,44,205                  // vcvttss2si    %xmm5,%rcx
   .byte  197,218,89,104,4                    // vmulss        0x4(%rax),%xmm4,%xmm5
@@ -56669,7 +56669,7 @@ _sk_set_rgb_hsw_8bit:
   .byte  9,208                               // or            %edx,%eax
   .byte  197,249,110,224                     // vmovd         %eax,%xmm4
   .byte  196,226,125,88,228                  // vpbroadcastd  %xmm4,%ymm4
-  .byte  197,253,111,45,198,40,0,0           // vmovdqa       0x28c6(%rip),%ymm5        # 29c0 <_sk_darken_hsw_8bit+0x1c3>
+  .byte  197,253,111,45,70,45,0,0            // vmovdqa       0x2d46(%rip),%ymm5        # 2e40 <_sk_exclusion_hsw_8bit+0x1a6>
   .byte  197,245,219,205                     // vpand         %ymm5,%ymm1,%ymm1
   .byte  197,253,219,197                     // vpand         %ymm5,%ymm0,%ymm0
   .byte  197,221,235,192                     // vpor          %ymm0,%ymm4,%ymm0
@@ -56681,10 +56681,10 @@ HIDDEN _sk_premul_hsw_8bit
 .globl _sk_premul_hsw_8bit
 FUNCTION(_sk_premul_hsw_8bit)
 _sk_premul_hsw_8bit:
-  .byte  197,253,111,37,202,40,0,0           // vmovdqa       0x28ca(%rip),%ymm4        # 29e0 <_sk_darken_hsw_8bit+0x1e3>
+  .byte  197,253,111,37,74,45,0,0            // vmovdqa       0x2d4a(%rip),%ymm4        # 2e60 <_sk_exclusion_hsw_8bit+0x1c6>
   .byte  196,226,125,0,236                   // vpshufb       %ymm4,%ymm0,%ymm5
   .byte  196,226,117,0,228                   // vpshufb       %ymm4,%ymm1,%ymm4
-  .byte  197,253,111,53,216,40,0,0           // vmovdqa       0x28d8(%rip),%ymm6        # 2a00 <_sk_darken_hsw_8bit+0x203>
+  .byte  197,253,111,53,88,45,0,0            // vmovdqa       0x2d58(%rip),%ymm6        # 2e80 <_sk_exclusion_hsw_8bit+0x1e6>
   .byte  197,221,235,230                     // vpor          %ymm6,%ymm4,%ymm4
   .byte  197,213,235,238                     // vpor          %ymm6,%ymm5,%ymm5
   .byte  196,226,125,48,240                  // vpmovzxbw     %xmm0,%ymm6
@@ -56724,7 +56724,7 @@ HIDDEN _sk_swap_rb_hsw_8bit
 .globl _sk_swap_rb_hsw_8bit
 FUNCTION(_sk_swap_rb_hsw_8bit)
 _sk_swap_rb_hsw_8bit:
-  .byte  197,253,111,37,80,40,0,0            // vmovdqa       0x2850(%rip),%ymm4        # 2a20 <_sk_darken_hsw_8bit+0x223>
+  .byte  197,253,111,37,208,44,0,0           // vmovdqa       0x2cd0(%rip),%ymm4        # 2ea0 <_sk_exclusion_hsw_8bit+0x206>
   .byte  196,226,125,0,196                   // vpshufb       %ymm4,%ymm0,%ymm0
   .byte  196,226,117,0,204                   // vpshufb       %ymm4,%ymm1,%ymm1
   .byte  72,173                              // lods          %ds:(%rsi),%rax
@@ -57074,7 +57074,7 @@ _sk_load_bgra_hsw_8bit:
   .byte  117,35                              // jne           6b4 <_sk_load_bgra_hsw_8bit+0x44>
   .byte  196,161,126,111,76,130,32           // vmovdqu       0x20(%rdx,%r8,4),%ymm1
   .byte  196,161,126,111,4,130               // vmovdqu       (%rdx,%r8,4),%ymm0
-  .byte  197,253,111,37,154,35,0,0           // vmovdqa       0x239a(%rip),%ymm4        # 2a40 <_sk_darken_hsw_8bit+0x243>
+  .byte  197,253,111,37,26,40,0,0            // vmovdqa       0x281a(%rip),%ymm4        # 2ec0 <_sk_exclusion_hsw_8bit+0x226>
   .byte  196,226,125,0,196                   // vpshufb       %ymm4,%ymm0,%ymm0
   .byte  196,226,117,0,204                   // vpshufb       %ymm4,%ymm1,%ymm1
   .byte  72,173                              // lods          %ds:(%rsi),%rax
@@ -57189,7 +57189,7 @@ _sk_load_bgra_dst_hsw_8bit:
   .byte  117,35                              // jne           86c <_sk_load_bgra_dst_hsw_8bit+0x44>
   .byte  196,161,126,111,92,130,32           // vmovdqu       0x20(%rdx,%r8,4),%ymm3
   .byte  196,161,126,111,20,130              // vmovdqu       (%rdx,%r8,4),%ymm2
-  .byte  197,253,111,37,2,34,0,0             // vmovdqa       0x2202(%rip),%ymm4        # 2a60 <_sk_darken_hsw_8bit+0x263>
+  .byte  197,253,111,37,130,38,0,0           // vmovdqa       0x2682(%rip),%ymm4        # 2ee0 <_sk_exclusion_hsw_8bit+0x246>
   .byte  196,226,109,0,212                   // vpshufb       %ymm4,%ymm2,%ymm2
   .byte  196,226,101,0,220                   // vpshufb       %ymm4,%ymm3,%ymm3
   .byte  72,173                              // lods          %ds:(%rsi),%rax
@@ -57300,7 +57300,7 @@ _sk_store_bgra_hsw_8bit:
   .byte  72,15,175,209                       // imul          %rcx,%rdx
   .byte  72,193,226,2                        // shl           $0x2,%rdx
   .byte  72,3,16                             // add           (%rax),%rdx
-  .byte  197,253,111,37,124,32,0,0           // vmovdqa       0x207c(%rip),%ymm4        # 2a80 <_sk_darken_hsw_8bit+0x283>
+  .byte  197,253,111,37,252,36,0,0           // vmovdqa       0x24fc(%rip),%ymm4        # 2f00 <_sk_exclusion_hsw_8bit+0x266>
   .byte  196,226,117,0,236                   // vpshufb       %ymm4,%ymm1,%ymm5
   .byte  196,226,125,0,228                   // vpshufb       %ymm4,%ymm0,%ymm4
   .byte  77,133,201                          // test          %r9,%r9
@@ -57586,10 +57586,10 @@ _sk_store_a8_hsw_8bit:
   .byte  72,99,87,8                          // movslq        0x8(%rdi),%rdx
   .byte  72,15,175,209                       // imul          %rcx,%rdx
   .byte  72,3,16                             // add           (%rax),%rdx
-  .byte  197,253,111,37,168,28,0,0           // vmovdqa       0x1ca8(%rip),%ymm4        # 2aa0 <_sk_darken_hsw_8bit+0x2a3>
+  .byte  197,253,111,37,40,33,0,0            // vmovdqa       0x2128(%rip),%ymm4        # 2f20 <_sk_exclusion_hsw_8bit+0x286>
   .byte  196,226,117,0,236                   // vpshufb       %ymm4,%ymm1,%ymm5
   .byte  196,227,253,0,237,232               // vpermq        $0xe8,%ymm5,%ymm5
-  .byte  197,249,111,53,181,30,0,0           // vmovdqa       0x1eb5(%rip),%xmm6        # 2cc0 <_sk_darken_hsw_8bit+0x4c3>
+  .byte  197,249,111,53,149,35,0,0           // vmovdqa       0x2395(%rip),%xmm6        # 31a0 <_sk_exclusion_hsw_8bit+0x506>
   .byte  196,226,81,0,238                    // vpshufb       %xmm6,%xmm5,%xmm5
   .byte  196,226,125,0,228                   // vpshufb       %ymm4,%ymm0,%ymm4
   .byte  196,227,253,0,228,232               // vpermq        $0xe8,%ymm4,%ymm4
@@ -57681,10 +57681,10 @@ _sk_load_g8_hsw_8bit:
   .byte  196,226,125,49,200                  // vpmovzxbd     %xmm0,%ymm1
   .byte  197,249,112,192,78                  // vpshufd       $0x4e,%xmm0,%xmm0
   .byte  196,226,125,49,192                  // vpmovzxbd     %xmm0,%ymm0
-  .byte  196,226,125,88,37,61,26,0,0         // vpbroadcastd  0x1a3d(%rip),%ymm4        # 2988 <_sk_darken_hsw_8bit+0x18b>
+  .byte  196,226,125,88,37,189,30,0,0        // vpbroadcastd  0x1ebd(%rip),%ymm4        # 2e08 <_sk_exclusion_hsw_8bit+0x16e>
   .byte  196,226,125,64,236                  // vpmulld       %ymm4,%ymm0,%ymm5
   .byte  196,226,117,64,196                  // vpmulld       %ymm4,%ymm1,%ymm0
-  .byte  196,226,125,88,13,46,26,0,0         // vpbroadcastd  0x1a2e(%rip),%ymm1        # 298c <_sk_darken_hsw_8bit+0x18f>
+  .byte  196,226,125,88,13,174,30,0,0        // vpbroadcastd  0x1eae(%rip),%ymm1        # 2e0c <_sk_exclusion_hsw_8bit+0x172>
   .byte  197,253,235,193                     // vpor          %ymm1,%ymm0,%ymm0
   .byte  197,213,235,201                     // vpor          %ymm1,%ymm5,%ymm1
   .byte  72,173                              // lods          %ds:(%rsi),%rax
@@ -57782,10 +57782,10 @@ _sk_load_g8_dst_hsw_8bit:
   .byte  196,226,125,49,218                  // vpmovzxbd     %xmm2,%ymm3
   .byte  197,249,112,210,78                  // vpshufd       $0x4e,%xmm2,%xmm2
   .byte  196,226,125,49,210                  // vpmovzxbd     %xmm2,%ymm2
-  .byte  196,226,125,88,37,205,24,0,0        // vpbroadcastd  0x18cd(%rip),%ymm4        # 2990 <_sk_darken_hsw_8bit+0x193>
+  .byte  196,226,125,88,37,77,29,0,0         // vpbroadcastd  0x1d4d(%rip),%ymm4        # 2e10 <_sk_exclusion_hsw_8bit+0x176>
   .byte  196,226,109,64,236                  // vpmulld       %ymm4,%ymm2,%ymm5
   .byte  196,226,101,64,212                  // vpmulld       %ymm4,%ymm3,%ymm2
-  .byte  196,226,125,88,29,190,24,0,0        // vpbroadcastd  0x18be(%rip),%ymm3        # 2994 <_sk_darken_hsw_8bit+0x197>
+  .byte  196,226,125,88,29,62,29,0,0         // vpbroadcastd  0x1d3e(%rip),%ymm3        # 2e14 <_sk_exclusion_hsw_8bit+0x17a>
   .byte  197,237,235,211                     // vpor          %ymm3,%ymm2,%ymm2
   .byte  197,213,235,219                     // vpor          %ymm3,%ymm5,%ymm3
   .byte  72,173                              // lods          %ds:(%rsi),%rax
@@ -57882,7 +57882,7 @@ _sk_srcover_rgba_8888_hsw_8bit:
   .byte  15,133,222,0,0,0                    // jne           1303 <_sk_srcover_rgba_8888_hsw_8bit+0x103>
   .byte  196,33,126,111,76,138,32            // vmovdqu       0x20(%rdx,%r9,4),%ymm9
   .byte  196,33,126,111,28,138               // vmovdqu       (%rdx,%r9,4),%ymm11
-  .byte  197,253,111,53,134,24,0,0           // vmovdqa       0x1886(%rip),%ymm6        # 2ac0 <_sk_darken_hsw_8bit+0x2c3>
+  .byte  197,253,111,53,6,29,0,0             // vmovdqa       0x1d06(%rip),%ymm6        # 2f40 <_sk_exclusion_hsw_8bit+0x2a6>
   .byte  196,226,117,0,254                   // vpshufb       %ymm6,%ymm1,%ymm7
   .byte  196,226,125,0,246                   // vpshufb       %ymm6,%ymm0,%ymm6
   .byte  196,66,125,48,195                   // vpmovzxbw     %xmm11,%ymm8
@@ -58090,7 +58090,7 @@ FUNCTION(_sk_scale_1_float_hsw_8bit)
 _sk_scale_1_float_hsw_8bit:
   .byte  72,173                              // lods          %ds:(%rsi),%rax
   .byte  197,250,16,32                       // vmovss        (%rax),%xmm4
-  .byte  197,218,89,37,2,20,0,0              // vmulss        0x1402(%rip),%xmm4,%xmm4        # 2998 <_sk_darken_hsw_8bit+0x19b>
+  .byte  197,218,89,37,130,24,0,0            // vmulss        0x1882(%rip),%xmm4,%xmm4        # 2e18 <_sk_exclusion_hsw_8bit+0x17e>
   .byte  197,250,44,196                      // vcvttss2si    %xmm4,%eax
   .byte  197,249,110,224                     // vmovd         %eax,%xmm4
   .byte  196,226,125,120,228                 // vpbroadcastb  %xmm4,%ymm4
@@ -58100,7 +58100,7 @@ _sk_scale_1_float_hsw_8bit:
   .byte  196,226,125,48,241                  // vpmovzxbw     %xmm1,%ymm6
   .byte  196,227,125,57,201,1                // vextracti128  $0x1,%ymm1,%xmm1
   .byte  196,226,125,48,201                  // vpmovzxbw     %xmm1,%ymm1
-  .byte  197,221,219,37,21,21,0,0            // vpand         0x1515(%rip),%ymm4,%ymm4        # 2ae0 <_sk_darken_hsw_8bit+0x2e3>
+  .byte  197,221,219,37,149,25,0,0           // vpand         0x1995(%rip),%ymm4,%ymm4        # 2f60 <_sk_exclusion_hsw_8bit+0x2c6>
   .byte  197,221,213,249                     // vpmullw       %ymm1,%ymm4,%ymm7
   .byte  197,93,213,198                      // vpmullw       %ymm6,%ymm4,%ymm8
   .byte  197,93,213,200                      // vpmullw       %ymm0,%ymm4,%ymm9
@@ -58139,7 +58139,7 @@ _sk_scale_u8_hsw_8bit:
   .byte  196,226,125,49,236                  // vpmovzxbd     %xmm4,%ymm5
   .byte  197,249,112,228,78                  // vpshufd       $0x4e,%xmm4,%xmm4
   .byte  196,226,125,49,228                  // vpmovzxbd     %xmm4,%ymm4
-  .byte  197,253,111,53,159,20,0,0           // vmovdqa       0x149f(%rip),%ymm6        # 2b00 <_sk_darken_hsw_8bit+0x303>
+  .byte  197,253,111,53,31,25,0,0            // vmovdqa       0x191f(%rip),%ymm6        # 2f80 <_sk_exclusion_hsw_8bit+0x2e6>
   .byte  196,226,93,0,230                    // vpshufb       %ymm6,%ymm4,%ymm4
   .byte  196,226,85,0,238                    // vpshufb       %ymm6,%ymm5,%ymm5
   .byte  196,226,125,48,240                  // vpmovzxbw     %xmm0,%ymm6
@@ -58256,7 +58256,7 @@ FUNCTION(_sk_lerp_1_float_hsw_8bit)
 _sk_lerp_1_float_hsw_8bit:
   .byte  72,173                              // lods          %ds:(%rsi),%rax
   .byte  197,250,16,32                       // vmovss        (%rax),%xmm4
-  .byte  197,218,89,37,102,17,0,0            // vmulss        0x1166(%rip),%xmm4,%xmm4        # 299c <_sk_darken_hsw_8bit+0x19f>
+  .byte  197,218,89,37,230,21,0,0            // vmulss        0x15e6(%rip),%xmm4,%xmm4        # 2e1c <_sk_exclusion_hsw_8bit+0x182>
   .byte  197,250,44,196                      // vcvttss2si    %xmm4,%eax
   .byte  197,249,110,224                     // vmovd         %eax,%xmm4
   .byte  196,226,125,120,228                 // vpbroadcastb  %xmm4,%ymm4
@@ -58266,7 +58266,7 @@ _sk_lerp_1_float_hsw_8bit:
   .byte  196,226,125,48,241                  // vpmovzxbw     %xmm1,%ymm6
   .byte  196,227,125,57,201,1                // vextracti128  $0x1,%ymm1,%xmm1
   .byte  196,226,125,48,201                  // vpmovzxbw     %xmm1,%ymm1
-  .byte  197,221,219,61,181,18,0,0           // vpand         0x12b5(%rip),%ymm4,%ymm7        # 2b20 <_sk_darken_hsw_8bit+0x323>
+  .byte  197,221,219,61,53,23,0,0            // vpand         0x1735(%rip),%ymm4,%ymm7        # 2fa0 <_sk_exclusion_hsw_8bit+0x306>
   .byte  197,69,213,193                      // vpmullw       %ymm1,%ymm7,%ymm8
   .byte  197,69,213,206                      // vpmullw       %ymm6,%ymm7,%ymm9
   .byte  197,69,213,208                      // vpmullw       %ymm0,%ymm7,%ymm10
@@ -58336,7 +58336,7 @@ _sk_lerp_u8_hsw_8bit:
   .byte  196,226,125,49,236                  // vpmovzxbd     %xmm4,%ymm5
   .byte  197,249,112,228,78                  // vpshufd       $0x4e,%xmm4,%xmm4
   .byte  196,226,125,49,228                  // vpmovzxbd     %xmm4,%ymm4
-  .byte  197,253,111,53,170,17,0,0           // vmovdqa       0x11aa(%rip),%ymm6        # 2b40 <_sk_darken_hsw_8bit+0x343>
+  .byte  197,253,111,53,42,22,0,0            // vmovdqa       0x162a(%rip),%ymm6        # 2fc0 <_sk_exclusion_hsw_8bit+0x326>
   .byte  196,98,93,0,206                     // vpshufb       %ymm6,%ymm4,%ymm9
   .byte  196,98,85,0,222                     // vpshufb       %ymm6,%ymm5,%ymm11
   .byte  196,226,125,48,240                  // vpmovzxbw     %xmm0,%ymm6
@@ -58505,7 +58505,7 @@ HIDDEN _sk_black_color_hsw_8bit
 FUNCTION(_sk_black_color_hsw_8bit)
 _sk_black_color_hsw_8bit:
   .byte  72,173                              // lods          %ds:(%rsi),%rax
-  .byte  196,226,125,24,5,117,13,0,0         // vbroadcastss  0xd75(%rip),%ymm0        # 29a0 <_sk_darken_hsw_8bit+0x1a3>
+  .byte  196,226,125,24,5,245,17,0,0         // vbroadcastss  0x11f5(%rip),%ymm0        # 2e20 <_sk_exclusion_hsw_8bit+0x186>
   .byte  197,252,40,200                      // vmovaps       %ymm0,%ymm1
   .byte  255,224                             // jmpq          *%rax
 
@@ -58531,7 +58531,7 @@ HIDDEN _sk_srcatop_hsw_8bit
 .globl _sk_srcatop_hsw_8bit
 FUNCTION(_sk_srcatop_hsw_8bit)
 _sk_srcatop_hsw_8bit:
-  .byte  197,125,111,5,15,15,0,0             // vmovdqa       0xf0f(%rip),%ymm8        # 2b60 <_sk_darken_hsw_8bit+0x363>
+  .byte  197,125,111,5,143,19,0,0            // vmovdqa       0x138f(%rip),%ymm8        # 2fe0 <_sk_exclusion_hsw_8bit+0x346>
   .byte  196,194,101,0,224                   // vpshufb       %ymm8,%ymm3,%ymm4
   .byte  196,194,109,0,232                   // vpshufb       %ymm8,%ymm2,%ymm5
   .byte  196,98,125,48,208                   // vpmovzxbw     %xmm0,%ymm10
@@ -58608,7 +58608,7 @@ HIDDEN _sk_dstatop_hsw_8bit
 .globl _sk_dstatop_hsw_8bit
 FUNCTION(_sk_dstatop_hsw_8bit)
 _sk_dstatop_hsw_8bit:
-  .byte  197,125,111,5,202,13,0,0            // vmovdqa       0xdca(%rip),%ymm8        # 2b80 <_sk_darken_hsw_8bit+0x383>
+  .byte  197,125,111,5,74,18,0,0             // vmovdqa       0x124a(%rip),%ymm8        # 3000 <_sk_exclusion_hsw_8bit+0x366>
   .byte  196,194,117,0,224                   // vpshufb       %ymm8,%ymm1,%ymm4
   .byte  196,194,125,0,232                   // vpshufb       %ymm8,%ymm0,%ymm5
   .byte  196,98,125,48,210                   // vpmovzxbw     %xmm2,%ymm10
@@ -58685,7 +58685,7 @@ HIDDEN _sk_srcin_hsw_8bit
 .globl _sk_srcin_hsw_8bit
 FUNCTION(_sk_srcin_hsw_8bit)
 _sk_srcin_hsw_8bit:
-  .byte  197,253,111,37,129,12,0,0           // vmovdqa       0xc81(%rip),%ymm4        # 2ba0 <_sk_darken_hsw_8bit+0x3a3>
+  .byte  197,253,111,37,1,17,0,0             // vmovdqa       0x1101(%rip),%ymm4        # 3020 <_sk_exclusion_hsw_8bit+0x386>
   .byte  196,226,101,0,236                   // vpshufb       %ymm4,%ymm3,%ymm5
   .byte  196,226,109,0,228                   // vpshufb       %ymm4,%ymm2,%ymm4
   .byte  196,226,125,48,240                  // vpmovzxbw     %xmm0,%ymm6
@@ -58725,7 +58725,7 @@ HIDDEN _sk_dstin_hsw_8bit
 .globl _sk_dstin_hsw_8bit
 FUNCTION(_sk_dstin_hsw_8bit)
 _sk_dstin_hsw_8bit:
-  .byte  197,253,111,37,247,11,0,0           // vmovdqa       0xbf7(%rip),%ymm4        # 2bc0 <_sk_darken_hsw_8bit+0x3c3>
+  .byte  197,253,111,37,119,16,0,0           // vmovdqa       0x1077(%rip),%ymm4        # 3040 <_sk_exclusion_hsw_8bit+0x3a6>
   .byte  196,226,117,0,204                   // vpshufb       %ymm4,%ymm1,%ymm1
   .byte  196,226,125,0,196                   // vpshufb       %ymm4,%ymm0,%ymm0
   .byte  196,226,125,48,226                  // vpmovzxbw     %xmm2,%ymm4
@@ -58765,7 +58765,7 @@ HIDDEN _sk_srcout_hsw_8bit
 .globl _sk_srcout_hsw_8bit
 FUNCTION(_sk_srcout_hsw_8bit)
 _sk_srcout_hsw_8bit:
-  .byte  197,253,111,37,107,11,0,0           // vmovdqa       0xb6b(%rip),%ymm4        # 2be0 <_sk_darken_hsw_8bit+0x3e3>
+  .byte  197,253,111,37,235,15,0,0           // vmovdqa       0xfeb(%rip),%ymm4        # 3060 <_sk_exclusion_hsw_8bit+0x3c6>
   .byte  196,226,109,0,236                   // vpshufb       %ymm4,%ymm2,%ymm5
   .byte  196,226,101,0,228                   // vpshufb       %ymm4,%ymm3,%ymm4
   .byte  197,205,118,246                     // vpcmpeqd      %ymm6,%ymm6,%ymm6
@@ -58808,7 +58808,7 @@ HIDDEN _sk_dstout_hsw_8bit
 .globl _sk_dstout_hsw_8bit
 FUNCTION(_sk_dstout_hsw_8bit)
 _sk_dstout_hsw_8bit:
-  .byte  197,253,111,37,213,10,0,0           // vmovdqa       0xad5(%rip),%ymm4        # 2c00 <_sk_darken_hsw_8bit+0x403>
+  .byte  197,253,111,37,85,15,0,0            // vmovdqa       0xf55(%rip),%ymm4        # 3080 <_sk_exclusion_hsw_8bit+0x3e6>
   .byte  196,226,125,0,196                   // vpshufb       %ymm4,%ymm0,%ymm0
   .byte  196,226,117,0,204                   // vpshufb       %ymm4,%ymm1,%ymm1
   .byte  197,221,118,228                     // vpcmpeqd      %ymm4,%ymm4,%ymm4
@@ -58851,7 +58851,7 @@ HIDDEN _sk_srcover_hsw_8bit
 .globl _sk_srcover_hsw_8bit
 FUNCTION(_sk_srcover_hsw_8bit)
 _sk_srcover_hsw_8bit:
-  .byte  197,253,111,37,61,10,0,0            // vmovdqa       0xa3d(%rip),%ymm4        # 2c20 <_sk_darken_hsw_8bit+0x423>
+  .byte  197,253,111,37,189,14,0,0           // vmovdqa       0xebd(%rip),%ymm4        # 30a0 <_sk_exclusion_hsw_8bit+0x406>
   .byte  196,226,117,0,236                   // vpshufb       %ymm4,%ymm1,%ymm5
   .byte  196,226,125,0,228                   // vpshufb       %ymm4,%ymm0,%ymm4
   .byte  196,98,125,48,202                   // vpmovzxbw     %xmm2,%ymm9
@@ -58895,7 +58895,7 @@ HIDDEN _sk_dstover_hsw_8bit
 .globl _sk_dstover_hsw_8bit
 FUNCTION(_sk_dstover_hsw_8bit)
 _sk_dstover_hsw_8bit:
-  .byte  197,253,111,37,158,9,0,0            // vmovdqa       0x99e(%rip),%ymm4        # 2c40 <_sk_darken_hsw_8bit+0x443>
+  .byte  197,253,111,37,30,14,0,0            // vmovdqa       0xe1e(%rip),%ymm4        # 30c0 <_sk_exclusion_hsw_8bit+0x426>
   .byte  196,226,101,0,236                   // vpshufb       %ymm4,%ymm3,%ymm5
   .byte  196,226,109,0,228                   // vpshufb       %ymm4,%ymm2,%ymm4
   .byte  196,98,125,48,200                   // vpmovzxbw     %xmm0,%ymm9
@@ -58978,7 +58978,7 @@ FUNCTION(_sk_multiply_hsw_8bit)
 _sk_multiply_hsw_8bit:
   .byte  197,253,111,243                     // vmovdqa       %ymm3,%ymm6
   .byte  197,253,111,218                     // vmovdqa       %ymm2,%ymm3
-  .byte  197,125,111,13,95,8,0,0             // vmovdqa       0x85f(%rip),%ymm9        # 2c60 <_sk_darken_hsw_8bit+0x463>
+  .byte  197,125,111,13,223,12,0,0           // vmovdqa       0xcdf(%rip),%ymm9        # 30e0 <_sk_exclusion_hsw_8bit+0x446>
   .byte  196,194,101,0,225                   // vpshufb       %ymm9,%ymm3,%ymm4
   .byte  196,194,77,0,233                    // vpshufb       %ymm9,%ymm6,%ymm5
   .byte  196,65,45,118,210                   // vpcmpeqd      %ymm10,%ymm10,%ymm10
@@ -59122,7 +59122,7 @@ HIDDEN _sk_xor__hsw_8bit
 .globl _sk_xor__hsw_8bit
 FUNCTION(_sk_xor__hsw_8bit)
 _sk_xor__hsw_8bit:
-  .byte  197,125,111,13,237,5,0,0            // vmovdqa       0x5ed(%rip),%ymm9        # 2c80 <_sk_darken_hsw_8bit+0x483>
+  .byte  197,125,111,13,109,10,0,0           // vmovdqa       0xa6d(%rip),%ymm9        # 3100 <_sk_exclusion_hsw_8bit+0x466>
   .byte  196,194,109,0,225                   // vpshufb       %ymm9,%ymm2,%ymm4
   .byte  196,194,101,0,249                   // vpshufb       %ymm9,%ymm3,%ymm7
   .byte  196,65,37,118,219                   // vpcmpeqd      %ymm11,%ymm11,%ymm11
@@ -59201,7 +59201,7 @@ HIDDEN _sk_darken_hsw_8bit
 .globl _sk_darken_hsw_8bit
 FUNCTION(_sk_darken_hsw_8bit)
 _sk_darken_hsw_8bit:
-  .byte  197,125,111,5,155,4,0,0             // vmovdqa       0x49b(%rip),%ymm8        # 2ca0 <_sk_darken_hsw_8bit+0x4a3>
+  .byte  197,125,111,5,27,9,0,0              // vmovdqa       0x91b(%rip),%ymm8        # 3120 <_sk_exclusion_hsw_8bit+0x486>
   .byte  196,194,101,0,224                   // vpshufb       %ymm8,%ymm3,%ymm4
   .byte  196,194,109,0,240                   // vpshufb       %ymm8,%ymm2,%ymm6
   .byte  196,98,125,48,208                   // vpmovzxbw     %xmm0,%ymm10
@@ -59274,15 +59274,258 @@ _sk_darken_hsw_8bit:
   .byte  197,253,248,246                     // vpsubb        %ymm6,%ymm0,%ymm6
   .byte  197,245,248,205                     // vpsubb        %ymm5,%ymm1,%ymm1
   .byte  197,253,248,196                     // vpsubb        %ymm4,%ymm0,%ymm0
-  .byte  196,226,125,88,37,48,0,0,0          // vpbroadcastd  0x30(%rip),%ymm4        # 29a4 <_sk_darken_hsw_8bit+0x1a7>
+  .byte  196,226,125,88,37,176,4,0,0         // vpbroadcastd  0x4b0(%rip),%ymm4        # 2e24 <_sk_exclusion_hsw_8bit+0x18a>
   .byte  196,227,125,76,198,64               // vpblendvb     %ymm4,%ymm6,%ymm0,%ymm0
   .byte  196,227,117,76,207,64               // vpblendvb     %ymm4,%ymm7,%ymm1,%ymm1
   .byte  72,173                              // lods          %ds:(%rsi),%rax
   .byte  255,224                             // jmpq          *%rax
 
+HIDDEN _sk_lighten_hsw_8bit
+.globl _sk_lighten_hsw_8bit
+FUNCTION(_sk_lighten_hsw_8bit)
+_sk_lighten_hsw_8bit:
+  .byte  197,125,111,5,180,7,0,0             // vmovdqa       0x7b4(%rip),%ymm8        # 3140 <_sk_exclusion_hsw_8bit+0x4a6>
+  .byte  196,194,101,0,224                   // vpshufb       %ymm8,%ymm3,%ymm4
+  .byte  196,194,109,0,240                   // vpshufb       %ymm8,%ymm2,%ymm6
+  .byte  196,98,125,48,208                   // vpmovzxbw     %xmm0,%ymm10
+  .byte  196,227,125,57,197,1                // vextracti128  $0x1,%ymm0,%xmm5
+  .byte  196,226,125,48,237                  // vpmovzxbw     %xmm5,%ymm5
+  .byte  196,98,125,48,201                   // vpmovzxbw     %xmm1,%ymm9
+  .byte  196,227,125,57,207,1                // vextracti128  $0x1,%ymm1,%xmm7
+  .byte  196,226,125,48,255                  // vpmovzxbw     %xmm7,%ymm7
+  .byte  196,98,125,48,222                   // vpmovzxbw     %xmm6,%ymm11
+  .byte  196,227,125,57,246,1                // vextracti128  $0x1,%ymm6,%xmm6
+  .byte  196,226,125,48,246                  // vpmovzxbw     %xmm6,%ymm6
+  .byte  196,98,125,48,228                   // vpmovzxbw     %xmm4,%ymm12
+  .byte  196,227,125,57,228,1                // vextracti128  $0x1,%ymm4,%xmm4
+  .byte  196,226,125,48,228                  // vpmovzxbw     %xmm4,%ymm4
+  .byte  197,221,213,231                     // vpmullw       %ymm7,%ymm4,%ymm4
+  .byte  196,65,29,213,225                   // vpmullw       %ymm9,%ymm12,%ymm12
+  .byte  197,205,213,245                     // vpmullw       %ymm5,%ymm6,%ymm6
+  .byte  196,65,37,213,218                   // vpmullw       %ymm10,%ymm11,%ymm11
+  .byte  196,65,37,253,210                   // vpaddw        %ymm10,%ymm11,%ymm10
+  .byte  197,205,253,237                     // vpaddw        %ymm5,%ymm6,%ymm5
+  .byte  196,193,29,253,241                  // vpaddw        %ymm9,%ymm12,%ymm6
+  .byte  197,221,253,231                     // vpaddw        %ymm7,%ymm4,%ymm4
+  .byte  197,197,113,212,8                   // vpsrlw        $0x8,%ymm4,%ymm7
+  .byte  197,205,113,214,8                   // vpsrlw        $0x8,%ymm6,%ymm6
+  .byte  197,221,113,213,8                   // vpsrlw        $0x8,%ymm5,%ymm4
+  .byte  196,193,85,113,210,8                // vpsrlw        $0x8,%ymm10,%ymm5
+  .byte  196,99,85,56,204,1                  // vinserti128   $0x1,%xmm4,%ymm5,%ymm9
+  .byte  196,227,85,70,228,49                // vperm2i128    $0x31,%ymm4,%ymm5,%ymm4
+  .byte  197,53,103,204                      // vpackuswb     %ymm4,%ymm9,%ymm9
+  .byte  196,227,77,56,239,1                 // vinserti128   $0x1,%xmm7,%ymm6,%ymm5
+  .byte  196,227,77,70,247,49                // vperm2i128    $0x31,%ymm7,%ymm6,%ymm6
+  .byte  197,85,103,222                      // vpackuswb     %ymm6,%ymm5,%ymm11
+  .byte  196,194,117,0,232                   // vpshufb       %ymm8,%ymm1,%ymm5
+  .byte  196,194,125,0,248                   // vpshufb       %ymm8,%ymm0,%ymm7
+  .byte  196,98,125,48,194                   // vpmovzxbw     %xmm2,%ymm8
+  .byte  196,227,125,57,212,1                // vextracti128  $0x1,%ymm2,%xmm4
+  .byte  196,226,125,48,228                  // vpmovzxbw     %xmm4,%ymm4
+  .byte  196,98,125,48,211                   // vpmovzxbw     %xmm3,%ymm10
+  .byte  196,227,125,57,222,1                // vextracti128  $0x1,%ymm3,%xmm6
+  .byte  196,226,125,48,246                  // vpmovzxbw     %xmm6,%ymm6
+  .byte  196,98,125,48,231                   // vpmovzxbw     %xmm7,%ymm12
+  .byte  196,227,125,57,255,1                // vextracti128  $0x1,%ymm7,%xmm7
+  .byte  196,226,125,48,255                  // vpmovzxbw     %xmm7,%ymm7
+  .byte  196,98,125,48,237                   // vpmovzxbw     %xmm5,%ymm13
+  .byte  196,227,125,57,237,1                // vextracti128  $0x1,%ymm5,%xmm5
+  .byte  196,226,125,48,237                  // vpmovzxbw     %xmm5,%ymm5
+  .byte  197,205,213,237                     // vpmullw       %ymm5,%ymm6,%ymm5
+  .byte  196,65,45,213,237                   // vpmullw       %ymm13,%ymm10,%ymm13
+  .byte  197,221,213,255                     // vpmullw       %ymm7,%ymm4,%ymm7
+  .byte  196,65,61,213,228                   // vpmullw       %ymm12,%ymm8,%ymm12
+  .byte  196,65,29,253,192                   // vpaddw        %ymm8,%ymm12,%ymm8
+  .byte  197,197,253,228                     // vpaddw        %ymm4,%ymm7,%ymm4
+  .byte  196,193,21,253,250                  // vpaddw        %ymm10,%ymm13,%ymm7
+  .byte  197,213,253,238                     // vpaddw        %ymm6,%ymm5,%ymm5
+  .byte  197,213,113,213,8                   // vpsrlw        $0x8,%ymm5,%ymm5
+  .byte  197,205,113,215,8                   // vpsrlw        $0x8,%ymm7,%ymm6
+  .byte  197,221,113,212,8                   // vpsrlw        $0x8,%ymm4,%ymm4
+  .byte  196,193,69,113,208,8                // vpsrlw        $0x8,%ymm8,%ymm7
+  .byte  196,99,69,56,196,1                  // vinserti128   $0x1,%xmm4,%ymm7,%ymm8
+  .byte  196,227,69,70,228,49                // vperm2i128    $0x31,%ymm4,%ymm7,%ymm4
+  .byte  197,189,103,228                     // vpackuswb     %ymm4,%ymm8,%ymm4
+  .byte  196,227,77,56,253,1                 // vinserti128   $0x1,%xmm5,%ymm6,%ymm7
+  .byte  196,227,77,70,237,49                // vperm2i128    $0x31,%ymm5,%ymm6,%ymm5
+  .byte  197,197,103,237                     // vpackuswb     %ymm5,%ymm7,%ymm5
+  .byte  197,181,218,244                     // vpminub       %ymm4,%ymm9,%ymm6
+  .byte  197,165,218,253                     // vpminub       %ymm5,%ymm11,%ymm7
+  .byte  197,237,252,192                     // vpaddb        %ymm0,%ymm2,%ymm0
+  .byte  197,229,252,201                     // vpaddb        %ymm1,%ymm3,%ymm1
+  .byte  197,245,248,255                     // vpsubb        %ymm7,%ymm1,%ymm7
+  .byte  197,253,248,246                     // vpsubb        %ymm6,%ymm0,%ymm6
+  .byte  197,245,248,205                     // vpsubb        %ymm5,%ymm1,%ymm1
+  .byte  197,253,248,196                     // vpsubb        %ymm4,%ymm0,%ymm0
+  .byte  196,226,125,88,37,45,3,0,0          // vpbroadcastd  0x32d(%rip),%ymm4        # 2e28 <_sk_exclusion_hsw_8bit+0x18e>
+  .byte  196,227,125,76,198,64               // vpblendvb     %ymm4,%ymm6,%ymm0,%ymm0
+  .byte  196,227,117,76,207,64               // vpblendvb     %ymm4,%ymm7,%ymm1,%ymm1
+  .byte  72,173                              // lods          %ds:(%rsi),%rax
+  .byte  255,224                             // jmpq          *%rax
+
+HIDDEN _sk_difference_hsw_8bit
+.globl _sk_difference_hsw_8bit
+FUNCTION(_sk_difference_hsw_8bit)
+_sk_difference_hsw_8bit:
+  .byte  197,125,111,5,77,6,0,0              // vmovdqa       0x64d(%rip),%ymm8        # 3160 <_sk_exclusion_hsw_8bit+0x4c6>
+  .byte  196,194,101,0,224                   // vpshufb       %ymm8,%ymm3,%ymm4
+  .byte  196,194,109,0,240                   // vpshufb       %ymm8,%ymm2,%ymm6
+  .byte  196,98,125,48,208                   // vpmovzxbw     %xmm0,%ymm10
+  .byte  196,227,125,57,197,1                // vextracti128  $0x1,%ymm0,%xmm5
+  .byte  196,226,125,48,237                  // vpmovzxbw     %xmm5,%ymm5
+  .byte  196,98,125,48,201                   // vpmovzxbw     %xmm1,%ymm9
+  .byte  196,227,125,57,207,1                // vextracti128  $0x1,%ymm1,%xmm7
+  .byte  196,226,125,48,255                  // vpmovzxbw     %xmm7,%ymm7
+  .byte  196,98,125,48,222                   // vpmovzxbw     %xmm6,%ymm11
+  .byte  196,227,125,57,246,1                // vextracti128  $0x1,%ymm6,%xmm6
+  .byte  196,226,125,48,246                  // vpmovzxbw     %xmm6,%ymm6
+  .byte  196,98,125,48,228                   // vpmovzxbw     %xmm4,%ymm12
+  .byte  196,227,125,57,228,1                // vextracti128  $0x1,%ymm4,%xmm4
+  .byte  196,226,125,48,228                  // vpmovzxbw     %xmm4,%ymm4
+  .byte  197,221,213,231                     // vpmullw       %ymm7,%ymm4,%ymm4
+  .byte  196,65,29,213,225                   // vpmullw       %ymm9,%ymm12,%ymm12
+  .byte  197,205,213,245                     // vpmullw       %ymm5,%ymm6,%ymm6
+  .byte  196,65,37,213,218                   // vpmullw       %ymm10,%ymm11,%ymm11
+  .byte  196,65,37,253,210                   // vpaddw        %ymm10,%ymm11,%ymm10
+  .byte  197,205,253,237                     // vpaddw        %ymm5,%ymm6,%ymm5
+  .byte  196,193,29,253,241                  // vpaddw        %ymm9,%ymm12,%ymm6
+  .byte  197,221,253,231                     // vpaddw        %ymm7,%ymm4,%ymm4
+  .byte  197,197,113,212,8                   // vpsrlw        $0x8,%ymm4,%ymm7
+  .byte  197,205,113,214,8                   // vpsrlw        $0x8,%ymm6,%ymm6
+  .byte  197,221,113,213,8                   // vpsrlw        $0x8,%ymm5,%ymm4
+  .byte  196,193,85,113,210,8                // vpsrlw        $0x8,%ymm10,%ymm5
+  .byte  196,99,85,56,204,1                  // vinserti128   $0x1,%xmm4,%ymm5,%ymm9
+  .byte  196,227,85,70,228,49                // vperm2i128    $0x31,%ymm4,%ymm5,%ymm4
+  .byte  197,53,103,204                      // vpackuswb     %ymm4,%ymm9,%ymm9
+  .byte  196,227,77,56,239,1                 // vinserti128   $0x1,%xmm7,%ymm6,%ymm5
+  .byte  196,227,77,70,247,49                // vperm2i128    $0x31,%ymm7,%ymm6,%ymm6
+  .byte  197,85,103,222                      // vpackuswb     %ymm6,%ymm5,%ymm11
+  .byte  196,194,117,0,232                   // vpshufb       %ymm8,%ymm1,%ymm5
+  .byte  196,194,125,0,248                   // vpshufb       %ymm8,%ymm0,%ymm7
+  .byte  196,98,125,48,194                   // vpmovzxbw     %xmm2,%ymm8
+  .byte  196,227,125,57,212,1                // vextracti128  $0x1,%ymm2,%xmm4
+  .byte  196,226,125,48,228                  // vpmovzxbw     %xmm4,%ymm4
+  .byte  196,98,125,48,211                   // vpmovzxbw     %xmm3,%ymm10
+  .byte  196,227,125,57,222,1                // vextracti128  $0x1,%ymm3,%xmm6
+  .byte  196,226,125,48,246                  // vpmovzxbw     %xmm6,%ymm6
+  .byte  196,98,125,48,231                   // vpmovzxbw     %xmm7,%ymm12
+  .byte  196,227,125,57,255,1                // vextracti128  $0x1,%ymm7,%xmm7
+  .byte  196,226,125,48,255                  // vpmovzxbw     %xmm7,%ymm7
+  .byte  196,98,125,48,237                   // vpmovzxbw     %xmm5,%ymm13
+  .byte  196,227,125,57,237,1                // vextracti128  $0x1,%ymm5,%xmm5
+  .byte  196,226,125,48,237                  // vpmovzxbw     %xmm5,%ymm5
+  .byte  197,205,213,237                     // vpmullw       %ymm5,%ymm6,%ymm5
+  .byte  196,65,45,213,237                   // vpmullw       %ymm13,%ymm10,%ymm13
+  .byte  197,221,213,255                     // vpmullw       %ymm7,%ymm4,%ymm7
+  .byte  196,65,61,213,228                   // vpmullw       %ymm12,%ymm8,%ymm12
+  .byte  196,65,29,253,192                   // vpaddw        %ymm8,%ymm12,%ymm8
+  .byte  197,197,253,228                     // vpaddw        %ymm4,%ymm7,%ymm4
+  .byte  196,193,21,253,250                  // vpaddw        %ymm10,%ymm13,%ymm7
+  .byte  197,213,253,238                     // vpaddw        %ymm6,%ymm5,%ymm5
+  .byte  197,213,113,213,8                   // vpsrlw        $0x8,%ymm5,%ymm5
+  .byte  197,205,113,215,8                   // vpsrlw        $0x8,%ymm7,%ymm6
+  .byte  197,221,113,212,8                   // vpsrlw        $0x8,%ymm4,%ymm4
+  .byte  196,193,69,113,208,8                // vpsrlw        $0x8,%ymm8,%ymm7
+  .byte  196,99,69,56,196,1                  // vinserti128   $0x1,%xmm4,%ymm7,%ymm8
+  .byte  196,227,69,70,228,49                // vperm2i128    $0x31,%ymm4,%ymm7,%ymm4
+  .byte  197,189,103,228                     // vpackuswb     %ymm4,%ymm8,%ymm4
+  .byte  196,227,77,56,253,1                 // vinserti128   $0x1,%xmm5,%ymm6,%ymm7
+  .byte  196,227,77,70,237,49                // vperm2i128    $0x31,%ymm5,%ymm6,%ymm5
+  .byte  197,197,103,237                     // vpackuswb     %ymm5,%ymm7,%ymm5
+  .byte  197,165,218,245                     // vpminub       %ymm5,%ymm11,%ymm6
+  .byte  197,181,218,252                     // vpminub       %ymm4,%ymm9,%ymm7
+  .byte  197,197,252,255                     // vpaddb        %ymm7,%ymm7,%ymm7
+  .byte  197,205,252,246                     // vpaddb        %ymm6,%ymm6,%ymm6
+  .byte  197,237,252,192                     // vpaddb        %ymm0,%ymm2,%ymm0
+  .byte  197,229,252,201                     // vpaddb        %ymm1,%ymm3,%ymm1
+  .byte  197,245,248,246                     // vpsubb        %ymm6,%ymm1,%ymm6
+  .byte  197,253,248,255                     // vpsubb        %ymm7,%ymm0,%ymm7
+  .byte  197,245,248,205                     // vpsubb        %ymm5,%ymm1,%ymm1
+  .byte  197,253,248,196                     // vpsubb        %ymm4,%ymm0,%ymm0
+  .byte  196,226,125,88,37,162,1,0,0         // vpbroadcastd  0x1a2(%rip),%ymm4        # 2e2c <_sk_exclusion_hsw_8bit+0x192>
+  .byte  196,227,125,76,199,64               // vpblendvb     %ymm4,%ymm7,%ymm0,%ymm0
+  .byte  196,227,117,76,206,64               // vpblendvb     %ymm4,%ymm6,%ymm1,%ymm1
+  .byte  72,173                              // lods          %ds:(%rsi),%rax
+  .byte  255,224                             // jmpq          *%rax
+
+HIDDEN _sk_exclusion_hsw_8bit
+.globl _sk_exclusion_hsw_8bit
+FUNCTION(_sk_exclusion_hsw_8bit)
+_sk_exclusion_hsw_8bit:
+  .byte  196,98,125,48,192                   // vpmovzxbw     %xmm0,%ymm8
+  .byte  196,227,125,57,196,1                // vextracti128  $0x1,%ymm0,%xmm4
+  .byte  196,98,125,48,204                   // vpmovzxbw     %xmm4,%ymm9
+  .byte  196,98,125,48,209                   // vpmovzxbw     %xmm1,%ymm10
+  .byte  196,227,125,57,204,1                // vextracti128  $0x1,%ymm1,%xmm4
+  .byte  196,98,125,48,220                   // vpmovzxbw     %xmm4,%ymm11
+  .byte  196,226,125,48,226                  // vpmovzxbw     %xmm2,%ymm4
+  .byte  196,227,125,57,213,1                // vextracti128  $0x1,%ymm2,%xmm5
+  .byte  196,226,125,48,237                  // vpmovzxbw     %xmm5,%ymm5
+  .byte  196,226,125,48,243                  // vpmovzxbw     %xmm3,%ymm6
+  .byte  196,227,125,57,223,1                // vextracti128  $0x1,%ymm3,%xmm7
+  .byte  196,226,125,48,255                  // vpmovzxbw     %xmm7,%ymm7
+  .byte  196,65,69,213,227                   // vpmullw       %ymm11,%ymm7,%ymm12
+  .byte  196,65,77,213,234                   // vpmullw       %ymm10,%ymm6,%ymm13
+  .byte  196,65,85,213,241                   // vpmullw       %ymm9,%ymm5,%ymm14
+  .byte  196,65,93,213,248                   // vpmullw       %ymm8,%ymm4,%ymm15
+  .byte  196,65,5,253,192                    // vpaddw        %ymm8,%ymm15,%ymm8
+  .byte  196,65,13,253,201                   // vpaddw        %ymm9,%ymm14,%ymm9
+  .byte  196,65,21,253,210                   // vpaddw        %ymm10,%ymm13,%ymm10
+  .byte  196,65,29,253,219                   // vpaddw        %ymm11,%ymm12,%ymm11
+  .byte  196,193,37,113,211,8                // vpsrlw        $0x8,%ymm11,%ymm11
+  .byte  196,193,45,113,210,8                // vpsrlw        $0x8,%ymm10,%ymm10
+  .byte  196,193,53,113,209,8                // vpsrlw        $0x8,%ymm9,%ymm9
+  .byte  196,193,61,113,208,8                // vpsrlw        $0x8,%ymm8,%ymm8
+  .byte  196,67,61,56,225,1                  // vinserti128   $0x1,%xmm9,%ymm8,%ymm12
+  .byte  196,67,61,70,193,49                 // vperm2i128    $0x31,%ymm9,%ymm8,%ymm8
+  .byte  196,65,29,103,192                   // vpackuswb     %ymm8,%ymm12,%ymm8
+  .byte  196,67,45,56,203,1                  // vinserti128   $0x1,%xmm11,%ymm10,%ymm9
+  .byte  196,67,45,70,211,49                 // vperm2i128    $0x31,%ymm11,%ymm10,%ymm10
+  .byte  196,65,53,103,202                   // vpackuswb     %ymm10,%ymm9,%ymm9
+  .byte  196,65,61,252,208                   // vpaddb        %ymm8,%ymm8,%ymm10
+  .byte  196,65,53,252,193                   // vpaddb        %ymm9,%ymm9,%ymm8
+  .byte  197,109,252,200                     // vpaddb        %ymm0,%ymm2,%ymm9
+  .byte  197,101,252,217                     // vpaddb        %ymm1,%ymm3,%ymm11
+  .byte  196,65,37,248,192                   // vpsubb        %ymm8,%ymm11,%ymm8
+  .byte  196,65,53,248,210                   // vpsubb        %ymm10,%ymm9,%ymm10
+  .byte  197,125,111,37,32,4,0,0             // vmovdqa       0x420(%rip),%ymm12        # 3180 <_sk_exclusion_hsw_8bit+0x4e6>
+  .byte  196,194,117,0,204                   // vpshufb       %ymm12,%ymm1,%ymm1
+  .byte  196,194,125,0,196                   // vpshufb       %ymm12,%ymm0,%ymm0
+  .byte  196,98,125,48,224                   // vpmovzxbw     %xmm0,%ymm12
+  .byte  196,227,125,57,192,1                // vextracti128  $0x1,%ymm0,%xmm0
+  .byte  196,226,125,48,192                  // vpmovzxbw     %xmm0,%ymm0
+  .byte  196,98,125,48,233                   // vpmovzxbw     %xmm1,%ymm13
+  .byte  196,227,125,57,201,1                // vextracti128  $0x1,%ymm1,%xmm1
+  .byte  196,226,125,48,201                  // vpmovzxbw     %xmm1,%ymm1
+  .byte  197,197,213,201                     // vpmullw       %ymm1,%ymm7,%ymm1
+  .byte  196,65,77,213,237                   // vpmullw       %ymm13,%ymm6,%ymm13
+  .byte  197,213,213,192                     // vpmullw       %ymm0,%ymm5,%ymm0
+  .byte  196,65,93,213,228                   // vpmullw       %ymm12,%ymm4,%ymm12
+  .byte  197,157,253,228                     // vpaddw        %ymm4,%ymm12,%ymm4
+  .byte  197,253,253,197                     // vpaddw        %ymm5,%ymm0,%ymm0
+  .byte  197,149,253,238                     // vpaddw        %ymm6,%ymm13,%ymm5
+  .byte  197,245,253,207                     // vpaddw        %ymm7,%ymm1,%ymm1
+  .byte  197,245,113,209,8                   // vpsrlw        $0x8,%ymm1,%ymm1
+  .byte  197,213,113,213,8                   // vpsrlw        $0x8,%ymm5,%ymm5
+  .byte  197,253,113,208,8                   // vpsrlw        $0x8,%ymm0,%ymm0
+  .byte  197,221,113,212,8                   // vpsrlw        $0x8,%ymm4,%ymm4
+  .byte  196,227,93,56,240,1                 // vinserti128   $0x1,%xmm0,%ymm4,%ymm6
+  .byte  196,227,93,70,192,49                // vperm2i128    $0x31,%ymm0,%ymm4,%ymm0
+  .byte  197,205,103,192                     // vpackuswb     %ymm0,%ymm6,%ymm0
+  .byte  196,227,85,56,225,1                 // vinserti128   $0x1,%xmm1,%ymm5,%ymm4
+  .byte  196,227,85,70,201,49                // vperm2i128    $0x31,%ymm1,%ymm5,%ymm1
+  .byte  197,221,103,201                     // vpackuswb     %ymm1,%ymm4,%ymm1
+  .byte  197,165,248,201                     // vpsubb        %ymm1,%ymm11,%ymm1
+  .byte  197,181,248,192                     // vpsubb        %ymm0,%ymm9,%ymm0
+  .byte  196,226,125,88,37,63,0,0,0          // vpbroadcastd  0x3f(%rip),%ymm4        # 2e30 <_sk_exclusion_hsw_8bit+0x196>
+  .byte  196,195,125,76,194,64               // vpblendvb     %ymm4,%ymm10,%ymm0,%ymm0
+  .byte  196,195,117,76,200,64               // vpblendvb     %ymm4,%ymm8,%ymm1,%ymm1
+  .byte  72,173                              // lods          %ds:(%rsi),%rax
+  .byte  255,224                             // jmpq          *%rax
+
 BALIGN4
   .byte  0,0                                 // add           %al,(%rax)
-  .byte  127,67                              // jg            29cb <_sk_darken_hsw_8bit+0x1ce>
+  .byte  127,67                              // jg            2e4b <_sk_exclusion_hsw_8bit+0x1b1>
   .byte  1,1                                 // add           %eax,(%rcx)
   .byte  1,0                                 // add           %eax,(%rax)
   .byte  0,0                                 // add           %al,(%rax)
@@ -59292,11 +59535,20 @@ BALIGN4
   .byte  0,0                                 // add           %al,(%rax)
   .byte  0,255                               // add           %bh,%bh
   .byte  0,0                                 // add           %al,(%rax)
-  .byte  127,67                              // jg            29df <_sk_darken_hsw_8bit+0x1e2>
+  .byte  127,67                              // jg            2e5f <_sk_exclusion_hsw_8bit+0x1c5>
   .byte  0,0                                 // add           %al,(%rax)
-  .byte  127,67                              // jg            29e3 <_sk_darken_hsw_8bit+0x1e6>
+  .byte  127,67                              // jg            2e63 <_sk_exclusion_hsw_8bit+0x1c9>
   .byte  0,0                                 // add           %al,(%rax)
   .byte  0,255                               // add           %bh,%bh
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
   .byte  255,0                               // incl          (%rax)
@@ -59754,6 +60006,72 @@ BALIGN32
   .byte  11,11                               // or            (%rbx),%ecx
   .byte  11,11                               // or            (%rbx),%ecx
   .byte  15                                  // (bad)
+  .byte  15                                  // (bad)
+  .byte  15                                  // (bad)
+  .byte  15,3,3                              // lsl           (%rbx),%eax
+  .byte  3,3                                 // add           (%rbx),%eax
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  11,11                               // or            (%rbx),%ecx
+  .byte  11,11                               // or            (%rbx),%ecx
+  .byte  15                                  // (bad)
+  .byte  15                                  // (bad)
+  .byte  15                                  // (bad)
+  .byte  15,3,3                              // lsl           (%rbx),%eax
+  .byte  3,3                                 // add           (%rbx),%eax
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  11,11                               // or            (%rbx),%ecx
+  .byte  11,11                               // or            (%rbx),%ecx
+  .byte  15                                  // (bad)
+  .byte  15                                  // (bad)
+  .byte  15                                  // (bad)
+  .byte  15,3,3                              // lsl           (%rbx),%eax
+  .byte  3,3                                 // add           (%rbx),%eax
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  11,11                               // or            (%rbx),%ecx
+  .byte  11,11                               // or            (%rbx),%ecx
+  .byte  15                                  // (bad)
+  .byte  15                                  // (bad)
+  .byte  15                                  // (bad)
+  .byte  15,3,3                              // lsl           (%rbx),%eax
+  .byte  3,3                                 // add           (%rbx),%eax
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  11,11                               // or            (%rbx),%ecx
+  .byte  11,11                               // or            (%rbx),%ecx
+  .byte  15                                  // (bad)
+  .byte  15                                  // (bad)
+  .byte  15                                  // (bad)
+  .byte  15,3,3                              // lsl           (%rbx),%eax
+  .byte  3,3                                 // add           (%rbx),%eax
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  11,11                               // or            (%rbx),%ecx
+  .byte  11,11                               // or            (%rbx),%ecx
+  .byte  15                                  // (bad)
+  .byte  15                                  // (bad)
+  .byte  15                                  // (bad)
+  .byte  15,3,3                              // lsl           (%rbx),%eax
+  .byte  3,3                                 // add           (%rbx),%eax
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  11,11                               // or            (%rbx),%ecx
+  .byte  11,11                               // or            (%rbx),%ecx
+  .byte  15                                  // (bad)
   .byte  15                                  // .byte         0xf
   .byte  15                                  // .byte         0xf
   .byte  15                                  // .byte         0xf
@@ -59851,7 +60169,7 @@ HIDDEN _sk_set_rgb_sse41_8bit
 FUNCTION(_sk_set_rgb_sse41_8bit)
 _sk_set_rgb_sse41_8bit:
   .byte  72,173                              // lods          %ds:(%rsi),%rax
-  .byte  243,15,16,37,209,29,0,0             // movss         0x1dd1(%rip),%xmm4        # 1e94 <_sk_darken_sse41_8bit+0x170>
+  .byte  243,15,16,37,237,33,0,0             // movss         0x21ed(%rip),%xmm4        # 22b0 <_sk_exclusion_sse41_8bit+0x137>
   .byte  243,15,16,40                        // movss         (%rax),%xmm5
   .byte  243,15,89,236                       // mulss         %xmm4,%xmm5
   .byte  243,72,15,44,205                    // cvttss2si     %xmm5,%rcx
@@ -59866,7 +60184,7 @@ _sk_set_rgb_sse41_8bit:
   .byte  9,208                               // or            %edx,%eax
   .byte  102,15,110,224                      // movd          %eax,%xmm4
   .byte  102,15,112,228,0                    // pshufd        $0x0,%xmm4,%xmm4
-  .byte  102,15,111,45,157,29,0,0            // movdqa        0x1d9d(%rip),%xmm5        # 1ea0 <_sk_darken_sse41_8bit+0x17c>
+  .byte  102,15,111,45,189,33,0,0            // movdqa        0x21bd(%rip),%xmm5        # 22c0 <_sk_exclusion_sse41_8bit+0x147>
   .byte  102,15,219,205                      // pand          %xmm5,%xmm1
   .byte  102,15,219,197                      // pand          %xmm5,%xmm0
   .byte  102,15,235,196                      // por           %xmm4,%xmm0
@@ -59880,12 +60198,12 @@ FUNCTION(_sk_premul_sse41_8bit)
 _sk_premul_sse41_8bit:
   .byte  102,15,111,225                      // movdqa        %xmm1,%xmm4
   .byte  102,15,111,232                      // movdqa        %xmm0,%xmm5
-  .byte  102,15,111,5,137,29,0,0             // movdqa        0x1d89(%rip),%xmm0        # 1eb0 <_sk_darken_sse41_8bit+0x18c>
+  .byte  102,15,111,5,169,33,0,0             // movdqa        0x21a9(%rip),%xmm0        # 22d0 <_sk_exclusion_sse41_8bit+0x157>
   .byte  102,15,111,253                      // movdqa        %xmm5,%xmm7
   .byte  102,15,56,0,248                     // pshufb        %xmm0,%xmm7
   .byte  102,15,111,244                      // movdqa        %xmm4,%xmm6
   .byte  102,15,56,0,240                     // pshufb        %xmm0,%xmm6
-  .byte  102,15,111,5,127,29,0,0             // movdqa        0x1d7f(%rip),%xmm0        # 1ec0 <_sk_darken_sse41_8bit+0x19c>
+  .byte  102,15,111,5,159,33,0,0             // movdqa        0x219f(%rip),%xmm0        # 22e0 <_sk_exclusion_sse41_8bit+0x167>
   .byte  102,15,235,240                      // por           %xmm0,%xmm6
   .byte  102,15,235,248                      // por           %xmm0,%xmm7
   .byte  102,69,15,239,192                   // pxor          %xmm8,%xmm8
@@ -59918,7 +60236,7 @@ HIDDEN _sk_swap_rb_sse41_8bit
 .globl _sk_swap_rb_sse41_8bit
 FUNCTION(_sk_swap_rb_sse41_8bit)
 _sk_swap_rb_sse41_8bit:
-  .byte  102,15,111,37,12,29,0,0             // movdqa        0x1d0c(%rip),%xmm4        # 1ed0 <_sk_darken_sse41_8bit+0x1ac>
+  .byte  102,15,111,37,44,33,0,0             // movdqa        0x212c(%rip),%xmm4        # 22f0 <_sk_exclusion_sse41_8bit+0x177>
   .byte  102,15,56,0,196                     // pshufb        %xmm4,%xmm0
   .byte  102,15,56,0,204                     // pshufb        %xmm4,%xmm1
   .byte  72,173                              // lods          %ds:(%rsi),%rax
@@ -60045,7 +60363,7 @@ _sk_load_8888_dst_sse41_8bit:
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
-  .byte  233,255,255,255,221                 // jmpq          ffffffffde000354 <_sk_darken_sse41_8bit+0xffffffffddffe630>
+  .byte  233,255,255,255,221                 // jmpq          ffffffffde000354 <_sk_exclusion_sse41_8bit+0xffffffffddffe1db>
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
   .byte  255                                 // .byte         0xff
@@ -60128,7 +60446,7 @@ _sk_load_bgra_sse41_8bit:
   .byte  117,35                              // jne           448 <_sk_load_bgra_sse41_8bit+0x44>
   .byte  243,66,15,111,76,130,16             // movdqu        0x10(%rdx,%r8,4),%xmm1
   .byte  243,66,15,111,4,130                 // movdqu        (%rdx,%r8,4),%xmm0
-  .byte  102,15,111,37,166,26,0,0            // movdqa        0x1aa6(%rip),%xmm4        # 1ee0 <_sk_darken_sse41_8bit+0x1bc>
+  .byte  102,15,111,37,198,30,0,0            // movdqa        0x1ec6(%rip),%xmm4        # 2300 <_sk_exclusion_sse41_8bit+0x187>
   .byte  102,15,56,0,196                     // pshufb        %xmm4,%xmm0
   .byte  102,15,56,0,204                     // pshufb        %xmm4,%xmm1
   .byte  72,173                              // lods          %ds:(%rsi),%rax
@@ -60191,7 +60509,7 @@ _sk_load_bgra_dst_sse41_8bit:
   .byte  117,35                              // jne           518 <_sk_load_bgra_dst_sse41_8bit+0x44>
   .byte  243,66,15,111,92,130,16             // movdqu        0x10(%rdx,%r8,4),%xmm3
   .byte  243,66,15,111,20,130                // movdqu        (%rdx,%r8,4),%xmm2
-  .byte  102,15,111,37,230,25,0,0            // movdqa        0x19e6(%rip),%xmm4        # 1ef0 <_sk_darken_sse41_8bit+0x1cc>
+  .byte  102,15,111,37,6,30,0,0              // movdqa        0x1e06(%rip),%xmm4        # 2310 <_sk_exclusion_sse41_8bit+0x197>
   .byte  102,15,56,0,212                     // pshufb        %xmm4,%xmm2
   .byte  102,15,56,0,220                     // pshufb        %xmm4,%xmm3
   .byte  72,173                              // lods          %ds:(%rsi),%rax
@@ -60250,7 +60568,7 @@ _sk_store_bgra_sse41_8bit:
   .byte  72,15,175,209                       // imul          %rcx,%rdx
   .byte  72,193,226,2                        // shl           $0x2,%rdx
   .byte  72,3,16                             // add           (%rax),%rdx
-  .byte  102,15,111,53,56,25,0,0             // movdqa        0x1938(%rip),%xmm6        # 1f00 <_sk_darken_sse41_8bit+0x1dc>
+  .byte  102,15,111,53,88,29,0,0             // movdqa        0x1d58(%rip),%xmm6        # 2320 <_sk_exclusion_sse41_8bit+0x1a7>
   .byte  102,15,111,233                      // movdqa        %xmm1,%xmm5
   .byte  102,15,56,0,238                     // pshufb        %xmm6,%xmm5
   .byte  102,15,111,224                      // movdqa        %xmm0,%xmm4
@@ -60316,7 +60634,7 @@ _sk_load_a8_sse41_8bit:
   .byte  77,133,201                          // test          %r9,%r9
   .byte  117,42                              // jne           6af <_sk_load_a8_sse41_8bit+0x47>
   .byte  102,66,15,56,48,12,2                // pmovzxbw      (%rdx,%r8,1),%xmm1
-  .byte  102,15,219,13,124,24,0,0            // pand          0x187c(%rip),%xmm1        # 1f10 <_sk_darken_sse41_8bit+0x1ec>
+  .byte  102,15,219,13,156,28,0,0            // pand          0x1c9c(%rip),%xmm1        # 2330 <_sk_exclusion_sse41_8bit+0x1b7>
   .byte  102,15,239,228                      // pxor          %xmm4,%xmm4
   .byte  102,15,56,51,193                    // pmovzxwd      %xmm1,%xmm0
   .byte  102,15,105,204                      // punpckhwd     %xmm4,%xmm1
@@ -60364,7 +60682,7 @@ _sk_load_a8_sse41_8bit:
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
-  .byte  233,255,255,255,222                 // jmpq          ffffffffdf000750 <_sk_darken_sse41_8bit+0xffffffffdeffea2c>
+  .byte  233,255,255,255,222                 // jmpq          ffffffffdf000750 <_sk_exclusion_sse41_8bit+0xffffffffdeffe5d7>
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
   .byte  255,211                             // callq         *%rbx
@@ -60389,7 +60707,7 @@ _sk_load_a8_dst_sse41_8bit:
   .byte  77,133,201                          // test          %r9,%r9
   .byte  117,42                              // jne           7a3 <_sk_load_a8_dst_sse41_8bit+0x47>
   .byte  102,66,15,56,48,28,2                // pmovzxbw      (%rdx,%r8,1),%xmm3
-  .byte  102,15,219,29,152,23,0,0            // pand          0x1798(%rip),%xmm3        # 1f20 <_sk_darken_sse41_8bit+0x1fc>
+  .byte  102,15,219,29,184,27,0,0            // pand          0x1bb8(%rip),%xmm3        # 2340 <_sk_exclusion_sse41_8bit+0x1c7>
   .byte  102,15,239,228                      // pxor          %xmm4,%xmm4
   .byte  102,15,56,51,211                    // pmovzxwd      %xmm3,%xmm2
   .byte  102,15,105,220                      // punpckhwd     %xmm4,%xmm3
@@ -60437,7 +60755,7 @@ _sk_load_a8_dst_sse41_8bit:
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
-  .byte  233,255,255,255,222                 // jmpq          ffffffffdf000844 <_sk_darken_sse41_8bit+0xffffffffdeffeb20>
+  .byte  233,255,255,255,222                 // jmpq          ffffffffdf000844 <_sk_exclusion_sse41_8bit+0xffffffffdeffe6cb>
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
   .byte  255,211                             // callq         *%rbx
@@ -60459,7 +60777,7 @@ _sk_store_a8_sse41_8bit:
   .byte  72,99,87,8                          // movslq        0x8(%rdi),%rdx
   .byte  72,15,175,209                       // imul          %rcx,%rdx
   .byte  72,3,16                             // add           (%rax),%rdx
-  .byte  102,15,111,45,192,22,0,0            // movdqa        0x16c0(%rip),%xmm5        # 1f30 <_sk_darken_sse41_8bit+0x20c>
+  .byte  102,15,111,45,224,26,0,0            // movdqa        0x1ae0(%rip),%xmm5        # 2350 <_sk_exclusion_sse41_8bit+0x1d7>
   .byte  102,15,111,241                      // movdqa        %xmm1,%xmm6
   .byte  102,15,56,0,245                     // pshufb        %xmm5,%xmm6
   .byte  102,15,111,224                      // movdqa        %xmm0,%xmm4
@@ -60467,7 +60785,7 @@ _sk_store_a8_sse41_8bit:
   .byte  102,15,108,230                      // punpcklqdq    %xmm6,%xmm4
   .byte  77,133,201                          // test          %r9,%r9
   .byte  117,19                              // jne           89e <_sk_store_a8_sse41_8bit+0x4e>
-  .byte  102,15,56,0,37,204,22,0,0           // pshufb        0x16cc(%rip),%xmm4        # 1f60 <_sk_darken_sse41_8bit+0x23c>
+  .byte  102,15,56,0,37,236,26,0,0           // pshufb        0x1aec(%rip),%xmm4        # 2380 <_sk_exclusion_sse41_8bit+0x207>
   .byte  102,66,15,214,36,2                  // movq          %xmm4,(%rdx,%r8,1)
   .byte  72,173                              // lods          %ds:(%rsi),%rax
   .byte  255,224                             // jmpq          *%rax
@@ -60483,13 +60801,13 @@ _sk_store_a8_sse41_8bit:
   .byte  102,66,15,58,20,36,2,0              // pextrb        $0x0,%xmm4,(%rdx,%r8,1)
   .byte  235,209                             // jmp           89a <_sk_store_a8_sse41_8bit+0x4a>
   .byte  102,66,15,58,20,100,2,2,4           // pextrb        $0x4,%xmm4,0x2(%rdx,%r8,1)
-  .byte  102,15,56,0,37,117,22,0,0           // pshufb        0x1675(%rip),%xmm4        # 1f50 <_sk_darken_sse41_8bit+0x22c>
+  .byte  102,15,56,0,37,149,26,0,0           // pshufb        0x1a95(%rip),%xmm4        # 2370 <_sk_exclusion_sse41_8bit+0x1f7>
   .byte  102,66,15,58,21,36,2,0              // pextrw        $0x0,%xmm4,(%rdx,%r8,1)
   .byte  235,181                             // jmp           89a <_sk_store_a8_sse41_8bit+0x4a>
   .byte  102,66,15,58,20,100,2,6,12          // pextrb        $0xc,%xmm4,0x6(%rdx,%r8,1)
   .byte  102,66,15,58,20,100,2,5,10          // pextrb        $0xa,%xmm4,0x5(%rdx,%r8,1)
   .byte  102,66,15,58,20,100,2,4,8           // pextrb        $0x8,%xmm4,0x4(%rdx,%r8,1)
-  .byte  102,15,56,0,37,55,22,0,0            // pshufb        0x1637(%rip),%xmm4        # 1f40 <_sk_darken_sse41_8bit+0x21c>
+  .byte  102,15,56,0,37,87,26,0,0            // pshufb        0x1a57(%rip),%xmm4        # 2360 <_sk_exclusion_sse41_8bit+0x1e7>
   .byte  102,66,15,126,36,2                  // movd          %xmm4,(%rdx,%r8,1)
   .byte  235,137                             // jmp           89a <_sk_store_a8_sse41_8bit+0x4a>
   .byte  15,31,0                             // nopl          (%rax)
@@ -60529,14 +60847,14 @@ _sk_load_g8_sse41_8bit:
   .byte  77,133,201                          // test          %r9,%r9
   .byte  117,66                              // jne           98f <_sk_load_g8_sse41_8bit+0x5f>
   .byte  102,66,15,56,48,12,2                // pmovzxbw      (%rdx,%r8,1),%xmm1
-  .byte  102,15,219,13,20,22,0,0             // pand          0x1614(%rip),%xmm1        # 1f70 <_sk_darken_sse41_8bit+0x24c>
+  .byte  102,15,219,13,52,26,0,0             // pand          0x1a34(%rip),%xmm1        # 2390 <_sk_exclusion_sse41_8bit+0x217>
   .byte  102,15,239,228                      // pxor          %xmm4,%xmm4
   .byte  102,15,56,51,193                    // pmovzxwd      %xmm1,%xmm0
   .byte  102,15,105,204                      // punpckhwd     %xmm4,%xmm1
-  .byte  102,15,111,37,15,22,0,0             // movdqa        0x160f(%rip),%xmm4        # 1f80 <_sk_darken_sse41_8bit+0x25c>
+  .byte  102,15,111,37,47,26,0,0             // movdqa        0x1a2f(%rip),%xmm4        # 23a0 <_sk_exclusion_sse41_8bit+0x227>
   .byte  102,15,56,64,204                    // pmulld        %xmm4,%xmm1
   .byte  102,15,56,64,196                    // pmulld        %xmm4,%xmm0
-  .byte  102,15,111,37,13,22,0,0             // movdqa        0x160d(%rip),%xmm4        # 1f90 <_sk_darken_sse41_8bit+0x26c>
+  .byte  102,15,111,37,45,26,0,0             // movdqa        0x1a2d(%rip),%xmm4        # 23b0 <_sk_exclusion_sse41_8bit+0x237>
   .byte  102,15,235,196                      // por           %xmm4,%xmm0
   .byte  102,15,235,204                      // por           %xmm4,%xmm1
   .byte  72,173                              // lods          %ds:(%rsi),%rax
@@ -60581,7 +60899,7 @@ _sk_load_g8_sse41_8bit:
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
-  .byte  232,255,255,255,221                 // callq         ffffffffde000a34 <_sk_darken_sse41_8bit+0xffffffffddffed10>
+  .byte  232,255,255,255,221                 // callq         ffffffffde000a34 <_sk_exclusion_sse41_8bit+0xffffffffddffe8bb>
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
   .byte  255,210                             // callq         *%rdx
@@ -60606,14 +60924,14 @@ _sk_load_g8_dst_sse41_8bit:
   .byte  77,133,201                          // test          %r9,%r9
   .byte  117,66                              // jne           a9f <_sk_load_g8_dst_sse41_8bit+0x5f>
   .byte  102,66,15,56,48,28,2                // pmovzxbw      (%rdx,%r8,1),%xmm3
-  .byte  102,15,219,29,52,21,0,0             // pand          0x1534(%rip),%xmm3        # 1fa0 <_sk_darken_sse41_8bit+0x27c>
+  .byte  102,15,219,29,84,25,0,0             // pand          0x1954(%rip),%xmm3        # 23c0 <_sk_exclusion_sse41_8bit+0x247>
   .byte  102,15,239,228                      // pxor          %xmm4,%xmm4
   .byte  102,15,56,51,211                    // pmovzxwd      %xmm3,%xmm2
   .byte  102,15,105,220                      // punpckhwd     %xmm4,%xmm3
-  .byte  102,15,111,37,47,21,0,0             // movdqa        0x152f(%rip),%xmm4        # 1fb0 <_sk_darken_sse41_8bit+0x28c>
+  .byte  102,15,111,37,79,25,0,0             // movdqa        0x194f(%rip),%xmm4        # 23d0 <_sk_exclusion_sse41_8bit+0x257>
   .byte  102,15,56,64,220                    // pmulld        %xmm4,%xmm3
   .byte  102,15,56,64,212                    // pmulld        %xmm4,%xmm2
-  .byte  102,15,111,37,45,21,0,0             // movdqa        0x152d(%rip),%xmm4        # 1fc0 <_sk_darken_sse41_8bit+0x29c>
+  .byte  102,15,111,37,77,25,0,0             // movdqa        0x194d(%rip),%xmm4        # 23e0 <_sk_exclusion_sse41_8bit+0x267>
   .byte  102,15,235,212                      // por           %xmm4,%xmm2
   .byte  102,15,235,220                      // por           %xmm4,%xmm3
   .byte  72,173                              // lods          %ds:(%rsi),%rax
@@ -60658,7 +60976,7 @@ _sk_load_g8_dst_sse41_8bit:
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
-  .byte  232,255,255,255,221                 // callq         ffffffffde000b44 <_sk_darken_sse41_8bit+0xffffffffddffee20>
+  .byte  232,255,255,255,221                 // callq         ffffffffde000b44 <_sk_exclusion_sse41_8bit+0xffffffffddffe9cb>
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
   .byte  255,210                             // callq         *%rdx
@@ -60686,7 +61004,7 @@ _sk_srcover_rgba_8888_sse41_8bit:
   .byte  243,70,15,111,68,138,16             // movdqu        0x10(%rdx,%r9,4),%xmm8
   .byte  243,70,15,111,12,138                // movdqu        (%rdx,%r9,4),%xmm9
   .byte  77,133,192                          // test          %r8,%r8
-  .byte  102,15,111,37,67,20,0,0             // movdqa        0x1443(%rip),%xmm4        # 1fd0 <_sk_darken_sse41_8bit+0x2ac>
+  .byte  102,15,111,37,99,24,0,0             // movdqa        0x1863(%rip),%xmm4        # 23f0 <_sk_exclusion_sse41_8bit+0x277>
   .byte  102,15,111,241                      // movdqa        %xmm1,%xmm6
   .byte  102,15,56,0,244                     // pshufb        %xmm4,%xmm6
   .byte  102,15,111,248                      // movdqa        %xmm0,%xmm7
@@ -60808,7 +61126,7 @@ _sk_scale_1_float_sse41_8bit:
   .byte  102,15,111,232                      // movdqa        %xmm0,%xmm5
   .byte  72,173                              // lods          %ds:(%rsi),%rax
   .byte  243,15,16,0                         // movss         (%rax),%xmm0
-  .byte  243,15,89,5,42,17,0,0               // mulss         0x112a(%rip),%xmm0        # 1e98 <_sk_darken_sse41_8bit+0x174>
+  .byte  243,15,89,5,70,21,0,0               // mulss         0x1546(%rip),%xmm0        # 22b4 <_sk_exclusion_sse41_8bit+0x13b>
   .byte  243,15,44,192                       // cvttss2si     %xmm0,%eax
   .byte  15,87,192                           // xorps         %xmm0,%xmm0
   .byte  102,68,15,56,48,197                 // pmovzxbw      %xmm5,%xmm8
@@ -60816,7 +61134,7 @@ _sk_scale_1_float_sse41_8bit:
   .byte  102,68,15,56,48,204                 // pmovzxbw      %xmm4,%xmm9
   .byte  102,15,104,224                      // punpckhbw     %xmm0,%xmm4
   .byte  102,15,110,240                      // movd          %eax,%xmm6
-  .byte  102,15,56,0,53,74,18,0,0            // pshufb        0x124a(%rip),%xmm6        # 1fe0 <_sk_darken_sse41_8bit+0x2bc>
+  .byte  102,15,56,0,53,106,22,0,0           // pshufb        0x166a(%rip),%xmm6        # 2400 <_sk_exclusion_sse41_8bit+0x287>
   .byte  102,15,111,206                      // movdqa        %xmm6,%xmm1
   .byte  102,65,15,213,201                   // pmullw        %xmm9,%xmm1
   .byte  102,15,111,198                      // movdqa        %xmm6,%xmm0
@@ -60851,11 +61169,11 @@ _sk_scale_u8_sse41_8bit:
   .byte  77,133,201                          // test          %r9,%r9
   .byte  15,133,160,0,0,0                    // jne           ea7 <_sk_scale_u8_sse41_8bit+0xc1>
   .byte  102,66,15,56,48,52,2                // pmovzxbw      (%rdx,%r8,1),%xmm6
-  .byte  102,15,219,53,218,17,0,0            // pand          0x11da(%rip),%xmm6        # 1ff0 <_sk_darken_sse41_8bit+0x2cc>
+  .byte  102,15,219,53,250,21,0,0            // pand          0x15fa(%rip),%xmm6        # 2410 <_sk_exclusion_sse41_8bit+0x297>
   .byte  102,69,15,239,192                   // pxor          %xmm8,%xmm8
   .byte  102,15,111,254                      // movdqa        %xmm6,%xmm7
-  .byte  102,15,56,0,61,216,17,0,0           // pshufb        0x11d8(%rip),%xmm7        # 2000 <_sk_darken_sse41_8bit+0x2dc>
-  .byte  102,15,56,0,53,223,17,0,0           // pshufb        0x11df(%rip),%xmm6        # 2010 <_sk_darken_sse41_8bit+0x2ec>
+  .byte  102,15,56,0,61,248,21,0,0           // pshufb        0x15f8(%rip),%xmm7        # 2420 <_sk_exclusion_sse41_8bit+0x2a7>
+  .byte  102,15,56,0,53,255,21,0,0           // pshufb        0x15ff(%rip),%xmm6        # 2430 <_sk_exclusion_sse41_8bit+0x2b7>
   .byte  102,68,15,56,48,200                 // pmovzxbw      %xmm0,%xmm9
   .byte  102,65,15,104,192                   // punpckhbw     %xmm8,%xmm0
   .byte  102,68,15,56,48,209                 // pmovzxbw      %xmm1,%xmm10
@@ -60940,7 +61258,7 @@ FUNCTION(_sk_lerp_1_float_sse41_8bit)
 _sk_lerp_1_float_sse41_8bit:
   .byte  72,173                              // lods          %ds:(%rsi),%rax
   .byte  243,15,16,32                        // movss         (%rax),%xmm4
-  .byte  243,15,89,37,46,15,0,0              // mulss         0xf2e(%rip),%xmm4        # 1e9c <_sk_darken_sse41_8bit+0x178>
+  .byte  243,15,89,37,74,19,0,0              // mulss         0x134a(%rip),%xmm4        # 22b8 <_sk_exclusion_sse41_8bit+0x13f>
   .byte  243,15,44,196                       // cvttss2si     %xmm4,%eax
   .byte  102,15,110,224                      // movd          %eax,%xmm4
   .byte  102,15,96,228                       // punpcklbw     %xmm4,%xmm4
@@ -60951,7 +61269,7 @@ _sk_lerp_1_float_sse41_8bit:
   .byte  102,65,15,104,193                   // punpckhbw     %xmm9,%xmm0
   .byte  102,68,15,56,48,217                 // pmovzxbw      %xmm1,%xmm11
   .byte  102,65,15,104,201                   // punpckhbw     %xmm9,%xmm1
-  .byte  102,15,56,0,61,119,16,0,0           // pshufb        0x1077(%rip),%xmm7        # 2020 <_sk_darken_sse41_8bit+0x2fc>
+  .byte  102,15,56,0,61,151,20,0,0           // pshufb        0x1497(%rip),%xmm7        # 2440 <_sk_exclusion_sse41_8bit+0x2c7>
   .byte  102,68,15,111,231                   // movdqa        %xmm7,%xmm12
   .byte  102,69,15,213,227                   // pmullw        %xmm11,%xmm12
   .byte  102,68,15,111,239                   // movdqa        %xmm7,%xmm13
@@ -61014,11 +61332,11 @@ _sk_lerp_u8_sse41_8bit:
   .byte  77,133,201                          // test          %r9,%r9
   .byte  15,133,46,1,0,0                     // jne           11d1 <_sk_lerp_u8_sse41_8bit+0x14f>
   .byte  102,66,15,56,48,60,2                // pmovzxbw      (%rdx,%r8,1),%xmm7
-  .byte  102,15,219,61,126,15,0,0            // pand          0xf7e(%rip),%xmm7        # 2030 <_sk_darken_sse41_8bit+0x30c>
+  .byte  102,15,219,61,158,19,0,0            // pand          0x139e(%rip),%xmm7        # 2450 <_sk_exclusion_sse41_8bit+0x2d7>
   .byte  102,69,15,239,192                   // pxor          %xmm8,%xmm8
   .byte  102,15,111,247                      // movdqa        %xmm7,%xmm6
-  .byte  102,15,56,0,53,124,15,0,0           // pshufb        0xf7c(%rip),%xmm6        # 2040 <_sk_darken_sse41_8bit+0x31c>
-  .byte  102,15,56,0,61,131,15,0,0           // pshufb        0xf83(%rip),%xmm7        # 2050 <_sk_darken_sse41_8bit+0x32c>
+  .byte  102,15,56,0,53,156,19,0,0           // pshufb        0x139c(%rip),%xmm6        # 2460 <_sk_exclusion_sse41_8bit+0x2e7>
+  .byte  102,15,56,0,61,163,19,0,0           // pshufb        0x13a3(%rip),%xmm7        # 2470 <_sk_exclusion_sse41_8bit+0x2f7>
   .byte  102,68,15,56,48,200                 // pmovzxbw      %xmm0,%xmm9
   .byte  102,65,15,104,192                   // punpckhbw     %xmm8,%xmm0
   .byte  102,68,15,56,48,209                 // pmovzxbw      %xmm1,%xmm10
@@ -61113,7 +61431,7 @@ _sk_lerp_u8_sse41_8bit:
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
-  .byte  233,255,255,255,222                 // jmpq          ffffffffdf00127c <_sk_darken_sse41_8bit+0xffffffffdefff558>
+  .byte  233,255,255,255,222                 // jmpq          ffffffffdf00127c <_sk_exclusion_sse41_8bit+0xffffffffdefff103>
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
   .byte  255,211                             // callq         *%rbx
@@ -61147,7 +61465,7 @@ HIDDEN _sk_black_color_sse41_8bit
 FUNCTION(_sk_black_color_sse41_8bit)
 _sk_black_color_sse41_8bit:
   .byte  72,173                              // lods          %ds:(%rsi),%rax
-  .byte  15,40,5,187,13,0,0                  // movaps        0xdbb(%rip),%xmm0        # 2060 <_sk_darken_sse41_8bit+0x33c>
+  .byte  15,40,5,219,17,0,0                  // movaps        0x11db(%rip),%xmm0        # 2480 <_sk_exclusion_sse41_8bit+0x307>
   .byte  15,40,200                           // movaps        %xmm0,%xmm1
   .byte  255,224                             // jmpq          *%rax
 
@@ -61173,7 +61491,7 @@ HIDDEN _sk_srcatop_sse41_8bit
 .globl _sk_srcatop_sse41_8bit
 FUNCTION(_sk_srcatop_sse41_8bit)
 _sk_srcatop_sse41_8bit:
-  .byte  102,68,15,111,21,167,13,0,0         // movdqa        0xda7(%rip),%xmm10        # 2070 <_sk_darken_sse41_8bit+0x34c>
+  .byte  102,68,15,111,21,199,17,0,0         // movdqa        0x11c7(%rip),%xmm10        # 2490 <_sk_exclusion_sse41_8bit+0x317>
   .byte  102,68,15,111,219                   // movdqa        %xmm3,%xmm11
   .byte  102,68,15,56,48,195                 // pmovzxbw      %xmm3,%xmm8
   .byte  102,15,111,235                      // movdqa        %xmm3,%xmm5
@@ -61243,7 +61561,7 @@ HIDDEN _sk_dstatop_sse41_8bit
 .globl _sk_dstatop_sse41_8bit
 FUNCTION(_sk_dstatop_sse41_8bit)
 _sk_dstatop_sse41_8bit:
-  .byte  102,68,15,111,29,124,12,0,0         // movdqa        0xc7c(%rip),%xmm11        # 2080 <_sk_darken_sse41_8bit+0x35c>
+  .byte  102,68,15,111,29,156,16,0,0         // movdqa        0x109c(%rip),%xmm11        # 24a0 <_sk_exclusion_sse41_8bit+0x327>
   .byte  102,68,15,111,233                   // movdqa        %xmm1,%xmm13
   .byte  102,69,15,56,0,235                  // pshufb        %xmm11,%xmm13
   .byte  102,68,15,111,248                   // movdqa        %xmm0,%xmm15
@@ -61315,7 +61633,7 @@ FUNCTION(_sk_srcin_sse41_8bit)
 _sk_srcin_sse41_8bit:
   .byte  102,15,111,225                      // movdqa        %xmm1,%xmm4
   .byte  102,15,111,232                      // movdqa        %xmm0,%xmm5
-  .byte  102,15,111,5,67,11,0,0              // movdqa        0xb43(%rip),%xmm0        # 2090 <_sk_darken_sse41_8bit+0x36c>
+  .byte  102,15,111,5,99,15,0,0              // movdqa        0xf63(%rip),%xmm0        # 24b0 <_sk_exclusion_sse41_8bit+0x337>
   .byte  102,15,111,243                      // movdqa        %xmm3,%xmm6
   .byte  102,15,56,0,240                     // pshufb        %xmm0,%xmm6
   .byte  102,15,111,250                      // movdqa        %xmm2,%xmm7
@@ -61350,7 +61668,7 @@ HIDDEN _sk_dstin_sse41_8bit
 .globl _sk_dstin_sse41_8bit
 FUNCTION(_sk_dstin_sse41_8bit)
 _sk_dstin_sse41_8bit:
-  .byte  102,15,111,37,198,10,0,0            // movdqa        0xac6(%rip),%xmm4        # 20a0 <_sk_darken_sse41_8bit+0x37c>
+  .byte  102,15,111,37,230,14,0,0            // movdqa        0xee6(%rip),%xmm4        # 24c0 <_sk_exclusion_sse41_8bit+0x347>
   .byte  102,15,56,0,204                     // pshufb        %xmm4,%xmm1
   .byte  102,15,56,0,196                     // pshufb        %xmm4,%xmm0
   .byte  102,69,15,239,210                   // pxor          %xmm10,%xmm10
@@ -61389,7 +61707,7 @@ FUNCTION(_sk_srcout_sse41_8bit)
 _sk_srcout_sse41_8bit:
   .byte  102,15,111,225                      // movdqa        %xmm1,%xmm4
   .byte  102,15,111,232                      // movdqa        %xmm0,%xmm5
-  .byte  102,15,111,5,57,10,0,0              // movdqa        0xa39(%rip),%xmm0        # 20b0 <_sk_darken_sse41_8bit+0x38c>
+  .byte  102,15,111,5,89,14,0,0              // movdqa        0xe59(%rip),%xmm0        # 24d0 <_sk_exclusion_sse41_8bit+0x357>
   .byte  102,15,111,250                      // movdqa        %xmm2,%xmm7
   .byte  102,15,56,0,248                     // pshufb        %xmm0,%xmm7
   .byte  102,15,111,243                      // movdqa        %xmm3,%xmm6
@@ -61427,7 +61745,7 @@ HIDDEN _sk_dstout_sse41_8bit
 .globl _sk_dstout_sse41_8bit
 FUNCTION(_sk_dstout_sse41_8bit)
 _sk_dstout_sse41_8bit:
-  .byte  102,15,111,37,176,9,0,0             // movdqa        0x9b0(%rip),%xmm4        # 20c0 <_sk_darken_sse41_8bit+0x39c>
+  .byte  102,15,111,37,208,13,0,0            // movdqa        0xdd0(%rip),%xmm4        # 24e0 <_sk_exclusion_sse41_8bit+0x367>
   .byte  102,15,56,0,196                     // pshufb        %xmm4,%xmm0
   .byte  102,15,56,0,204                     // pshufb        %xmm4,%xmm1
   .byte  102,15,118,228                      // pcmpeqd       %xmm4,%xmm4
@@ -61467,7 +61785,7 @@ HIDDEN _sk_srcover_sse41_8bit
 .globl _sk_srcover_sse41_8bit
 FUNCTION(_sk_srcover_sse41_8bit)
 _sk_srcover_sse41_8bit:
-  .byte  102,15,111,53,31,9,0,0              // movdqa        0x91f(%rip),%xmm6        # 20d0 <_sk_darken_sse41_8bit+0x3ac>
+  .byte  102,15,111,53,63,13,0,0             // movdqa        0xd3f(%rip),%xmm6        # 24f0 <_sk_exclusion_sse41_8bit+0x377>
   .byte  102,68,15,111,217                   // movdqa        %xmm1,%xmm11
   .byte  102,68,15,56,0,222                  // pshufb        %xmm6,%xmm11
   .byte  102,15,111,232                      // movdqa        %xmm0,%xmm5
@@ -61508,7 +61826,7 @@ HIDDEN _sk_dstover_sse41_8bit
 .globl _sk_dstover_sse41_8bit
 FUNCTION(_sk_dstover_sse41_8bit)
 _sk_dstover_sse41_8bit:
-  .byte  102,68,15,111,5,127,8,0,0           // movdqa        0x87f(%rip),%xmm8        # 20e0 <_sk_darken_sse41_8bit+0x3bc>
+  .byte  102,68,15,111,5,159,12,0,0          // movdqa        0xc9f(%rip),%xmm8        # 2500 <_sk_exclusion_sse41_8bit+0x387>
   .byte  102,68,15,111,209                   // movdqa        %xmm1,%xmm10
   .byte  102,68,15,56,48,201                 // pmovzxbw      %xmm1,%xmm9
   .byte  102,15,252,203                      // paddb         %xmm3,%xmm1
@@ -61587,7 +61905,7 @@ _sk_multiply_sse41_8bit:
   .byte  102,15,111,218                      // movdqa        %xmm2,%xmm3
   .byte  102,15,111,209                      // movdqa        %xmm1,%xmm2
   .byte  102,15,111,200                      // movdqa        %xmm0,%xmm1
-  .byte  102,68,15,111,53,77,7,0,0           // movdqa        0x74d(%rip),%xmm14        # 20f0 <_sk_darken_sse41_8bit+0x3cc>
+  .byte  102,68,15,111,53,109,11,0,0         // movdqa        0xb6d(%rip),%xmm14        # 2510 <_sk_exclusion_sse41_8bit+0x397>
   .byte  102,68,15,111,195                   // movdqa        %xmm3,%xmm8
   .byte  102,15,111,235                      // movdqa        %xmm3,%xmm5
   .byte  102,65,15,56,0,238                  // pshufb        %xmm14,%xmm5
@@ -61716,7 +62034,7 @@ HIDDEN _sk_xor__sse41_8bit
 .globl _sk_xor__sse41_8bit
 FUNCTION(_sk_xor__sse41_8bit)
 _sk_xor__sse41_8bit:
-  .byte  102,68,15,111,21,27,5,0,0           // movdqa        0x51b(%rip),%xmm10        # 2100 <_sk_darken_sse41_8bit+0x3dc>
+  .byte  102,68,15,111,21,59,9,0,0           // movdqa        0x93b(%rip),%xmm10        # 2520 <_sk_exclusion_sse41_8bit+0x3a7>
   .byte  102,68,15,111,226                   // movdqa        %xmm2,%xmm12
   .byte  102,68,15,56,48,194                 // pmovzxbw      %xmm2,%xmm8
   .byte  102,15,111,234                      // movdqa        %xmm2,%xmm5
@@ -61789,7 +62107,7 @@ HIDDEN _sk_darken_sse41_8bit
 FUNCTION(_sk_darken_sse41_8bit)
 _sk_darken_sse41_8bit:
   .byte  102,68,15,111,240                   // movdqa        %xmm0,%xmm14
-  .byte  102,68,15,111,5,222,3,0,0           // movdqa        0x3de(%rip),%xmm8        # 2110 <_sk_darken_sse41_8bit+0x3ec>
+  .byte  102,68,15,111,5,254,7,0,0           // movdqa        0x7fe(%rip),%xmm8        # 2530 <_sk_exclusion_sse41_8bit+0x3b7>
   .byte  102,68,15,111,219                   // movdqa        %xmm3,%xmm11
   .byte  102,68,15,56,48,203                 // pmovzxbw      %xmm3,%xmm9
   .byte  102,15,111,243                      // movdqa        %xmm3,%xmm6
@@ -61856,20 +62174,252 @@ _sk_darken_sse41_8bit:
   .byte  102,15,248,231                      // psubb         %xmm7,%xmm4
   .byte  102,15,248,206                      // psubb         %xmm6,%xmm1
   .byte  102,68,15,248,245                   // psubb         %xmm5,%xmm14
-  .byte  15,40,5,162,2,0,0                   // movaps        0x2a2(%rip),%xmm0        # 2120 <_sk_darken_sse41_8bit+0x3fc>
+  .byte  15,40,5,194,6,0,0                   // movaps        0x6c2(%rip),%xmm0        # 2540 <_sk_exclusion_sse41_8bit+0x3c7>
   .byte  102,68,15,56,16,244                 // pblendvb      %xmm0,%xmm4,%xmm14
   .byte  102,65,15,56,16,200                 // pblendvb      %xmm0,%xmm8,%xmm1
   .byte  72,173                              // lods          %ds:(%rsi),%rax
   .byte  102,65,15,111,198                   // movdqa        %xmm14,%xmm0
   .byte  255,224                             // jmpq          *%rax
 
+HIDDEN _sk_lighten_sse41_8bit
+.globl _sk_lighten_sse41_8bit
+FUNCTION(_sk_lighten_sse41_8bit)
+_sk_lighten_sse41_8bit:
+  .byte  102,68,15,111,240                   // movdqa        %xmm0,%xmm14
+  .byte  102,68,15,111,5,175,6,0,0           // movdqa        0x6af(%rip),%xmm8        # 2550 <_sk_exclusion_sse41_8bit+0x3d7>
+  .byte  102,68,15,111,219                   // movdqa        %xmm3,%xmm11
+  .byte  102,68,15,56,48,203                 // pmovzxbw      %xmm3,%xmm9
+  .byte  102,15,111,243                      // movdqa        %xmm3,%xmm6
+  .byte  102,65,15,56,0,240                  // pshufb        %xmm8,%xmm6
+  .byte  102,68,15,111,234                   // movdqa        %xmm2,%xmm13
+  .byte  102,68,15,56,48,210                 // pmovzxbw      %xmm2,%xmm10
+  .byte  102,15,111,234                      // movdqa        %xmm2,%xmm5
+  .byte  102,65,15,56,0,232                  // pshufb        %xmm8,%xmm5
+  .byte  102,69,15,239,228                   // pxor          %xmm12,%xmm12
+  .byte  102,65,15,104,196                   // punpckhbw     %xmm12,%xmm0
+  .byte  102,15,111,225                      // movdqa        %xmm1,%xmm4
+  .byte  102,65,15,104,228                   // punpckhbw     %xmm12,%xmm4
+  .byte  102,69,15,56,48,254                 // pmovzxbw      %xmm14,%xmm15
+  .byte  102,15,56,48,253                    // pmovzxbw      %xmm5,%xmm7
+  .byte  102,65,15,104,236                   // punpckhbw     %xmm12,%xmm5
+  .byte  102,15,213,232                      // pmullw        %xmm0,%xmm5
+  .byte  102,15,253,232                      // paddw         %xmm0,%xmm5
+  .byte  102,15,56,48,198                    // pmovzxbw      %xmm6,%xmm0
+  .byte  102,65,15,104,244                   // punpckhbw     %xmm12,%xmm6
+  .byte  102,15,213,244                      // pmullw        %xmm4,%xmm6
+  .byte  102,15,253,244                      // paddw         %xmm4,%xmm6
+  .byte  102,65,15,111,230                   // movdqa        %xmm14,%xmm4
+  .byte  102,68,15,252,242                   // paddb         %xmm2,%xmm14
+  .byte  102,65,15,213,255                   // pmullw        %xmm15,%xmm7
+  .byte  102,65,15,253,255                   // paddw         %xmm15,%xmm7
+  .byte  102,68,15,56,48,249                 // pmovzxbw      %xmm1,%xmm15
+  .byte  102,65,15,213,199                   // pmullw        %xmm15,%xmm0
+  .byte  102,65,15,253,199                   // paddw         %xmm15,%xmm0
+  .byte  102,68,15,111,249                   // movdqa        %xmm1,%xmm15
+  .byte  102,15,252,203                      // paddb         %xmm3,%xmm1
+  .byte  102,15,113,213,8                    // psrlw         $0x8,%xmm5
+  .byte  102,15,113,215,8                    // psrlw         $0x8,%xmm7
+  .byte  102,15,103,253                      // packuswb      %xmm5,%xmm7
+  .byte  102,15,113,214,8                    // psrlw         $0x8,%xmm6
+  .byte  102,15,113,208,8                    // psrlw         $0x8,%xmm0
+  .byte  102,15,103,198                      // packuswb      %xmm6,%xmm0
+  .byte  102,69,15,56,0,248                  // pshufb        %xmm8,%xmm15
+  .byte  102,65,15,56,0,224                  // pshufb        %xmm8,%xmm4
+  .byte  102,69,15,104,236                   // punpckhbw     %xmm12,%xmm13
+  .byte  102,69,15,104,220                   // punpckhbw     %xmm12,%xmm11
+  .byte  102,15,56,48,236                    // pmovzxbw      %xmm4,%xmm5
+  .byte  102,65,15,56,48,247                 // pmovzxbw      %xmm15,%xmm6
+  .byte  102,65,15,104,228                   // punpckhbw     %xmm12,%xmm4
+  .byte  102,69,15,104,252                   // punpckhbw     %xmm12,%xmm15
+  .byte  102,69,15,213,251                   // pmullw        %xmm11,%xmm15
+  .byte  102,65,15,213,229                   // pmullw        %xmm13,%xmm4
+  .byte  102,65,15,213,241                   // pmullw        %xmm9,%xmm6
+  .byte  102,65,15,213,234                   // pmullw        %xmm10,%xmm5
+  .byte  102,65,15,253,229                   // paddw         %xmm13,%xmm4
+  .byte  102,69,15,253,251                   // paddw         %xmm11,%xmm15
+  .byte  102,65,15,253,234                   // paddw         %xmm10,%xmm5
+  .byte  102,65,15,253,241                   // paddw         %xmm9,%xmm6
+  .byte  102,65,15,113,215,8                 // psrlw         $0x8,%xmm15
+  .byte  102,15,113,212,8                    // psrlw         $0x8,%xmm4
+  .byte  102,15,113,214,8                    // psrlw         $0x8,%xmm6
+  .byte  102,15,113,213,8                    // psrlw         $0x8,%xmm5
+  .byte  102,15,103,236                      // packuswb      %xmm4,%xmm5
+  .byte  102,65,15,103,247                   // packuswb      %xmm15,%xmm6
+  .byte  102,15,218,253                      // pminub        %xmm5,%xmm7
+  .byte  102,15,218,198                      // pminub        %xmm6,%xmm0
+  .byte  102,68,15,111,193                   // movdqa        %xmm1,%xmm8
+  .byte  102,68,15,248,192                   // psubb         %xmm0,%xmm8
+  .byte  102,65,15,111,230                   // movdqa        %xmm14,%xmm4
+  .byte  102,15,248,231                      // psubb         %xmm7,%xmm4
+  .byte  102,15,248,206                      // psubb         %xmm6,%xmm1
+  .byte  102,68,15,248,245                   // psubb         %xmm5,%xmm14
+  .byte  15,40,5,115,5,0,0                   // movaps        0x573(%rip),%xmm0        # 2560 <_sk_exclusion_sse41_8bit+0x3e7>
+  .byte  102,68,15,56,16,244                 // pblendvb      %xmm0,%xmm4,%xmm14
+  .byte  102,65,15,56,16,200                 // pblendvb      %xmm0,%xmm8,%xmm1
+  .byte  72,173                              // lods          %ds:(%rsi),%rax
+  .byte  102,65,15,111,198                   // movdqa        %xmm14,%xmm0
+  .byte  255,224                             // jmpq          *%rax
+
+HIDDEN _sk_difference_sse41_8bit
+.globl _sk_difference_sse41_8bit
+FUNCTION(_sk_difference_sse41_8bit)
+_sk_difference_sse41_8bit:
+  .byte  102,68,15,111,240                   // movdqa        %xmm0,%xmm14
+  .byte  102,68,15,111,5,96,5,0,0            // movdqa        0x560(%rip),%xmm8        # 2570 <_sk_exclusion_sse41_8bit+0x3f7>
+  .byte  102,68,15,111,219                   // movdqa        %xmm3,%xmm11
+  .byte  102,68,15,56,48,203                 // pmovzxbw      %xmm3,%xmm9
+  .byte  102,15,111,251                      // movdqa        %xmm3,%xmm7
+  .byte  102,65,15,56,0,248                  // pshufb        %xmm8,%xmm7
+  .byte  102,68,15,111,234                   // movdqa        %xmm2,%xmm13
+  .byte  102,68,15,56,48,210                 // pmovzxbw      %xmm2,%xmm10
+  .byte  102,15,111,234                      // movdqa        %xmm2,%xmm5
+  .byte  102,65,15,56,0,232                  // pshufb        %xmm8,%xmm5
+  .byte  102,69,15,239,228                   // pxor          %xmm12,%xmm12
+  .byte  102,65,15,104,196                   // punpckhbw     %xmm12,%xmm0
+  .byte  102,15,111,225                      // movdqa        %xmm1,%xmm4
+  .byte  102,65,15,104,228                   // punpckhbw     %xmm12,%xmm4
+  .byte  102,69,15,56,48,254                 // pmovzxbw      %xmm14,%xmm15
+  .byte  102,15,56,48,245                    // pmovzxbw      %xmm5,%xmm6
+  .byte  102,65,15,104,236                   // punpckhbw     %xmm12,%xmm5
+  .byte  102,15,213,232                      // pmullw        %xmm0,%xmm5
+  .byte  102,15,253,232                      // paddw         %xmm0,%xmm5
+  .byte  102,15,56,48,199                    // pmovzxbw      %xmm7,%xmm0
+  .byte  102,65,15,104,252                   // punpckhbw     %xmm12,%xmm7
+  .byte  102,15,213,252                      // pmullw        %xmm4,%xmm7
+  .byte  102,15,253,252                      // paddw         %xmm4,%xmm7
+  .byte  102,65,15,111,230                   // movdqa        %xmm14,%xmm4
+  .byte  102,68,15,252,242                   // paddb         %xmm2,%xmm14
+  .byte  102,65,15,213,247                   // pmullw        %xmm15,%xmm6
+  .byte  102,65,15,253,247                   // paddw         %xmm15,%xmm6
+  .byte  102,68,15,56,48,249                 // pmovzxbw      %xmm1,%xmm15
+  .byte  102,65,15,213,199                   // pmullw        %xmm15,%xmm0
+  .byte  102,65,15,253,199                   // paddw         %xmm15,%xmm0
+  .byte  102,68,15,111,249                   // movdqa        %xmm1,%xmm15
+  .byte  102,15,252,203                      // paddb         %xmm3,%xmm1
+  .byte  102,15,113,213,8                    // psrlw         $0x8,%xmm5
+  .byte  102,15,113,214,8                    // psrlw         $0x8,%xmm6
+  .byte  102,15,103,245                      // packuswb      %xmm5,%xmm6
+  .byte  102,15,113,215,8                    // psrlw         $0x8,%xmm7
+  .byte  102,15,113,208,8                    // psrlw         $0x8,%xmm0
+  .byte  102,15,103,199                      // packuswb      %xmm7,%xmm0
+  .byte  102,69,15,56,0,248                  // pshufb        %xmm8,%xmm15
+  .byte  102,65,15,56,0,224                  // pshufb        %xmm8,%xmm4
+  .byte  102,69,15,104,236                   // punpckhbw     %xmm12,%xmm13
+  .byte  102,69,15,104,220                   // punpckhbw     %xmm12,%xmm11
+  .byte  102,15,56,48,236                    // pmovzxbw      %xmm4,%xmm5
+  .byte  102,65,15,56,48,255                 // pmovzxbw      %xmm15,%xmm7
+  .byte  102,65,15,104,228                   // punpckhbw     %xmm12,%xmm4
+  .byte  102,69,15,104,252                   // punpckhbw     %xmm12,%xmm15
+  .byte  102,69,15,213,251                   // pmullw        %xmm11,%xmm15
+  .byte  102,65,15,213,229                   // pmullw        %xmm13,%xmm4
+  .byte  102,65,15,213,249                   // pmullw        %xmm9,%xmm7
+  .byte  102,65,15,213,234                   // pmullw        %xmm10,%xmm5
+  .byte  102,65,15,253,229                   // paddw         %xmm13,%xmm4
+  .byte  102,69,15,253,251                   // paddw         %xmm11,%xmm15
+  .byte  102,65,15,253,234                   // paddw         %xmm10,%xmm5
+  .byte  102,65,15,253,249                   // paddw         %xmm9,%xmm7
+  .byte  102,65,15,113,215,8                 // psrlw         $0x8,%xmm15
+  .byte  102,15,113,212,8                    // psrlw         $0x8,%xmm4
+  .byte  102,15,113,215,8                    // psrlw         $0x8,%xmm7
+  .byte  102,15,113,213,8                    // psrlw         $0x8,%xmm5
+  .byte  102,15,103,236                      // packuswb      %xmm4,%xmm5
+  .byte  102,65,15,103,255                   // packuswb      %xmm15,%xmm7
+  .byte  102,15,218,199                      // pminub        %xmm7,%xmm0
+  .byte  102,15,218,245                      // pminub        %xmm5,%xmm6
+  .byte  102,15,252,246                      // paddb         %xmm6,%xmm6
+  .byte  102,15,252,192                      // paddb         %xmm0,%xmm0
+  .byte  102,68,15,111,193                   // movdqa        %xmm1,%xmm8
+  .byte  102,68,15,248,192                   // psubb         %xmm0,%xmm8
+  .byte  102,65,15,111,230                   // movdqa        %xmm14,%xmm4
+  .byte  102,15,248,230                      // psubb         %xmm6,%xmm4
+  .byte  102,15,248,207                      // psubb         %xmm7,%xmm1
+  .byte  102,68,15,248,245                   // psubb         %xmm5,%xmm14
+  .byte  15,40,5,28,4,0,0                    // movaps        0x41c(%rip),%xmm0        # 2580 <_sk_exclusion_sse41_8bit+0x407>
+  .byte  102,68,15,56,16,244                 // pblendvb      %xmm0,%xmm4,%xmm14
+  .byte  102,65,15,56,16,200                 // pblendvb      %xmm0,%xmm8,%xmm1
+  .byte  72,173                              // lods          %ds:(%rsi),%rax
+  .byte  102,65,15,111,198                   // movdqa        %xmm14,%xmm0
+  .byte  255,224                             // jmpq          *%rax
+
+HIDDEN _sk_exclusion_sse41_8bit
+.globl _sk_exclusion_sse41_8bit
+FUNCTION(_sk_exclusion_sse41_8bit)
+_sk_exclusion_sse41_8bit:
+  .byte  102,69,15,239,201                   // pxor          %xmm9,%xmm9
+  .byte  102,15,111,248                      // movdqa        %xmm0,%xmm7
+  .byte  102,65,15,104,249                   // punpckhbw     %xmm9,%xmm7
+  .byte  102,68,15,56,48,208                 // pmovzxbw      %xmm0,%xmm10
+  .byte  102,68,15,111,218                   // movdqa        %xmm2,%xmm11
+  .byte  102,15,111,234                      // movdqa        %xmm2,%xmm5
+  .byte  102,65,15,104,233                   // punpckhbw     %xmm9,%xmm5
+  .byte  102,68,15,252,216                   // paddb         %xmm0,%xmm11
+  .byte  102,68,15,111,5,231,3,0,0           // movdqa        0x3e7(%rip),%xmm8        # 2590 <_sk_exclusion_sse41_8bit+0x417>
+  .byte  102,65,15,56,0,192                  // pshufb        %xmm8,%xmm0
+  .byte  102,15,56,48,240                    // pmovzxbw      %xmm0,%xmm6
+  .byte  102,65,15,104,193                   // punpckhbw     %xmm9,%xmm0
+  .byte  102,15,213,197                      // pmullw        %xmm5,%xmm0
+  .byte  102,15,253,197                      // paddw         %xmm5,%xmm0
+  .byte  102,15,213,239                      // pmullw        %xmm7,%xmm5
+  .byte  102,15,253,239                      // paddw         %xmm7,%xmm5
+  .byte  102,15,56,48,250                    // pmovzxbw      %xmm2,%xmm7
+  .byte  102,15,213,247                      // pmullw        %xmm7,%xmm6
+  .byte  102,15,253,247                      // paddw         %xmm7,%xmm6
+  .byte  102,65,15,213,250                   // pmullw        %xmm10,%xmm7
+  .byte  102,65,15,253,250                   // paddw         %xmm10,%xmm7
+  .byte  102,15,111,225                      // movdqa        %xmm1,%xmm4
+  .byte  102,65,15,104,225                   // punpckhbw     %xmm9,%xmm4
+  .byte  102,15,113,213,8                    // psrlw         $0x8,%xmm5
+  .byte  102,15,113,215,8                    // psrlw         $0x8,%xmm7
+  .byte  102,15,103,253                      // packuswb      %xmm5,%xmm7
+  .byte  102,15,252,255                      // paddb         %xmm7,%xmm7
+  .byte  102,65,15,111,235                   // movdqa        %xmm11,%xmm5
+  .byte  102,15,248,239                      // psubb         %xmm7,%xmm5
+  .byte  102,68,15,56,48,209                 // pmovzxbw      %xmm1,%xmm10
+  .byte  102,15,113,208,8                    // psrlw         $0x8,%xmm0
+  .byte  102,15,113,214,8                    // psrlw         $0x8,%xmm6
+  .byte  102,15,103,240                      // packuswb      %xmm0,%xmm6
+  .byte  102,68,15,248,222                   // psubb         %xmm6,%xmm11
+  .byte  15,40,5,124,3,0,0                   // movaps        0x37c(%rip),%xmm0        # 25a0 <_sk_exclusion_sse41_8bit+0x427>
+  .byte  102,68,15,56,16,221                 // pblendvb      %xmm0,%xmm5,%xmm11
+  .byte  102,15,111,235                      // movdqa        %xmm3,%xmm5
+  .byte  102,15,111,243                      // movdqa        %xmm3,%xmm6
+  .byte  102,65,15,104,241                   // punpckhbw     %xmm9,%xmm6
+  .byte  102,15,252,233                      // paddb         %xmm1,%xmm5
+  .byte  102,65,15,56,0,200                  // pshufb        %xmm8,%xmm1
+  .byte  102,15,56,48,249                    // pmovzxbw      %xmm1,%xmm7
+  .byte  102,65,15,104,201                   // punpckhbw     %xmm9,%xmm1
+  .byte  102,15,213,206                      // pmullw        %xmm6,%xmm1
+  .byte  102,15,253,206                      // paddw         %xmm6,%xmm1
+  .byte  102,15,213,244                      // pmullw        %xmm4,%xmm6
+  .byte  102,15,253,244                      // paddw         %xmm4,%xmm6
+  .byte  102,15,56,48,227                    // pmovzxbw      %xmm3,%xmm4
+  .byte  102,15,213,252                      // pmullw        %xmm4,%xmm7
+  .byte  102,15,253,252                      // paddw         %xmm4,%xmm7
+  .byte  102,65,15,213,226                   // pmullw        %xmm10,%xmm4
+  .byte  102,65,15,253,226                   // paddw         %xmm10,%xmm4
+  .byte  102,15,113,214,8                    // psrlw         $0x8,%xmm6
+  .byte  102,15,113,212,8                    // psrlw         $0x8,%xmm4
+  .byte  102,15,103,230                      // packuswb      %xmm6,%xmm4
+  .byte  102,15,252,228                      // paddb         %xmm4,%xmm4
+  .byte  102,15,111,245                      // movdqa        %xmm5,%xmm6
+  .byte  102,15,248,244                      // psubb         %xmm4,%xmm6
+  .byte  102,15,113,209,8                    // psrlw         $0x8,%xmm1
+  .byte  102,15,113,215,8                    // psrlw         $0x8,%xmm7
+  .byte  102,15,103,249                      // packuswb      %xmm1,%xmm7
+  .byte  102,15,248,239                      // psubb         %xmm7,%xmm5
+  .byte  102,15,56,16,238                    // pblendvb      %xmm0,%xmm6,%xmm5
+  .byte  72,173                              // lods          %ds:(%rsi),%rax
+  .byte  102,65,15,111,195                   // movdqa        %xmm11,%xmm0
+  .byte  102,15,111,205                      // movdqa        %xmm5,%xmm1
+  .byte  255,224                             // jmpq          *%rax
+
 BALIGN4
   .byte  0,0                                 // add           %al,(%rax)
-  .byte  127,67                              // jg            1edb <_sk_darken_sse41_8bit+0x1b7>
+  .byte  127,67                              // jg            22f7 <_sk_exclusion_sse41_8bit+0x17e>
   .byte  0,0                                 // add           %al,(%rax)
-  .byte  127,67                              // jg            1edf <_sk_darken_sse41_8bit+0x1bb>
+  .byte  127,67                              // jg            22fb <_sk_exclusion_sse41_8bit+0x182>
   .byte  0,0                                 // add           %al,(%rax)
-  .byte  127,67                              // jg            1ee3 <_sk_darken_sse41_8bit+0x1bf>
+  .byte  127,67                              // jg            22ff <_sk_exclusion_sse41_8bit+0x186>
 
 BALIGN16
   .byte  0,0                                 // add           %al,(%rax)
@@ -62242,6 +62792,75 @@ BALIGN16
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
   .byte  255,0                               // incl          (%rax)
+  .byte  3,3                                 // add           (%rbx),%eax
+  .byte  3,3                                 // add           (%rbx),%eax
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  11,11                               // or            (%rbx),%ecx
+  .byte  11,11                               // or            (%rbx),%ecx
+  .byte  15                                  // (bad)
+  .byte  15                                  // (bad)
+  .byte  15                                  // (bad)
+  .byte  15,255                              // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  3,3                                 // add           (%rbx),%eax
+  .byte  3,3                                 // add           (%rbx),%eax
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  11,11                               // or            (%rbx),%ecx
+  .byte  11,11                               // or            (%rbx),%ecx
+  .byte  15                                  // (bad)
+  .byte  15                                  // (bad)
+  .byte  15                                  // (bad)
+  .byte  15,255                              // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  3,3                                 // add           (%rbx),%eax
+  .byte  3,3                                 // add           (%rbx),%eax
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  7                                   // (bad)
+  .byte  11,11                               // or            (%rbx),%ecx
+  .byte  11,11                               // or            (%rbx),%ecx
+  .byte  15                                  // (bad)
+  .byte  15                                  // (bad)
+  .byte  15                                  // (bad)
+  .byte  15,255                              // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
 BALIGN32
 
 HIDDEN _sk_start_pipeline_sse2_8bit
@@ -62326,7 +62945,7 @@ HIDDEN _sk_set_rgb_sse2_8bit
 FUNCTION(_sk_set_rgb_sse2_8bit)
 _sk_set_rgb_sse2_8bit:
   .byte  72,173                              // lods          %ds:(%rsi),%rax
-  .byte  243,15,16,37,233,35,0,0             // movss         0x23e9(%rip),%xmm4        # 24ac <_sk_darken_sse2_8bit+0x1ee>
+  .byte  243,15,16,37,97,41,0,0              // movss         0x2961(%rip),%xmm4        # 2a24 <_sk_exclusion_sse2_8bit+0x197>
   .byte  243,15,16,40                        // movss         (%rax),%xmm5
   .byte  243,15,89,236                       // mulss         %xmm4,%xmm5
   .byte  243,72,15,44,205                    // cvttss2si     %xmm5,%rcx
@@ -62341,7 +62960,7 @@ _sk_set_rgb_sse2_8bit:
   .byte  9,208                               // or            %edx,%eax
   .byte  102,15,110,224                      // movd          %eax,%xmm4
   .byte  102,15,112,228,0                    // pshufd        $0x0,%xmm4,%xmm4
-  .byte  102,15,111,45,189,35,0,0            // movdqa        0x23bd(%rip),%xmm5        # 24c0 <_sk_darken_sse2_8bit+0x202>
+  .byte  102,15,111,45,45,41,0,0             // movdqa        0x292d(%rip),%xmm5        # 2a30 <_sk_exclusion_sse2_8bit+0x1a3>
   .byte  102,15,219,205                      // pand          %xmm5,%xmm1
   .byte  102,15,219,197                      // pand          %xmm5,%xmm0
   .byte  102,15,235,196                      // por           %xmm4,%xmm0
@@ -62366,7 +62985,7 @@ _sk_premul_sse2_8bit:
   .byte  102,15,96,192                       // punpcklbw     %xmm0,%xmm0
   .byte  242,15,112,192,95                   // pshuflw       $0x5f,%xmm0,%xmm0
   .byte  243,15,112,248,95                   // pshufhw       $0x5f,%xmm0,%xmm7
-  .byte  102,15,111,5,113,35,0,0             // movdqa        0x2371(%rip),%xmm0        # 24d0 <_sk_darken_sse2_8bit+0x212>
+  .byte  102,15,111,5,225,40,0,0             // movdqa        0x28e1(%rip),%xmm0        # 2a40 <_sk_exclusion_sse2_8bit+0x1b3>
   .byte  102,15,235,248                      // por           %xmm0,%xmm7
   .byte  102,15,235,240                      // por           %xmm0,%xmm6
   .byte  102,69,15,239,201                   // pxor          %xmm9,%xmm9
@@ -62887,7 +63506,7 @@ _sk_load_a8_sse2_8bit:
   .byte  117,48                              // jne           7fd <_sk_load_a8_sse2_8bit+0x4d>
   .byte  243,66,15,126,4,2                   // movq          (%rdx,%r8,1),%xmm0
   .byte  102,15,96,192                       // punpcklbw     %xmm0,%xmm0
-  .byte  102,15,84,5,1,29,0,0                // andpd         0x1d01(%rip),%xmm0        # 24e0 <_sk_darken_sse2_8bit+0x222>
+  .byte  102,15,84,5,113,34,0,0              // andpd         0x2271(%rip),%xmm0        # 2a50 <_sk_exclusion_sse2_8bit+0x1c3>
   .byte  102,15,239,228                      // pxor          %xmm4,%xmm4
   .byte  102,15,40,200                       // movapd        %xmm0,%xmm1
   .byte  102,15,105,204                      // punpckhwd     %xmm4,%xmm1
@@ -62964,7 +63583,7 @@ _sk_load_a8_dst_sse2_8bit:
   .byte  117,48                              // jne           8f1 <_sk_load_a8_dst_sse2_8bit+0x4d>
   .byte  243,66,15,126,20,2                  // movq          (%rdx,%r8,1),%xmm2
   .byte  102,15,96,208                       // punpcklbw     %xmm0,%xmm2
-  .byte  102,15,84,21,29,28,0,0              // andpd         0x1c1d(%rip),%xmm2        # 24f0 <_sk_darken_sse2_8bit+0x232>
+  .byte  102,15,84,21,141,33,0,0             // andpd         0x218d(%rip),%xmm2        # 2a60 <_sk_exclusion_sse2_8bit+0x1d3>
   .byte  102,15,239,228                      // pxor          %xmm4,%xmm4
   .byte  102,15,40,218                       // movapd        %xmm2,%xmm3
   .byte  102,15,105,220                      // punpckhwd     %xmm4,%xmm3
@@ -63048,7 +63667,7 @@ _sk_store_a8_sse2_8bit:
   .byte  102,15,107,229                      // packssdw      %xmm5,%xmm4
   .byte  77,133,201                          // test          %r9,%r9
   .byte  117,22                              // jne           9f5 <_sk_store_a8_sse2_8bit+0x5d>
-  .byte  102,15,219,37,25,27,0,0             // pand          0x1b19(%rip),%xmm4        # 2500 <_sk_darken_sse2_8bit+0x242>
+  .byte  102,15,219,37,137,32,0,0            // pand          0x2089(%rip),%xmm4        # 2a70 <_sk_exclusion_sse2_8bit+0x1e3>
   .byte  102,15,103,228                      // packuswb      %xmm4,%xmm4
   .byte  102,66,15,214,36,2                  // movq          %xmm4,(%rdx,%r8,1)
   .byte  72,173                              // lods          %ds:(%rsi),%rax
@@ -63069,7 +63688,7 @@ _sk_store_a8_sse2_8bit:
   .byte  102,15,127,100,36,184               // movdqa        %xmm4,-0x48(%rsp)
   .byte  138,68,36,188                       // mov           -0x44(%rsp),%al
   .byte  66,136,68,2,2                       // mov           %al,0x2(%rdx,%r8,1)
-  .byte  102,15,219,37,195,26,0,0            // pand          0x1ac3(%rip),%xmm4        # 2500 <_sk_darken_sse2_8bit+0x242>
+  .byte  102,15,219,37,51,32,0,0             // pand          0x2033(%rip),%xmm4        # 2a70 <_sk_exclusion_sse2_8bit+0x1e3>
   .byte  102,15,103,228                      // packuswb      %xmm4,%xmm4
   .byte  102,15,126,224                      // movd          %xmm4,%eax
   .byte  102,66,137,4,2                      // mov           %ax,(%rdx,%r8,1)
@@ -63083,7 +63702,7 @@ _sk_store_a8_sse2_8bit:
   .byte  102,15,127,100,36,200               // movdqa        %xmm4,-0x38(%rsp)
   .byte  138,68,36,208                       // mov           -0x30(%rsp),%al
   .byte  66,136,68,2,4                       // mov           %al,0x4(%rdx,%r8,1)
-  .byte  102,15,219,37,127,26,0,0            // pand          0x1a7f(%rip),%xmm4        # 2500 <_sk_darken_sse2_8bit+0x242>
+  .byte  102,15,219,37,239,31,0,0            // pand          0x1fef(%rip),%xmm4        # 2a70 <_sk_exclusion_sse2_8bit+0x1e3>
   .byte  102,15,103,228                      // packuswb      %xmm4,%xmm4
   .byte  102,66,15,126,36,2                  // movd          %xmm4,(%rdx,%r8,1)
   .byte  233,97,255,255,255                  // jmpq          9f1 <_sk_store_a8_sse2_8bit+0x59>
@@ -63093,7 +63712,7 @@ _sk_store_a8_sse2_8bit:
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
-  .byte  233,255,255,255,218                 // jmpq          ffffffffdb000aa0 <_sk_darken_sse2_8bit+0xffffffffdaffe7e2>
+  .byte  233,255,255,255,218                 // jmpq          ffffffffdb000aa0 <_sk_exclusion_sse2_8bit+0xffffffffdaffe213>
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
   .byte  255,203                             // dec           %ebx
@@ -63120,12 +63739,12 @@ _sk_load_g8_sse2_8bit:
   .byte  117,116                             // jne           b3d <_sk_load_g8_sse2_8bit+0x91>
   .byte  243,66,15,126,4,2                   // movq          (%rdx,%r8,1),%xmm0
   .byte  102,15,96,192                       // punpcklbw     %xmm0,%xmm0
-  .byte  102,15,84,5,53,26,0,0               // andpd         0x1a35(%rip),%xmm0        # 2510 <_sk_darken_sse2_8bit+0x252>
+  .byte  102,15,84,5,165,31,0,0              // andpd         0x1fa5(%rip),%xmm0        # 2a80 <_sk_exclusion_sse2_8bit+0x1f3>
   .byte  102,15,239,201                      // pxor          %xmm1,%xmm1
   .byte  102,15,40,224                       // movapd        %xmm0,%xmm4
   .byte  102,15,97,225                       // punpcklwd     %xmm1,%xmm4
   .byte  102,15,105,193                      // punpckhwd     %xmm1,%xmm0
-  .byte  102,15,111,45,45,26,0,0             // movdqa        0x1a2d(%rip),%xmm5        # 2520 <_sk_darken_sse2_8bit+0x262>
+  .byte  102,15,111,45,157,31,0,0            // movdqa        0x1f9d(%rip),%xmm5        # 2a90 <_sk_exclusion_sse2_8bit+0x203>
   .byte  102,15,112,240,245                  // pshufd        $0xf5,%xmm0,%xmm6
   .byte  102,15,244,197                      // pmuludq       %xmm5,%xmm0
   .byte  102,15,112,200,232                  // pshufd        $0xe8,%xmm0,%xmm1
@@ -63138,7 +63757,7 @@ _sk_load_g8_sse2_8bit:
   .byte  102,15,244,245                      // pmuludq       %xmm5,%xmm6
   .byte  102,15,112,230,232                  // pshufd        $0xe8,%xmm6,%xmm4
   .byte  102,15,98,196                       // punpckldq     %xmm4,%xmm0
-  .byte  102,15,111,37,255,25,0,0            // movdqa        0x19ff(%rip),%xmm4        # 2530 <_sk_darken_sse2_8bit+0x272>
+  .byte  102,15,111,37,111,31,0,0            // movdqa        0x1f6f(%rip),%xmm4        # 2aa0 <_sk_exclusion_sse2_8bit+0x213>
   .byte  102,15,235,196                      // por           %xmm4,%xmm0
   .byte  102,15,235,204                      // por           %xmm4,%xmm1
   .byte  72,173                              // lods          %ds:(%rsi),%rax
@@ -63212,12 +63831,12 @@ _sk_load_g8_dst_sse2_8bit:
   .byte  117,116                             // jne           c7d <_sk_load_g8_dst_sse2_8bit+0x91>
   .byte  243,66,15,126,20,2                  // movq          (%rdx,%r8,1),%xmm2
   .byte  102,15,96,208                       // punpcklbw     %xmm0,%xmm2
-  .byte  102,15,84,21,37,25,0,0              // andpd         0x1925(%rip),%xmm2        # 2540 <_sk_darken_sse2_8bit+0x282>
+  .byte  102,15,84,21,149,30,0,0             // andpd         0x1e95(%rip),%xmm2        # 2ab0 <_sk_exclusion_sse2_8bit+0x223>
   .byte  102,15,239,219                      // pxor          %xmm3,%xmm3
   .byte  102,15,40,226                       // movapd        %xmm2,%xmm4
   .byte  102,15,97,227                       // punpcklwd     %xmm3,%xmm4
   .byte  102,15,105,211                      // punpckhwd     %xmm3,%xmm2
-  .byte  102,15,111,45,29,25,0,0             // movdqa        0x191d(%rip),%xmm5        # 2550 <_sk_darken_sse2_8bit+0x292>
+  .byte  102,15,111,45,141,30,0,0            // movdqa        0x1e8d(%rip),%xmm5        # 2ac0 <_sk_exclusion_sse2_8bit+0x233>
   .byte  102,15,112,242,245                  // pshufd        $0xf5,%xmm2,%xmm6
   .byte  102,15,244,213                      // pmuludq       %xmm5,%xmm2
   .byte  102,15,112,218,232                  // pshufd        $0xe8,%xmm2,%xmm3
@@ -63230,7 +63849,7 @@ _sk_load_g8_dst_sse2_8bit:
   .byte  102,15,244,245                      // pmuludq       %xmm5,%xmm6
   .byte  102,15,112,230,232                  // pshufd        $0xe8,%xmm6,%xmm4
   .byte  102,15,98,212                       // punpckldq     %xmm4,%xmm2
-  .byte  102,15,111,37,239,24,0,0            // movdqa        0x18ef(%rip),%xmm4        # 2560 <_sk_darken_sse2_8bit+0x2a2>
+  .byte  102,15,111,37,95,30,0,0             // movdqa        0x1e5f(%rip),%xmm4        # 2ad0 <_sk_exclusion_sse2_8bit+0x243>
   .byte  102,15,235,212                      // por           %xmm4,%xmm2
   .byte  102,15,235,220                      // por           %xmm4,%xmm3
   .byte  72,173                              // lods          %ds:(%rsi),%rax
@@ -63447,7 +64066,7 @@ _sk_scale_1_float_sse2_8bit:
   .byte  102,68,15,111,200                   // movdqa        %xmm0,%xmm9
   .byte  72,173                              // lods          %ds:(%rsi),%rax
   .byte  243,15,16,0                         // movss         (%rax),%xmm0
-  .byte  243,15,89,5,32,21,0,0               // mulss         0x1520(%rip),%xmm0        # 24b0 <_sk_darken_sse2_8bit+0x1f2>
+  .byte  243,15,89,5,152,26,0,0              // mulss         0x1a98(%rip),%xmm0        # 2a28 <_sk_exclusion_sse2_8bit+0x19b>
   .byte  243,15,44,192                       // cvttss2si     %xmm0,%eax
   .byte  102,15,239,246                      // pxor          %xmm6,%xmm6
   .byte  102,65,15,111,193                   // movdqa        %xmm9,%xmm0
@@ -63459,7 +64078,7 @@ _sk_scale_1_float_sse2_8bit:
   .byte  102,15,96,246                       // punpcklbw     %xmm6,%xmm6
   .byte  242,15,112,246,0                    // pshuflw       $0x0,%xmm6,%xmm6
   .byte  102,15,112,246,80                   // pshufd        $0x50,%xmm6,%xmm6
-  .byte  102,15,219,53,167,21,0,0            // pand          0x15a7(%rip),%xmm6        # 2570 <_sk_darken_sse2_8bit+0x2b2>
+  .byte  102,15,219,53,23,27,0,0             // pand          0x1b17(%rip),%xmm6        # 2ae0 <_sk_exclusion_sse2_8bit+0x253>
   .byte  102,15,111,254                      // movdqa        %xmm6,%xmm7
   .byte  102,65,15,213,248                   // pmullw        %xmm8,%xmm7
   .byte  102,15,111,230                      // movdqa        %xmm6,%xmm4
@@ -63495,7 +64114,7 @@ _sk_scale_u8_sse2_8bit:
   .byte  15,133,239,0,0,0                    // jne           1129 <_sk_scale_u8_sse2_8bit+0x110>
   .byte  243,66,15,126,36,2                  // movq          (%rdx,%r8,1),%xmm4
   .byte  102,15,96,224                       // punpcklbw     %xmm0,%xmm4
-  .byte  102,15,84,37,52,21,0,0              // andpd         0x1534(%rip),%xmm4        # 2580 <_sk_darken_sse2_8bit+0x2c2>
+  .byte  102,15,84,37,164,26,0,0             // andpd         0x1aa4(%rip),%xmm4        # 2af0 <_sk_exclusion_sse2_8bit+0x263>
   .byte  102,69,15,239,192                   // pxor          %xmm8,%xmm8
   .byte  102,15,40,236                       // movapd        %xmm4,%xmm5
   .byte  102,65,15,105,232                   // punpckhwd     %xmm8,%xmm5
@@ -63604,7 +64223,7 @@ FUNCTION(_sk_lerp_1_float_sse2_8bit)
 _sk_lerp_1_float_sse2_8bit:
   .byte  72,173                              // lods          %ds:(%rsi),%rax
   .byte  243,15,16,32                        // movss         (%rax),%xmm4
-  .byte  243,15,89,37,202,18,0,0             // mulss         0x12ca(%rip),%xmm4        # 24b4 <_sk_darken_sse2_8bit+0x1f6>
+  .byte  243,15,89,37,66,24,0,0              // mulss         0x1842(%rip),%xmm4        # 2a2c <_sk_exclusion_sse2_8bit+0x19f>
   .byte  243,15,44,196                       // cvttss2si     %xmm4,%eax
   .byte  102,15,110,224                      // movd          %eax,%xmm4
   .byte  102,15,96,228                       // punpcklbw     %xmm4,%xmm4
@@ -63617,7 +64236,7 @@ _sk_lerp_1_float_sse2_8bit:
   .byte  102,68,15,111,217                   // movdqa        %xmm1,%xmm11
   .byte  102,69,15,96,217                    // punpcklbw     %xmm9,%xmm11
   .byte  102,65,15,104,201                   // punpckhbw     %xmm9,%xmm1
-  .byte  102,15,111,53,101,19,0,0            // movdqa        0x1365(%rip),%xmm6        # 2590 <_sk_darken_sse2_8bit+0x2d2>
+  .byte  102,15,111,53,213,24,0,0            // movdqa        0x18d5(%rip),%xmm6        # 2b00 <_sk_exclusion_sse2_8bit+0x273>
   .byte  102,65,15,219,240                   // pand          %xmm8,%xmm6
   .byte  102,15,111,230                      // movdqa        %xmm6,%xmm4
   .byte  102,15,213,225                      // pmullw        %xmm1,%xmm4
@@ -63685,7 +64304,7 @@ _sk_lerp_u8_sse2_8bit:
   .byte  15,133,141,1,0,0                    // jne           14c0 <_sk_lerp_u8_sse2_8bit+0x1ae>
   .byte  243,66,15,126,44,2                  // movq          (%rdx,%r8,1),%xmm5
   .byte  102,15,96,232                       // punpcklbw     %xmm0,%xmm5
-  .byte  102,15,84,45,91,18,0,0              // andpd         0x125b(%rip),%xmm5        # 25a0 <_sk_darken_sse2_8bit+0x2e2>
+  .byte  102,15,84,45,203,23,0,0             // andpd         0x17cb(%rip),%xmm5        # 2b10 <_sk_exclusion_sse2_8bit+0x283>
   .byte  102,69,15,239,192                   // pxor          %xmm8,%xmm8
   .byte  102,15,40,229                       // movapd        %xmm5,%xmm4
   .byte  102,65,15,105,224                   // punpckhwd     %xmm8,%xmm4
@@ -63843,7 +64462,7 @@ HIDDEN _sk_black_color_sse2_8bit
 FUNCTION(_sk_black_color_sse2_8bit)
 _sk_black_color_sse2_8bit:
   .byte  72,173                              // lods          %ds:(%rsi),%rax
-  .byte  15,40,5,35,16,0,0                   // movaps        0x1023(%rip),%xmm0        # 25b0 <_sk_darken_sse2_8bit+0x2f2>
+  .byte  15,40,5,147,21,0,0                  // movaps        0x1593(%rip),%xmm0        # 2b20 <_sk_exclusion_sse2_8bit+0x293>
   .byte  15,40,200                           // movaps        %xmm0,%xmm1
   .byte  255,224                             // jmpq          *%rax
 
@@ -64735,7 +65354,7 @@ _sk_darken_sse2_8bit:
   .byte  102,65,15,248,234                   // psubb         %xmm10,%xmm5
   .byte  102,15,248,207                      // psubb         %xmm7,%xmm1
   .byte  102,15,248,196                      // psubb         %xmm4,%xmm0
-  .byte  102,15,111,37,62,1,0,0              // movdqa        0x13e(%rip),%xmm4        # 25c0 <_sk_darken_sse2_8bit+0x302>
+  .byte  102,15,111,37,174,6,0,0             // movdqa        0x6ae(%rip),%xmm4        # 2b30 <_sk_exclusion_sse2_8bit+0x2a3>
   .byte  102,15,219,236                      // pand          %xmm4,%xmm5
   .byte  102,15,111,252                      // movdqa        %xmm4,%xmm7
   .byte  102,15,223,248                      // pandn         %xmm0,%xmm7
@@ -64748,13 +65367,321 @@ _sk_darken_sse2_8bit:
   .byte  102,15,111,206                      // movdqa        %xmm6,%xmm1
   .byte  255,224                             // jmpq          *%rax
 
+HIDDEN _sk_lighten_sse2_8bit
+.globl _sk_lighten_sse2_8bit
+FUNCTION(_sk_lighten_sse2_8bit)
+_sk_lighten_sse2_8bit:
+  .byte  242,15,112,227,231                  // pshuflw       $0xe7,%xmm3,%xmm4
+  .byte  243,15,112,228,231                  // pshufhw       $0xe7,%xmm4,%xmm4
+  .byte  102,15,112,228,232                  // pshufd        $0xe8,%xmm4,%xmm4
+  .byte  102,15,96,228                       // punpcklbw     %xmm4,%xmm4
+  .byte  242,15,112,228,95                   // pshuflw       $0x5f,%xmm4,%xmm4
+  .byte  243,15,112,228,95                   // pshufhw       $0x5f,%xmm4,%xmm4
+  .byte  242,15,112,234,231                  // pshuflw       $0xe7,%xmm2,%xmm5
+  .byte  243,15,112,237,231                  // pshufhw       $0xe7,%xmm5,%xmm5
+  .byte  102,15,112,237,232                  // pshufd        $0xe8,%xmm5,%xmm5
+  .byte  102,15,96,237                       // punpcklbw     %xmm5,%xmm5
+  .byte  242,15,112,237,95                   // pshuflw       $0x5f,%xmm5,%xmm5
+  .byte  243,15,112,253,95                   // pshufhw       $0x5f,%xmm5,%xmm7
+  .byte  102,69,15,239,192                   // pxor          %xmm8,%xmm8
+  .byte  102,15,111,240                      // movdqa        %xmm0,%xmm6
+  .byte  102,65,15,96,240                    // punpcklbw     %xmm8,%xmm6
+  .byte  102,68,15,111,200                   // movdqa        %xmm0,%xmm9
+  .byte  102,69,15,104,200                   // punpckhbw     %xmm8,%xmm9
+  .byte  102,68,15,111,217                   // movdqa        %xmm1,%xmm11
+  .byte  102,69,15,96,216                    // punpcklbw     %xmm8,%xmm11
+  .byte  102,68,15,111,225                   // movdqa        %xmm1,%xmm12
+  .byte  102,69,15,104,224                   // punpckhbw     %xmm8,%xmm12
+  .byte  102,68,15,111,215                   // movdqa        %xmm7,%xmm10
+  .byte  102,69,15,96,208                    // punpcklbw     %xmm8,%xmm10
+  .byte  102,65,15,104,248                   // punpckhbw     %xmm8,%xmm7
+  .byte  102,68,15,111,236                   // movdqa        %xmm4,%xmm13
+  .byte  102,69,15,96,232                    // punpcklbw     %xmm8,%xmm13
+  .byte  102,65,15,104,224                   // punpckhbw     %xmm8,%xmm4
+  .byte  102,65,15,213,228                   // pmullw        %xmm12,%xmm4
+  .byte  102,69,15,213,235                   // pmullw        %xmm11,%xmm13
+  .byte  102,65,15,213,249                   // pmullw        %xmm9,%xmm7
+  .byte  102,68,15,213,214                   // pmullw        %xmm6,%xmm10
+  .byte  102,68,15,253,214                   // paddw         %xmm6,%xmm10
+  .byte  102,65,15,253,249                   // paddw         %xmm9,%xmm7
+  .byte  102,69,15,253,235                   // paddw         %xmm11,%xmm13
+  .byte  102,65,15,253,228                   // paddw         %xmm12,%xmm4
+  .byte  102,15,113,212,8                    // psrlw         $0x8,%xmm4
+  .byte  102,65,15,113,213,8                 // psrlw         $0x8,%xmm13
+  .byte  102,15,113,215,8                    // psrlw         $0x8,%xmm7
+  .byte  102,65,15,113,210,8                 // psrlw         $0x8,%xmm10
+  .byte  102,68,15,103,215                   // packuswb      %xmm7,%xmm10
+  .byte  102,68,15,103,236                   // packuswb      %xmm4,%xmm13
+  .byte  242,15,112,225,231                  // pshuflw       $0xe7,%xmm1,%xmm4
+  .byte  243,15,112,228,231                  // pshufhw       $0xe7,%xmm4,%xmm4
+  .byte  102,15,112,228,232                  // pshufd        $0xe8,%xmm4,%xmm4
+  .byte  102,15,96,228                       // punpcklbw     %xmm4,%xmm4
+  .byte  242,15,112,228,95                   // pshuflw       $0x5f,%xmm4,%xmm4
+  .byte  243,68,15,112,220,95                // pshufhw       $0x5f,%xmm4,%xmm11
+  .byte  242,15,112,224,231                  // pshuflw       $0xe7,%xmm0,%xmm4
+  .byte  243,15,112,228,231                  // pshufhw       $0xe7,%xmm4,%xmm4
+  .byte  102,15,112,228,232                  // pshufd        $0xe8,%xmm4,%xmm4
+  .byte  102,15,96,228                       // punpcklbw     %xmm4,%xmm4
+  .byte  242,15,112,228,95                   // pshuflw       $0x5f,%xmm4,%xmm4
+  .byte  243,68,15,112,228,95                // pshufhw       $0x5f,%xmm4,%xmm12
+  .byte  102,68,15,111,202                   // movdqa        %xmm2,%xmm9
+  .byte  102,15,252,194                      // paddb         %xmm2,%xmm0
+  .byte  102,15,111,242                      // movdqa        %xmm2,%xmm6
+  .byte  102,65,15,96,240                    // punpcklbw     %xmm8,%xmm6
+  .byte  102,69,15,104,200                   // punpckhbw     %xmm8,%xmm9
+  .byte  102,68,15,111,243                   // movdqa        %xmm3,%xmm14
+  .byte  102,15,252,203                      // paddb         %xmm3,%xmm1
+  .byte  102,15,111,235                      // movdqa        %xmm3,%xmm5
+  .byte  102,65,15,96,232                    // punpcklbw     %xmm8,%xmm5
+  .byte  102,69,15,104,240                   // punpckhbw     %xmm8,%xmm14
+  .byte  102,65,15,111,228                   // movdqa        %xmm12,%xmm4
+  .byte  102,65,15,96,224                    // punpcklbw     %xmm8,%xmm4
+  .byte  102,69,15,104,224                   // punpckhbw     %xmm8,%xmm12
+  .byte  102,65,15,111,251                   // movdqa        %xmm11,%xmm7
+  .byte  102,65,15,96,248                    // punpcklbw     %xmm8,%xmm7
+  .byte  102,69,15,104,216                   // punpckhbw     %xmm8,%xmm11
+  .byte  102,69,15,213,222                   // pmullw        %xmm14,%xmm11
+  .byte  102,15,213,253                      // pmullw        %xmm5,%xmm7
+  .byte  102,69,15,213,225                   // pmullw        %xmm9,%xmm12
+  .byte  102,15,213,230                      // pmullw        %xmm6,%xmm4
+  .byte  102,15,253,230                      // paddw         %xmm6,%xmm4
+  .byte  102,69,15,253,225                   // paddw         %xmm9,%xmm12
+  .byte  102,15,253,253                      // paddw         %xmm5,%xmm7
+  .byte  102,69,15,253,222                   // paddw         %xmm14,%xmm11
+  .byte  102,65,15,113,211,8                 // psrlw         $0x8,%xmm11
+  .byte  102,15,113,215,8                    // psrlw         $0x8,%xmm7
+  .byte  102,65,15,113,212,8                 // psrlw         $0x8,%xmm12
+  .byte  102,15,113,212,8                    // psrlw         $0x8,%xmm4
+  .byte  102,65,15,103,228                   // packuswb      %xmm12,%xmm4
+  .byte  102,65,15,103,251                   // packuswb      %xmm11,%xmm7
+  .byte  102,68,15,218,212                   // pminub        %xmm4,%xmm10
+  .byte  102,68,15,218,239                   // pminub        %xmm7,%xmm13
+  .byte  102,15,111,241                      // movdqa        %xmm1,%xmm6
+  .byte  102,65,15,248,245                   // psubb         %xmm13,%xmm6
+  .byte  102,15,111,232                      // movdqa        %xmm0,%xmm5
+  .byte  102,65,15,248,234                   // psubb         %xmm10,%xmm5
+  .byte  102,15,248,207                      // psubb         %xmm7,%xmm1
+  .byte  102,15,248,196                      // psubb         %xmm4,%xmm0
+  .byte  102,15,111,37,210,4,0,0             // movdqa        0x4d2(%rip),%xmm4        # 2b40 <_sk_exclusion_sse2_8bit+0x2b3>
+  .byte  102,15,219,236                      // pand          %xmm4,%xmm5
+  .byte  102,15,111,252                      // movdqa        %xmm4,%xmm7
+  .byte  102,15,223,248                      // pandn         %xmm0,%xmm7
+  .byte  102,15,235,239                      // por           %xmm7,%xmm5
+  .byte  102,15,219,244                      // pand          %xmm4,%xmm6
+  .byte  102,15,223,225                      // pandn         %xmm1,%xmm4
+  .byte  102,15,235,244                      // por           %xmm4,%xmm6
+  .byte  72,173                              // lods          %ds:(%rsi),%rax
+  .byte  102,15,111,197                      // movdqa        %xmm5,%xmm0
+  .byte  102,15,111,206                      // movdqa        %xmm6,%xmm1
+  .byte  255,224                             // jmpq          *%rax
+
+HIDDEN _sk_difference_sse2_8bit
+.globl _sk_difference_sse2_8bit
+FUNCTION(_sk_difference_sse2_8bit)
+_sk_difference_sse2_8bit:
+  .byte  242,15,112,227,231                  // pshuflw       $0xe7,%xmm3,%xmm4
+  .byte  243,15,112,228,231                  // pshufhw       $0xe7,%xmm4,%xmm4
+  .byte  102,15,112,228,232                  // pshufd        $0xe8,%xmm4,%xmm4
+  .byte  102,15,96,228                       // punpcklbw     %xmm4,%xmm4
+  .byte  242,15,112,228,95                   // pshuflw       $0x5f,%xmm4,%xmm4
+  .byte  243,15,112,228,95                   // pshufhw       $0x5f,%xmm4,%xmm4
+  .byte  242,15,112,234,231                  // pshuflw       $0xe7,%xmm2,%xmm5
+  .byte  243,15,112,237,231                  // pshufhw       $0xe7,%xmm5,%xmm5
+  .byte  102,15,112,237,232                  // pshufd        $0xe8,%xmm5,%xmm5
+  .byte  102,15,96,237                       // punpcklbw     %xmm5,%xmm5
+  .byte  242,15,112,237,95                   // pshuflw       $0x5f,%xmm5,%xmm5
+  .byte  243,15,112,253,95                   // pshufhw       $0x5f,%xmm5,%xmm7
+  .byte  102,69,15,239,192                   // pxor          %xmm8,%xmm8
+  .byte  102,68,15,111,200                   // movdqa        %xmm0,%xmm9
+  .byte  102,69,15,96,200                    // punpcklbw     %xmm8,%xmm9
+  .byte  102,68,15,111,208                   // movdqa        %xmm0,%xmm10
+  .byte  102,69,15,104,208                   // punpckhbw     %xmm8,%xmm10
+  .byte  102,68,15,111,217                   // movdqa        %xmm1,%xmm11
+  .byte  102,69,15,96,216                    // punpcklbw     %xmm8,%xmm11
+  .byte  102,68,15,111,225                   // movdqa        %xmm1,%xmm12
+  .byte  102,69,15,104,224                   // punpckhbw     %xmm8,%xmm12
+  .byte  102,68,15,111,239                   // movdqa        %xmm7,%xmm13
+  .byte  102,69,15,96,232                    // punpcklbw     %xmm8,%xmm13
+  .byte  102,65,15,104,248                   // punpckhbw     %xmm8,%xmm7
+  .byte  102,68,15,111,244                   // movdqa        %xmm4,%xmm14
+  .byte  102,69,15,96,240                    // punpcklbw     %xmm8,%xmm14
+  .byte  102,65,15,104,224                   // punpckhbw     %xmm8,%xmm4
+  .byte  102,65,15,213,228                   // pmullw        %xmm12,%xmm4
+  .byte  102,69,15,213,243                   // pmullw        %xmm11,%xmm14
+  .byte  102,65,15,213,250                   // pmullw        %xmm10,%xmm7
+  .byte  102,69,15,213,233                   // pmullw        %xmm9,%xmm13
+  .byte  102,69,15,253,233                   // paddw         %xmm9,%xmm13
+  .byte  102,65,15,253,250                   // paddw         %xmm10,%xmm7
+  .byte  102,69,15,253,243                   // paddw         %xmm11,%xmm14
+  .byte  102,65,15,253,228                   // paddw         %xmm12,%xmm4
+  .byte  102,15,113,212,8                    // psrlw         $0x8,%xmm4
+  .byte  102,65,15,113,214,8                 // psrlw         $0x8,%xmm14
+  .byte  102,15,113,215,8                    // psrlw         $0x8,%xmm7
+  .byte  102,65,15,113,213,8                 // psrlw         $0x8,%xmm13
+  .byte  102,68,15,103,239                   // packuswb      %xmm7,%xmm13
+  .byte  102,68,15,103,244                   // packuswb      %xmm4,%xmm14
+  .byte  242,15,112,225,231                  // pshuflw       $0xe7,%xmm1,%xmm4
+  .byte  243,15,112,228,231                  // pshufhw       $0xe7,%xmm4,%xmm4
+  .byte  102,15,112,228,232                  // pshufd        $0xe8,%xmm4,%xmm4
+  .byte  102,15,96,228                       // punpcklbw     %xmm4,%xmm4
+  .byte  242,15,112,228,95                   // pshuflw       $0x5f,%xmm4,%xmm4
+  .byte  243,68,15,112,212,95                // pshufhw       $0x5f,%xmm4,%xmm10
+  .byte  242,15,112,224,231                  // pshuflw       $0xe7,%xmm0,%xmm4
+  .byte  243,15,112,228,231                  // pshufhw       $0xe7,%xmm4,%xmm4
+  .byte  102,15,112,228,232                  // pshufd        $0xe8,%xmm4,%xmm4
+  .byte  102,15,96,228                       // punpcklbw     %xmm4,%xmm4
+  .byte  242,15,112,228,95                   // pshuflw       $0x5f,%xmm4,%xmm4
+  .byte  243,68,15,112,220,95                // pshufhw       $0x5f,%xmm4,%xmm11
+  .byte  102,68,15,111,202                   // movdqa        %xmm2,%xmm9
+  .byte  102,15,252,194                      // paddb         %xmm2,%xmm0
+  .byte  102,15,111,242                      // movdqa        %xmm2,%xmm6
+  .byte  102,65,15,96,240                    // punpcklbw     %xmm8,%xmm6
+  .byte  102,69,15,104,200                   // punpckhbw     %xmm8,%xmm9
+  .byte  102,68,15,111,227                   // movdqa        %xmm3,%xmm12
+  .byte  102,15,252,203                      // paddb         %xmm3,%xmm1
+  .byte  102,15,111,235                      // movdqa        %xmm3,%xmm5
+  .byte  102,65,15,96,232                    // punpcklbw     %xmm8,%xmm5
+  .byte  102,69,15,104,224                   // punpckhbw     %xmm8,%xmm12
+  .byte  102,65,15,111,227                   // movdqa        %xmm11,%xmm4
+  .byte  102,65,15,96,224                    // punpcklbw     %xmm8,%xmm4
+  .byte  102,69,15,104,216                   // punpckhbw     %xmm8,%xmm11
+  .byte  102,65,15,111,250                   // movdqa        %xmm10,%xmm7
+  .byte  102,65,15,96,248                    // punpcklbw     %xmm8,%xmm7
+  .byte  102,69,15,104,208                   // punpckhbw     %xmm8,%xmm10
+  .byte  102,69,15,213,212                   // pmullw        %xmm12,%xmm10
+  .byte  102,15,213,253                      // pmullw        %xmm5,%xmm7
+  .byte  102,69,15,213,217                   // pmullw        %xmm9,%xmm11
+  .byte  102,15,213,230                      // pmullw        %xmm6,%xmm4
+  .byte  102,15,253,230                      // paddw         %xmm6,%xmm4
+  .byte  102,69,15,253,217                   // paddw         %xmm9,%xmm11
+  .byte  102,15,253,253                      // paddw         %xmm5,%xmm7
+  .byte  102,69,15,253,212                   // paddw         %xmm12,%xmm10
+  .byte  102,65,15,113,210,8                 // psrlw         $0x8,%xmm10
+  .byte  102,15,113,215,8                    // psrlw         $0x8,%xmm7
+  .byte  102,65,15,113,211,8                 // psrlw         $0x8,%xmm11
+  .byte  102,15,113,212,8                    // psrlw         $0x8,%xmm4
+  .byte  102,65,15,103,227                   // packuswb      %xmm11,%xmm4
+  .byte  102,65,15,103,250                   // packuswb      %xmm10,%xmm7
+  .byte  102,68,15,218,247                   // pminub        %xmm7,%xmm14
+  .byte  102,68,15,218,236                   // pminub        %xmm4,%xmm13
+  .byte  102,69,15,252,237                   // paddb         %xmm13,%xmm13
+  .byte  102,69,15,252,246                   // paddb         %xmm14,%xmm14
+  .byte  102,15,111,241                      // movdqa        %xmm1,%xmm6
+  .byte  102,65,15,248,246                   // psubb         %xmm14,%xmm6
+  .byte  102,15,111,232                      // movdqa        %xmm0,%xmm5
+  .byte  102,65,15,248,237                   // psubb         %xmm13,%xmm5
+  .byte  102,15,248,207                      // psubb         %xmm7,%xmm1
+  .byte  102,15,248,196                      // psubb         %xmm4,%xmm0
+  .byte  102,15,111,37,235,2,0,0             // movdqa        0x2eb(%rip),%xmm4        # 2b50 <_sk_exclusion_sse2_8bit+0x2c3>
+  .byte  102,15,219,236                      // pand          %xmm4,%xmm5
+  .byte  102,15,111,252                      // movdqa        %xmm4,%xmm7
+  .byte  102,15,223,248                      // pandn         %xmm0,%xmm7
+  .byte  102,15,235,239                      // por           %xmm7,%xmm5
+  .byte  102,15,219,244                      // pand          %xmm4,%xmm6
+  .byte  102,15,223,225                      // pandn         %xmm1,%xmm4
+  .byte  102,15,235,244                      // por           %xmm4,%xmm6
+  .byte  72,173                              // lods          %ds:(%rsi),%rax
+  .byte  102,15,111,197                      // movdqa        %xmm5,%xmm0
+  .byte  102,15,111,206                      // movdqa        %xmm6,%xmm1
+  .byte  255,224                             // jmpq          *%rax
+
+HIDDEN _sk_exclusion_sse2_8bit
+.globl _sk_exclusion_sse2_8bit
+FUNCTION(_sk_exclusion_sse2_8bit)
+_sk_exclusion_sse2_8bit:
+  .byte  102,69,15,239,201                   // pxor          %xmm9,%xmm9
+  .byte  102,68,15,111,192                   // movdqa        %xmm0,%xmm8
+  .byte  102,68,15,111,226                   // movdqa        %xmm2,%xmm12
+  .byte  102,68,15,252,224                   // paddb         %xmm0,%xmm12
+  .byte  242,68,15,112,208,231               // pshuflw       $0xe7,%xmm0,%xmm10
+  .byte  102,15,111,224                      // movdqa        %xmm0,%xmm4
+  .byte  102,65,15,96,225                    // punpcklbw     %xmm9,%xmm4
+  .byte  102,69,15,104,193                   // punpckhbw     %xmm9,%xmm8
+  .byte  102,68,15,111,233                   // movdqa        %xmm1,%xmm13
+  .byte  102,68,15,111,243                   // movdqa        %xmm3,%xmm14
+  .byte  102,68,15,252,241                   // paddb         %xmm1,%xmm14
+  .byte  242,68,15,112,217,231               // pshuflw       $0xe7,%xmm1,%xmm11
+  .byte  102,68,15,111,249                   // movdqa        %xmm1,%xmm15
+  .byte  102,69,15,96,249                    // punpcklbw     %xmm9,%xmm15
+  .byte  102,15,111,234                      // movdqa        %xmm2,%xmm5
+  .byte  102,15,111,250                      // movdqa        %xmm2,%xmm7
+  .byte  102,65,15,96,249                    // punpcklbw     %xmm9,%xmm7
+  .byte  102,65,15,104,233                   // punpckhbw     %xmm9,%xmm5
+  .byte  243,65,15,112,194,231               // pshufhw       $0xe7,%xmm10,%xmm0
+  .byte  102,15,112,192,232                  // pshufd        $0xe8,%xmm0,%xmm0
+  .byte  102,15,96,192                       // punpcklbw     %xmm0,%xmm0
+  .byte  242,15,112,192,95                   // pshuflw       $0x5f,%xmm0,%xmm0
+  .byte  243,68,15,112,208,95                // pshufhw       $0x5f,%xmm0,%xmm10
+  .byte  102,65,15,111,194                   // movdqa        %xmm10,%xmm0
+  .byte  102,65,15,96,193                    // punpcklbw     %xmm9,%xmm0
+  .byte  102,15,213,199                      // pmullw        %xmm7,%xmm0
+  .byte  102,15,253,199                      // paddw         %xmm7,%xmm0
+  .byte  102,15,213,252                      // pmullw        %xmm4,%xmm7
+  .byte  102,15,253,252                      // paddw         %xmm4,%xmm7
+  .byte  102,15,111,227                      // movdqa        %xmm3,%xmm4
+  .byte  102,65,15,96,225                    // punpcklbw     %xmm9,%xmm4
+  .byte  102,69,15,104,209                   // punpckhbw     %xmm9,%xmm10
+  .byte  102,68,15,213,213                   // pmullw        %xmm5,%xmm10
+  .byte  102,68,15,253,213                   // paddw         %xmm5,%xmm10
+  .byte  102,65,15,213,232                   // pmullw        %xmm8,%xmm5
+  .byte  102,65,15,253,232                   // paddw         %xmm8,%xmm5
+  .byte  243,65,15,112,243,231               // pshufhw       $0xe7,%xmm11,%xmm6
+  .byte  102,15,112,246,232                  // pshufd        $0xe8,%xmm6,%xmm6
+  .byte  102,15,96,246                       // punpcklbw     %xmm6,%xmm6
+  .byte  242,15,112,246,95                   // pshuflw       $0x5f,%xmm6,%xmm6
+  .byte  243,15,112,206,95                   // pshufhw       $0x5f,%xmm6,%xmm1
+  .byte  102,15,111,241                      // movdqa        %xmm1,%xmm6
+  .byte  102,65,15,96,241                    // punpcklbw     %xmm9,%xmm6
+  .byte  102,15,213,244                      // pmullw        %xmm4,%xmm6
+  .byte  102,15,253,244                      // paddw         %xmm4,%xmm6
+  .byte  102,65,15,213,231                   // pmullw        %xmm15,%xmm4
+  .byte  102,65,15,253,231                   // paddw         %xmm15,%xmm4
+  .byte  102,68,15,111,195                   // movdqa        %xmm3,%xmm8
+  .byte  102,69,15,104,233                   // punpckhbw     %xmm9,%xmm13
+  .byte  102,69,15,104,193                   // punpckhbw     %xmm9,%xmm8
+  .byte  102,65,15,104,201                   // punpckhbw     %xmm9,%xmm1
+  .byte  102,65,15,213,200                   // pmullw        %xmm8,%xmm1
+  .byte  102,65,15,253,200                   // paddw         %xmm8,%xmm1
+  .byte  102,69,15,213,197                   // pmullw        %xmm13,%xmm8
+  .byte  102,69,15,253,197                   // paddw         %xmm13,%xmm8
+  .byte  102,15,113,213,8                    // psrlw         $0x8,%xmm5
+  .byte  102,15,113,215,8                    // psrlw         $0x8,%xmm7
+  .byte  102,15,103,253                      // packuswb      %xmm5,%xmm7
+  .byte  102,65,15,113,208,8                 // psrlw         $0x8,%xmm8
+  .byte  102,15,113,212,8                    // psrlw         $0x8,%xmm4
+  .byte  102,65,15,103,224                   // packuswb      %xmm8,%xmm4
+  .byte  102,15,252,255                      // paddb         %xmm7,%xmm7
+  .byte  102,15,252,228                      // paddb         %xmm4,%xmm4
+  .byte  102,65,15,111,238                   // movdqa        %xmm14,%xmm5
+  .byte  102,15,248,236                      // psubb         %xmm4,%xmm5
+  .byte  102,65,15,111,228                   // movdqa        %xmm12,%xmm4
+  .byte  102,15,248,231                      // psubb         %xmm7,%xmm4
+  .byte  102,65,15,113,210,8                 // psrlw         $0x8,%xmm10
+  .byte  102,15,113,208,8                    // psrlw         $0x8,%xmm0
+  .byte  102,65,15,103,194                   // packuswb      %xmm10,%xmm0
+  .byte  102,15,113,209,8                    // psrlw         $0x8,%xmm1
+  .byte  102,15,113,214,8                    // psrlw         $0x8,%xmm6
+  .byte  102,15,103,241                      // packuswb      %xmm1,%xmm6
+  .byte  102,68,15,248,246                   // psubb         %xmm6,%xmm14
+  .byte  102,68,15,248,224                   // psubb         %xmm0,%xmm12
+  .byte  102,15,111,13,96,1,0,0              // movdqa        0x160(%rip),%xmm1        # 2b60 <_sk_exclusion_sse2_8bit+0x2d3>
+  .byte  102,15,111,193                      // movdqa        %xmm1,%xmm0
+  .byte  102,65,15,223,196                   // pandn         %xmm12,%xmm0
+  .byte  102,15,219,225                      // pand          %xmm1,%xmm4
+  .byte  102,15,235,196                      // por           %xmm4,%xmm0
+  .byte  102,15,219,233                      // pand          %xmm1,%xmm5
+  .byte  102,65,15,223,206                   // pandn         %xmm14,%xmm1
+  .byte  102,15,235,205                      // por           %xmm5,%xmm1
+  .byte  72,173                              // lods          %ds:(%rsi),%rax
+  .byte  255,224                             // jmpq          *%rax
+
 BALIGN4
   .byte  0,0                                 // add           %al,(%rax)
-  .byte  127,67                              // jg            24f3 <_sk_darken_sse2_8bit+0x235>
+  .byte  127,67                              // jg            2a6b <_sk_exclusion_sse2_8bit+0x1de>
   .byte  0,0                                 // add           %al,(%rax)
-  .byte  127,67                              // jg            24f7 <_sk_darken_sse2_8bit+0x239>
+  .byte  127,67                              // jg            2a6f <_sk_exclusion_sse2_8bit+0x1e2>
   .byte  0,0                                 // add           %al,(%rax)
-  .byte  127,67                              // jg            24fb <_sk_darken_sse2_8bit+0x23d>
+  .byte  127,67                              // jg            2a73 <_sk_exclusion_sse2_8bit+0x1e6>
 
 BALIGN16
   .byte  0,0                                 // add           %al,(%rax)
@@ -64885,6 +65812,42 @@ BALIGN16
   .byte  0,255                               // add           %bh,%bh
   .byte  0,0                                 // add           %al,(%rax)
   .byte  0,255                               // add           %bh,%bh
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
+  .byte  255                                 // (bad)
+  .byte  255                                 // (bad)
+  .byte  255,0                               // incl          (%rax)
   .byte  255                                 // (bad)
   .byte  255                                 // (bad)
   .byte  255,0                               // incl          (%rax)

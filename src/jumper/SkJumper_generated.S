@@ -50207,9 +50207,9 @@ _sk_load_a8_sse2_8bit:
   .byte  117,48                              // jne           28f81 <_sk_load_a8_sse2_8bit+0x4d>
   .byte  243,66,15,126,4,2                   // movq          (%rdx,%r8,1),%xmm0
   .byte  102,15,96,192                       // punpcklbw     %xmm0,%xmm0
-  .byte  102,15,84,5,109,51,0,0              // andpd         0x336d(%rip),%xmm0        # 2c2d0 <_sk_overlay_sse2_8bit+0xdeb>
+  .byte  102,15,219,5,109,51,0,0             // pand          0x336d(%rip),%xmm0        # 2c2d0 <_sk_overlay_sse2_8bit+0xdeb>
   .byte  102,15,239,228                      // pxor          %xmm4,%xmm4
-  .byte  102,15,40,200                       // movapd        %xmm0,%xmm1
+  .byte  102,15,111,200                      // movdqa        %xmm0,%xmm1
   .byte  102,15,105,204                      // punpckhwd     %xmm4,%xmm1
   .byte  102,15,97,196                       // punpcklwd     %xmm4,%xmm0
   .byte  102,15,114,240,24                   // pslld         $0x18,%xmm0
@@ -50284,9 +50284,9 @@ _sk_load_a8_dst_sse2_8bit:
   .byte  117,48                              // jne           29075 <_sk_load_a8_dst_sse2_8bit+0x4d>
   .byte  243,66,15,126,20,2                  // movq          (%rdx,%r8,1),%xmm2
   .byte  102,15,96,208                       // punpcklbw     %xmm0,%xmm2
-  .byte  102,15,84,21,121,50,0,0             // andpd         0x3279(%rip),%xmm2        # 2c2d0 <_sk_overlay_sse2_8bit+0xdeb>
+  .byte  102,15,219,21,121,50,0,0            // pand          0x3279(%rip),%xmm2        # 2c2d0 <_sk_overlay_sse2_8bit+0xdeb>
   .byte  102,15,239,228                      // pxor          %xmm4,%xmm4
-  .byte  102,15,40,218                       // movapd        %xmm2,%xmm3
+  .byte  102,15,111,218                      // movdqa        %xmm2,%xmm3
   .byte  102,15,105,220                      // punpckhwd     %xmm4,%xmm3
   .byte  102,15,97,212                       // punpcklwd     %xmm4,%xmm2
   .byte  102,15,114,242,24                   // pslld         $0x18,%xmm2
@@ -50382,26 +50382,26 @@ _sk_store_a8_sse2_8bit:
   .byte  72,99,4,129                         // movslq        (%rcx,%rax,4),%rax
   .byte  72,1,200                            // add           %rcx,%rax
   .byte  255,224                             // jmpq          *%rax
-  .byte  102,15,127,100,36,168               // movdqa        %xmm4,-0x58(%rsp)
-  .byte  138,68,36,168                       // mov           -0x58(%rsp),%al
+  .byte  102,15,127,100,36,232               // movdqa        %xmm4,-0x18(%rsp)
+  .byte  138,68,36,232                       // mov           -0x18(%rsp),%al
   .byte  66,136,4,2                          // mov           %al,(%rdx,%r8,1)
   .byte  235,203                             // jmp           29175 <_sk_store_a8_sse2_8bit+0x59>
-  .byte  102,15,127,100,36,184               // movdqa        %xmm4,-0x48(%rsp)
-  .byte  138,68,36,188                       // mov           -0x44(%rsp),%al
+  .byte  102,15,127,100,36,216               // movdqa        %xmm4,-0x28(%rsp)
+  .byte  138,68,36,220                       // mov           -0x24(%rsp),%al
   .byte  66,136,68,2,2                       // mov           %al,0x2(%rdx,%r8,1)
   .byte  102,15,219,37,15,49,0,0             // pand          0x310f(%rip),%xmm4        # 2c2d0 <_sk_overlay_sse2_8bit+0xdeb>
   .byte  102,15,103,228                      // packuswb      %xmm4,%xmm4
   .byte  102,15,126,224                      // movd          %xmm4,%eax
   .byte  102,66,137,4,2                      // mov           %ax,(%rdx,%r8,1)
   .byte  235,165                             // jmp           29175 <_sk_store_a8_sse2_8bit+0x59>
-  .byte  102,15,127,100,36,232               // movdqa        %xmm4,-0x18(%rsp)
-  .byte  138,68,36,244                       // mov           -0xc(%rsp),%al
-  .byte  66,136,68,2,6                       // mov           %al,0x6(%rdx,%r8,1)
-  .byte  102,15,127,100,36,216               // movdqa        %xmm4,-0x28(%rsp)
-  .byte  138,68,36,226                       // mov           -0x1e(%rsp),%al
-  .byte  66,136,68,2,5                       // mov           %al,0x5(%rdx,%r8,1)
   .byte  102,15,127,100,36,200               // movdqa        %xmm4,-0x38(%rsp)
-  .byte  138,68,36,208                       // mov           -0x30(%rsp),%al
+  .byte  138,68,36,212                       // mov           -0x2c(%rsp),%al
+  .byte  66,136,68,2,6                       // mov           %al,0x6(%rdx,%r8,1)
+  .byte  102,15,127,100,36,184               // movdqa        %xmm4,-0x48(%rsp)
+  .byte  138,68,36,194                       // mov           -0x3e(%rsp),%al
+  .byte  66,136,68,2,5                       // mov           %al,0x5(%rdx,%r8,1)
+  .byte  102,15,127,100,36,168               // movdqa        %xmm4,-0x58(%rsp)
+  .byte  138,68,36,176                       // mov           -0x50(%rsp),%al
   .byte  66,136,68,2,4                       // mov           %al,0x4(%rdx,%r8,1)
   .byte  102,15,219,37,203,48,0,0            // pand          0x30cb(%rip),%xmm4        # 2c2d0 <_sk_overlay_sse2_8bit+0xdeb>
   .byte  102,15,103,228                      // packuswb      %xmm4,%xmm4
@@ -50440,9 +50440,9 @@ _sk_load_g8_sse2_8bit:
   .byte  117,116                             // jne           292c1 <_sk_load_g8_sse2_8bit+0x91>
   .byte  243,66,15,126,4,2                   // movq          (%rdx,%r8,1),%xmm0
   .byte  102,15,96,192                       // punpcklbw     %xmm0,%xmm0
-  .byte  102,15,84,5,113,48,0,0              // andpd         0x3071(%rip),%xmm0        # 2c2d0 <_sk_overlay_sse2_8bit+0xdeb>
+  .byte  102,15,219,5,113,48,0,0             // pand          0x3071(%rip),%xmm0        # 2c2d0 <_sk_overlay_sse2_8bit+0xdeb>
   .byte  102,15,239,201                      // pxor          %xmm1,%xmm1
-  .byte  102,15,40,224                       // movapd        %xmm0,%xmm4
+  .byte  102,15,111,224                      // movdqa        %xmm0,%xmm4
   .byte  102,15,97,225                       // punpcklwd     %xmm1,%xmm4
   .byte  102,15,105,193                      // punpckhwd     %xmm1,%xmm0
   .byte  102,15,111,45,169,55,0,0            // movdqa        0x37a9(%rip),%xmm5        # 2ca20 <_sk_overlay_sse2_8bit+0x153b>
@@ -50532,9 +50532,9 @@ _sk_load_g8_dst_sse2_8bit:
   .byte  117,116                             // jne           29401 <_sk_load_g8_dst_sse2_8bit+0x91>
   .byte  243,66,15,126,20,2                  // movq          (%rdx,%r8,1),%xmm2
   .byte  102,15,96,208                       // punpcklbw     %xmm0,%xmm2
-  .byte  102,15,84,21,49,47,0,0              // andpd         0x2f31(%rip),%xmm2        # 2c2d0 <_sk_overlay_sse2_8bit+0xdeb>
+  .byte  102,15,219,21,49,47,0,0             // pand          0x2f31(%rip),%xmm2        # 2c2d0 <_sk_overlay_sse2_8bit+0xdeb>
   .byte  102,15,239,219                      // pxor          %xmm3,%xmm3
-  .byte  102,15,40,226                       // movapd        %xmm2,%xmm4
+  .byte  102,15,111,226                      // movdqa        %xmm2,%xmm4
   .byte  102,15,97,227                       // punpcklwd     %xmm3,%xmm4
   .byte  102,15,105,211                      // punpckhwd     %xmm3,%xmm2
   .byte  102,15,111,45,105,54,0,0            // movdqa        0x3669(%rip),%xmm5        # 2ca20 <_sk_overlay_sse2_8bit+0x153b>
@@ -50815,9 +50815,9 @@ _sk_scale_u8_sse2_8bit:
   .byte  15,133,239,0,0,0                    // jne           298ad <_sk_scale_u8_sse2_8bit+0x110>
   .byte  243,66,15,126,36,2                  // movq          (%rdx,%r8,1),%xmm4
   .byte  102,15,96,224                       // punpcklbw     %xmm0,%xmm4
-  .byte  102,15,84,37,0,43,0,0               // andpd         0x2b00(%rip),%xmm4        # 2c2d0 <_sk_overlay_sse2_8bit+0xdeb>
+  .byte  102,15,219,37,0,43,0,0              // pand          0x2b00(%rip),%xmm4        # 2c2d0 <_sk_overlay_sse2_8bit+0xdeb>
   .byte  102,69,15,239,192                   // pxor          %xmm8,%xmm8
-  .byte  102,15,40,236                       // movapd        %xmm4,%xmm5
+  .byte  102,15,111,236                      // movdqa        %xmm4,%xmm5
   .byte  102,65,15,105,232                   // punpckhwd     %xmm8,%xmm5
   .byte  102,65,15,97,224                    // punpcklwd     %xmm8,%xmm4
   .byte  102,15,114,244,24                   // pslld         $0x18,%xmm4
@@ -51005,9 +51005,9 @@ _sk_lerp_u8_sse2_8bit:
   .byte  15,133,141,1,0,0                    // jne           29c44 <_sk_lerp_u8_sse2_8bit+0x1ae>
   .byte  243,66,15,126,44,2                  // movq          (%rdx,%r8,1),%xmm5
   .byte  102,15,96,232                       // punpcklbw     %xmm0,%xmm5
-  .byte  102,15,84,45,7,40,0,0               // andpd         0x2807(%rip),%xmm5        # 2c2d0 <_sk_overlay_sse2_8bit+0xdeb>
+  .byte  102,15,219,45,7,40,0,0              // pand          0x2807(%rip),%xmm5        # 2c2d0 <_sk_overlay_sse2_8bit+0xdeb>
   .byte  102,69,15,239,192                   // pxor          %xmm8,%xmm8
-  .byte  102,15,40,229                       // movapd        %xmm5,%xmm4
+  .byte  102,15,111,229                      // movdqa        %xmm5,%xmm4
   .byte  102,65,15,105,224                   // punpckhwd     %xmm8,%xmm4
   .byte  102,65,15,97,232                    // punpcklwd     %xmm8,%xmm5
   .byte  102,15,114,245,24                   // pslld         $0x18,%xmm5

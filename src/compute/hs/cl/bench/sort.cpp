@@ -7,28 +7,54 @@
  */
 
 //
-// Sort 1m 64-bit keys:
+// Sort 1m 64-bit keys on Intel Core i7-7820HQ
 //
 // std::sort(std::execution::par_unseq)() :  23 msecs
 // std::sort()                            :  88 msecs
 // qsort()                                : 166 msecs
 //
 
-#define HS_USE_PARALLEL_SORT
-// #define HS_USE_STD_SORT
-// #define HS_USE_QSORT
-
-//
-//
-//
-
-#if   defined ( HS_USE_PARALLEL_SORT )
-#include <execution>
-#elif defined ( HS_USE_STD_SORT )
-#include <algorithm>
-#elif defined ( HS_USE_QSORT )
-#include <stdlib.h>
 #include <stdint.h>
+#include <chrono>
+
+//
+// Note: Visual C++ 2017 requires the following switches:
+//
+//   Zc:__cplusplus
+//   /std:c++17
+//
+
+#if 0
+#define STRINGIZE2(x) #x
+#define STRINGIZE(x)  STRINGIZE2(x)
+#pragma message(STRINGIZE(__cplusplus))
+#endif
+
+//
+//
+//
+
+#if   (__cplusplus >= 201703L) && !defined(HS_USE_STD_SORT) && !defined(HS_USE_QSORT)
+
+#define HS_USE_PARALLEL_SORT
+#include <algorithm>
+#include <execution>
+
+#elif (__cplusplus >= 201103L) && !defined(HS_USE_QSORT)
+
+#undef  HS_USE_PARALLEL_SORT
+#define HS_USE_STD_SORT
+#undef  HS_USE_QSORT
+#include <algorithm>
+
+#else // HS_USE_QSORT
+
+#undef  HS_USE_PARALLEL_SORT
+#undef  HS_USE_STD_SORT
+#define HS_USE_QSORT
+
+#include <stdlib.h>
+
 #endif
 
 //

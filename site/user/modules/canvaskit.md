@@ -8,7 +8,7 @@ CanvasKit provides a playground for testing new Canvas and SVG platform APIs,
 enabling fast-paced development on the web platform.
 It can also be used as a deployment mechanism for custom web apps requiring
 cutting-edge features, like Skia's [Lottie
-animation](https://skia.org/user/modules/skottie) support.  
+animation](https://skia.org/user/modules/skottie) support.
 
 
 Features
@@ -26,30 +26,28 @@ Samples
 <style>
   #demo canvas {
     border: 1px dashed #AAA;
+    margin: 2px;
   }
 
-  #patheffect {
-    width: 400px
+  #patheffect, #ink {
+    width: 400px;
     height: 400px;
   }
 
-  #sk_drinks,#sk_party {
+  #sk_legos, #sk_drinks,#sk_party {
     width: 300px;
     height: 300px;
   }
 
-  #sk_legos {
-    width: 300px;
-    height: 300px;
-  }
 </style>
 
 <div id=demo>
   <h3>An Interactive Path (try mousing over)</h3>
   <canvas id=patheffect width=400 height=400></canvas>
+  <canvas id=ink width=400 height=400></canvas>
 
   <h3>Skottie</h3>
-  <canvas id=sk_legos width=600 height=600></canvas>
+  <canvas id=sk_legos width=300 height=300></canvas>
   <canvas id=sk_drinks width=500 height=500></canvas>
   <canvas id=sk_party width=800 height=800></canvas>
 </div>
@@ -61,7 +59,7 @@ Samples
   var locate_file = '';
   if (window.WebAssembly && typeof window.WebAssembly.compile === 'function') {
     console.log('WebAssembly is supported!');
-    locate_file = 'https://storage.googleapis.com/skia-cdn/canvaskit-wasm/0.0.1/bin/';
+    locate_file = 'https://storage.googleapis.com/skia-cdn/canvaskit-wasm/0.0.2/bin/';
   } else {
     console.log('WebAssembly is not supported (yet) on this browser.');
     document.getElementById('demo').innerHTML = "<div>WASM not supported by your browser. Try a recent version of Chrome, Firefox, Edge, or Safari.</div>";
@@ -78,7 +76,9 @@ Samples
   }).then((CK) => {
     CanvasKit = CK;
     DrawingExample(CanvasKit);
-    SkottieExample(CanvasKit, 'sk_legos', legoJSON);
+    InkExample(CanvasKit);
+     // Set bounds to fix the 4:3 resolution of the legos
+    SkottieExample(CanvasKit, 'sk_legos', legoJSON, {fLeft: -50, fTop: 0, fRight: 350, fBottom: 300});
     SkottieExample(CanvasKit, 'sk_drinks', drinksJSON);
     SkottieExample(CanvasKit, 'sk_party', confettiJSON);
   });
@@ -115,11 +115,6 @@ Samples
 
     const paint = new CanvasKit.SkPaint();
 
-    const textPaint = new CanvasKit.SkPaint();
-    textPaint.setColor(CanvasKit.Color(40, 0, 0, 1.0));
-    textPaint.setStrokeWidth(2);
-    textPaint.setTextSize(60);
-
     let i = 0;
 
     let X = 128;
@@ -140,8 +135,6 @@ Samples
       canvas.clear(CanvasKit.Color(255, 255, 255, 1.0));
 
       canvas.drawPath(path, paint);
-      // Currently does not work.
-      canvas.drawText('Some Text', 10, 10, textPaint);
       canvas.flush();
       dpe.delete();
       path.delete();
@@ -159,6 +152,62 @@ Samples
     //paint.delete();
   }
 
+  function InkExample(CanvasKit) {
+    const surface = CanvasKit.getWebGLSurface('ink');
+    if (!surface) {
+      console.log('Could not make surface');
+    }
+    const context = CanvasKit.currentContext();
+
+    const canvas = surface.getCanvas();
+
+    let paint = new CanvasKit.SkPaint();
+    paint.setAntiAlias(true);
+    paint.setColor(CanvasKit.Color(0, 0, 0, 1.0));
+    paint.setStyle(CanvasKit.PaintStyle.STROKE);
+    paint.setStrokeWidth(4.0);
+    // This effect smooths out the drawn lines a bit.
+    paint.setPathEffect(CanvasKit.MakeSkCornerPathEffect(50));
+
+    let path = new CanvasKit.SkPath();
+    path.moveTo(30, 30);
+    path.lineTo(60, 80);
+
+    let paths = [path];
+    let paints = [paint];
+
+    function drawFrame() {
+      CanvasKit.setCurrentContext(context);
+
+      for (let i = 0; i < paints.length && i < paths.length; i++) {
+        canvas.drawPath(paths[i], paints[i]);
+      }
+      canvas.flush();
+
+      window.requestAnimationFrame(drawFrame);
+    }
+
+    let hold = false;
+    document.getElementById('ink').addEventListener('mousemove', (e) => {
+      if (!e.buttons) {
+        hold = false;
+        return;
+      }
+      if (hold) {
+        path.lineTo(e.offsetX, e.offsetY);
+      } else {
+        paint = paint.copy();
+        paint.setColor(CanvasKit.Color(Math.random() * 255, Math.random() * 255, Math.random() * 255, Math.random() + .2));
+        paints.push(paint);
+        path = new CanvasKit.SkPath();
+        paths.push(path);
+        path.moveTo(e.offsetX, e.offsetY);
+      }
+      hold = true;
+    });
+    window.requestAnimationFrame(drawFrame);
+  }
+
   function starPath(CanvasKit, X=128, Y=128, R=116) {
     let p = new CanvasKit.SkPath();
     p.moveTo(X + R, Y);
@@ -169,32 +218,36 @@ Samples
     return p;
   }
 
-  function SkottieExample(CanvasKit, id, jsonStr) {
+  function SkottieExample(CanvasKit, id, jsonStr, bounds) {
     if (!CanvasKit || !jsonStr) {
       return;
     }
+    const animation = CanvasKit.MakeAnimation(jsonStr);
+    const duration = animation.duration() * 1000;
+    const size = animation.size();
+    let c = document.getElementById(id);
+    bounds = bounds || {fLeft: 0, fTop: 0, fRight: size.w, fBottom: size.h};
+
     const surface = CanvasKit.getWebGLSurface(id);
     if (!surface) {
       console.log('Could not make surface');
     }
     const context = CanvasKit.currentContext();
     const canvas = surface.getCanvas();
-    const animation = CanvasKit.MakeAnimation(jsonStr);
 
-    let i = 0;
+    let firstFrame = new Date().getTime();
+
     function drawFrame() {
+      let now = new Date().getTime();
+      let seek = ((now - firstFrame) / duration) % 1.0;
       CanvasKit.setCurrentContext(context);
-      animation.seek(i);
-      i += 1/300.0;
-      if (i > 1.0) {
-        i = 0;
-      }
-      animation.render(canvas);
+      animation.seek(seek);
+
+      animation.render(canvas, bounds);
       canvas.flush();
       window.requestAnimationFrame(drawFrame);
     }
     window.requestAnimationFrame(drawFrame);
-
     //animation.delete();
   }
   }

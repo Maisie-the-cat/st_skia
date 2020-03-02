@@ -158,12 +158,6 @@
       "--num-callers=40",
       "--suppressions=[START_DIR]/skia/tools/valgrind.supp",
       "[START_DIR]/build/nanobench",
-      "-i",
-      "[START_DIR]/skia/resources",
-      "--skps",
-      "[START_DIR]/skp",
-      "--images",
-      "[START_DIR]/skimage/nanobench",
       "--pre_log",
       "--images",
       "--gpuStatsDump",
@@ -201,7 +195,13 @@
       "~inc13.png",
       "~inc14.png",
       "~inc0.webp",
-      "~inc1.webp"
+      "~inc1.webp",
+      "-i",
+      "[START_DIR]/skia/resources",
+      "--skps",
+      "[START_DIR]/skp",
+      "--images",
+      "[START_DIR]/skimage/nanobench"
     ],
     "env": {
       "CHROME_HEADLESS": "1",

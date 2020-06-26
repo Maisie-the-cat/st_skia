@@ -18,12 +18,12 @@ size_t parse_node(StreamReader*, T*);
 
 template <>
 size_t parse_node<Ellipse>(StreamReader* sr, Ellipse* node) {
-    const auto parent_index = parse_node<TransformableComponent>(sr, node);
+    const auto parent_id = parse_node<Node>(sr, node);
 
     node->setWidth(sr->readFloat("width"));
     node->setHeight(sr->readFloat("height"));
 
-    return parent_index;
+    return parent_id;
 }
 
 } // namespace internal

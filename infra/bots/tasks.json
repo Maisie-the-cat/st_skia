@@ -706,10 +706,29 @@
       ],
       "trigger": "master"
     },
+    "Canary-Android": {
+      "tasks": [
+        "Canary-Android"
+      ],
+      "trigger": "on demand"
+    },
+    "Canary-Chromium": {
+      "tasks": [
+        "Canary-Chromium"
+      ],
+      "trigger": "on demand"
+    },
+    "Canary-Flutter": {
+      "tasks": [
+        "Canary-Flutter"
+      ],
+      "trigger": "on demand"
+    },
     "Canary-G3": {
       "tasks": [
         "Canary-G3"
-      ]
+      ],
+      "trigger": "on demand"
     },
     "FM-Debian10-Clang-GCE-CPU-AVX2-x86_64-Debug-All": {
       "tasks": [
@@ -14437,6 +14456,147 @@
         "perf"
       ]
     },
+    "Canary-Android": {
+      "cipd_packages": [
+        {
+          "name": "infra/tools/luci-auth/${platform}",
+          "path": "cipd_bin_packages",
+          "version": "git_revision:6c76741f2c8031bef6a19282a17b1d113bf3273e"
+        }
+      ],
+      "command": [
+        "./canary",
+        "--local=false",
+        "--project_id",
+        "skia-swarming-bots",
+        "--task_id",
+        "<(TASK_ID)",
+        "--task_name",
+        "Canary-Android",
+        "--roller_name",
+        "android-master-autoroll",
+        "--repo",
+        "<(REPO)",
+        "--revision",
+        "<(REVISION)",
+        "--patch_issue",
+        "<(ISSUE)",
+        "--patch_set",
+        "<(PATCHSET)",
+        "--patch_server",
+        "<(CODEREVIEW_SERVER)",
+        "--alsologtostderr"
+      ],
+      "dependencies": [
+        "Housekeeper-PerCommit-BuildTaskDrivers"
+      ],
+      "dimensions": [
+        "cpu:x86-64-Haswell_GCE",
+        "gpu:none",
+        "machine_type:n1-highmem-2",
+        "os:Debian-10.3",
+        "pool:Skia"
+      ],
+      "execution_timeout_ns": 10800000000000,
+      "io_timeout_ns": 10800000000000,
+      "isolate": "empty.isolate",
+      "max_attempts": 1,
+      "service_account": "skia-canary@skia-swarming-bots.iam.gserviceaccount.com"
+    },
+    "Canary-Chromium": {
+      "cipd_packages": [
+        {
+          "name": "infra/tools/luci-auth/${platform}",
+          "path": "cipd_bin_packages",
+          "version": "git_revision:6c76741f2c8031bef6a19282a17b1d113bf3273e"
+        }
+      ],
+      "command": [
+        "./canary",
+        "--local=false",
+        "--project_id",
+        "skia-swarming-bots",
+        "--task_id",
+        "<(TASK_ID)",
+        "--task_name",
+        "Canary-Chromium",
+        "--roller_name",
+        "skia-autoroll",
+        "--repo",
+        "<(REPO)",
+        "--revision",
+        "<(REVISION)",
+        "--patch_issue",
+        "<(ISSUE)",
+        "--patch_set",
+        "<(PATCHSET)",
+        "--patch_server",
+        "<(CODEREVIEW_SERVER)",
+        "--alsologtostderr"
+      ],
+      "dependencies": [
+        "Housekeeper-PerCommit-BuildTaskDrivers"
+      ],
+      "dimensions": [
+        "cpu:x86-64-Haswell_GCE",
+        "gpu:none",
+        "machine_type:n1-highmem-2",
+        "os:Debian-10.3",
+        "pool:Skia"
+      ],
+      "execution_timeout_ns": 10800000000000,
+      "io_timeout_ns": 10800000000000,
+      "isolate": "empty.isolate",
+      "max_attempts": 1,
+      "service_account": "skia-canary@skia-swarming-bots.iam.gserviceaccount.com"
+    },
+    "Canary-Flutter": {
+      "cipd_packages": [
+        {
+          "name": "infra/tools/luci-auth/${platform}",
+          "path": "cipd_bin_packages",
+          "version": "git_revision:6c76741f2c8031bef6a19282a17b1d113bf3273e"
+        }
+      ],
+      "command": [
+        "./canary",
+        "--local=false",
+        "--project_id",
+        "skia-swarming-bots",
+        "--task_id",
+        "<(TASK_ID)",
+        "--task_name",
+        "Canary-Flutter",
+        "--roller_name",
+        "skia-flutter-autoroll",
+        "--repo",
+        "<(REPO)",
+        "--revision",
+        "<(REVISION)",
+        "--patch_issue",
+        "<(ISSUE)",
+        "--patch_set",
+        "<(PATCHSET)",
+        "--patch_server",
+        "<(CODEREVIEW_SERVER)",
+        "--alsologtostderr"
+      ],
+      "dependencies": [
+        "Housekeeper-PerCommit-BuildTaskDrivers"
+      ],
+      "dimensions": [
+        "cpu:x86-64-Haswell_GCE",
+        "gpu:none",
+        "machine_type:n1-highmem-2",
+        "os:Debian-10.3",
+        "pool:Skia"
+      ],
+      "execution_timeout_ns": 10800000000000,
+      "io_timeout_ns": 10800000000000,
+      "isolate": "empty.isolate",
+      "max_attempts": 1,
+      "service_account": "skia-canary@skia-swarming-bots.iam.gserviceaccount.com"
+    },
     "Canary-G3": {
       "caches": [
         {
@@ -14517,7 +14677,7 @@
         "log_location": "logdog://logs.chromium.org/skia/${SWARMING_TASK_ID}/+/annotations"
       },
       "io_timeout_ns": 10800000000000,
-      "isolate": "canary_g3_framework.isolate",
+      "isolate": "canary.isolate",
       "max_attempts": 1,
       "service_account": "skia-g3-framework-compile@skia-swarming-bots.iam.gserviceaccount.com"
     },

@@ -849,6 +849,11 @@
         "Housekeeper-PerCommit-PushAppsFromWASMDockerImage"
       ]
     },
+    "Housekeeper-PerCommit-RunGnToBp": {
+      "tasks": [
+        "Housekeeper-PerCommit-RunGnToBp"
+      ]
+    },
     "Housekeeper-Weekly-RecreateSKPs": {
       "tasks": [
         "Housekeeper-Weekly-RecreateSKPs"
@@ -16416,6 +16421,49 @@
       },
       "isolate": "empty.isolate",
       "service_account": "skia-external-compile-tasks@skia-swarming-bots.iam.gserviceaccount.com"
+    },
+    "Housekeeper-PerCommit-RunGnToBp": {
+      "caches": [
+        {
+          "name": "vpython",
+          "path": "cache/vpython"
+        }
+      ],
+      "cipd_packages": [
+        {
+          "name": "infra/tools/luci/vpython/${platform}",
+          "path": "cipd_bin_packages",
+          "version": "git_revision:08768c6d238082f3c552dcabef6aaf4c6792d91a"
+        }
+      ],
+      "command": [
+        "./run_gn_to_bp",
+        "--local=false",
+        "--project_id",
+        "skia-swarming-bots",
+        "--task_id",
+        "<(TASK_ID)",
+        "--task_name",
+        "Housekeeper-PerCommit-RunGnToBp",
+        "--alsologtostderr"
+      ],
+      "dependencies": [
+        "Housekeeper-PerCommit-BuildTaskDrivers"
+      ],
+      "dimensions": [
+        "cpu:x86-64-Haswell_GCE",
+        "gpu:none",
+        "machine_type:n1-highmem-2",
+        "os:Debian-10.3",
+        "pool:Skia"
+      ],
+      "env_prefixes": {
+        "VPYTHON_VIRTUALENV_ROOT": [
+          "cache/vpython"
+        ]
+      },
+      "isolate": "compile.isolate",
+      "service_account": "skia-external-housekeeper@skia-swarming-bots.iam.gserviceaccount.com"
     },
     "Housekeeper-Weekly-RecreateSKPs": {
       "caches": [

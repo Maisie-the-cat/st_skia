@@ -26378,8 +26378,8 @@
           "version": "git_revision:08768c6d238082f3c552dcabef6aaf4c6792d91a"
         },
         {
-          "name": "skia/bots/ios-dev-image-13.3",
-          "path": "ios-dev-image-13.3",
+          "name": "skia/bots/ios-dev-image-13.6",
+          "path": "ios-dev-image-13.6",
           "version": "version:0"
         }
       ],
@@ -26402,7 +26402,7 @@
       "dimensions": [
         "device_type:iPad6,3",
         "libimobiledevice:1582155448",
-        "os:iOS-13.3.1",
+        "os:iOS-13.6",
         "pool:Skia"
       ],
       "env_prefixes": {
@@ -26450,8 +26450,8 @@
           "version": "git_revision:08768c6d238082f3c552dcabef6aaf4c6792d91a"
         },
         {
-          "name": "skia/bots/ios-dev-image-13.3",
-          "path": "ios-dev-image-13.3",
+          "name": "skia/bots/ios-dev-image-13.6",
+          "path": "ios-dev-image-13.6",
           "version": "version:0"
         }
       ],
@@ -26474,7 +26474,7 @@
       "dimensions": [
         "device_type:iPad6,3",
         "libimobiledevice:1582155448",
-        "os:iOS-13.3.1",
+        "os:iOS-13.6",
         "pool:Skia"
       ],
       "env_prefixes": {
@@ -53136,8 +53136,8 @@
           "version": "git_revision:08768c6d238082f3c552dcabef6aaf4c6792d91a"
         },
         {
-          "name": "skia/bots/ios-dev-image-13.3",
-          "path": "ios-dev-image-13.3",
+          "name": "skia/bots/ios-dev-image-13.6",
+          "path": "ios-dev-image-13.6",
           "version": "version:0"
         }
       ],
@@ -53160,7 +53160,7 @@
       "dimensions": [
         "device_type:iPad6,3",
         "libimobiledevice:1582155448",
-        "os:iOS-13.3.1",
+        "os:iOS-13.6",
         "pool:Skia"
       ],
       "env_prefixes": {
@@ -53208,8 +53208,8 @@
           "version": "git_revision:08768c6d238082f3c552dcabef6aaf4c6792d91a"
         },
         {
-          "name": "skia/bots/ios-dev-image-13.3",
-          "path": "ios-dev-image-13.3",
+          "name": "skia/bots/ios-dev-image-13.6",
+          "path": "ios-dev-image-13.6",
           "version": "version:0"
         }
       ],
@@ -53232,7 +53232,7 @@
       "dimensions": [
         "device_type:iPad6,3",
         "libimobiledevice:1582155448",
-        "os:iOS-13.3.1",
+        "os:iOS-13.6",
         "pool:Skia"
       ],
       "env_prefixes": {
@@ -53280,8 +53280,8 @@
           "version": "git_revision:08768c6d238082f3c552dcabef6aaf4c6792d91a"
         },
         {
-          "name": "skia/bots/ios-dev-image-13.3",
-          "path": "ios-dev-image-13.3",
+          "name": "skia/bots/ios-dev-image-13.6",
+          "path": "ios-dev-image-13.6",
           "version": "version:0"
         }
       ],
@@ -53304,7 +53304,7 @@
       "dimensions": [
         "device_type:iPad6,3",
         "libimobiledevice:1582155448",
-        "os:iOS-13.3.1",
+        "os:iOS-13.6",
         "pool:Skia"
       ],
       "env_prefixes": {
@@ -53352,8 +53352,8 @@
           "version": "git_revision:08768c6d238082f3c552dcabef6aaf4c6792d91a"
         },
         {
-          "name": "skia/bots/ios-dev-image-13.3",
-          "path": "ios-dev-image-13.3",
+          "name": "skia/bots/ios-dev-image-13.6",
+          "path": "ios-dev-image-13.6",
           "version": "version:0"
         }
       ],
@@ -53376,7 +53376,7 @@
       "dimensions": [
         "device_type:iPad6,3",
         "libimobiledevice:1582155448",
-        "os:iOS-13.3.1",
+        "os:iOS-13.6",
         "pool:Skia"
       ],
       "env_prefixes": {

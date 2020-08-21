@@ -753,9 +753,9 @@
         "FM-Debian10-Clang-GCE-CPU-AVX2-x86_64-Debug-All"
       ]
     },
-    "Housekeeper-Nightly-RecreateSKPs_Canary": {
+    "Housekeeper-Nightly-RecreateSKPs_DryRun": {
       "tasks": [
-        "Housekeeper-Nightly-RecreateSKPs_Canary"
+        "Housekeeper-Nightly-RecreateSKPs_DryRun"
       ],
       "trigger": "nightly"
     },
@@ -15005,7 +15005,7 @@
       "max_attempts": 1,
       "service_account": "skia-external-compile-tasks@skia-swarming-bots.iam.gserviceaccount.com"
     },
-    "Housekeeper-Nightly-RecreateSKPs_Canary": {
+    "Housekeeper-Nightly-RecreateSKPs_DryRun": {
       "caches": [
         {
           "name": "git",
@@ -15075,7 +15075,7 @@
         "skia/infra/bots/run_recipe.py",
         "${ISOLATED_OUTDIR}",
         "recreate_skps",
-        "{\"$kitchen\":{\"devshell\":true,\"git_auth\":true},\"buildbucket_build_id\":\"<(BUILDBUCKET_BUILD_ID)\",\"buildername\":\"Housekeeper-Nightly-RecreateSKPs_Canary\",\"patch_issue\":\"<(ISSUE_INT)\",\"patch_ref\":\"<(PATCH_REF)\",\"patch_repo\":\"<(PATCH_REPO)\",\"patch_set\":\"<(PATCHSET_INT)\",\"patch_storage\":\"<(PATCH_STORAGE)\",\"repository\":\"<(REPO)\",\"revision\":\"<(REVISION)\",\"swarm_out_dir\":\"output_ignored\",\"task_id\":\"<(TASK_ID)\"}",
+        "{\"$kitchen\":{\"devshell\":true,\"git_auth\":true},\"buildbucket_build_id\":\"<(BUILDBUCKET_BUILD_ID)\",\"buildername\":\"Housekeeper-Nightly-RecreateSKPs_DryRun\",\"patch_issue\":\"<(ISSUE_INT)\",\"patch_ref\":\"<(PATCH_REF)\",\"patch_repo\":\"<(PATCH_REPO)\",\"patch_set\":\"<(PATCHSET_INT)\",\"patch_storage\":\"<(PATCH_STORAGE)\",\"repository\":\"<(REPO)\",\"revision\":\"<(REVISION)\",\"swarm_out_dir\":\"output_ignored\",\"task_id\":\"<(TASK_ID)\"}",
         "skia"
       ],
       "dependencies": [

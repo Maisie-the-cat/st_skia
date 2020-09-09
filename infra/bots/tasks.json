@@ -17080,7 +17080,7 @@
         "Housekeeper-PerCommit-IsolateSkImage"
       ],
       "dimensions": [
-        "device_os:R16NW_G960FXXU2BRJ8",
+        "device_os:QP1A.190711.020",
         "device_type:starlte",
         "os:Android",
         "pool:Skia"
@@ -17147,7 +17147,7 @@
         "Housekeeper-PerCommit-IsolateSkImage"
       ],
       "dimensions": [
-        "device_os:R16NW_G960FXXU2BRJ8",
+        "device_os:QP1A.190711.020",
         "device_type:starlte",
         "os:Android",
         "pool:Skia"
@@ -28026,7 +28026,7 @@
         "Housekeeper-PerCommit-IsolateSkImage"
       ],
       "dimensions": [
-        "device_os:R16NW_G960FXXU2BRJ8",
+        "device_os:QP1A.190711.020",
         "device_type:starlte",
         "os:Android",
         "pool:Skia"
@@ -28093,7 +28093,7 @@
         "Housekeeper-PerCommit-IsolateSkImage"
       ],
       "dimensions": [
-        "device_os:R16NW_G960FXXU2BRJ8",
+        "device_os:QP1A.190711.020",
         "device_type:starlte",
         "os:Android",
         "pool:Skia"
@@ -28160,7 +28160,7 @@
         "Housekeeper-PerCommit-IsolateSkImage"
       ],
       "dimensions": [
-        "device_os:R16NW_G960FXXU2BRJ8",
+        "device_os:QP1A.190711.020",
         "device_type:starlte",
         "os:Android",
         "pool:Skia"
@@ -28227,7 +28227,7 @@
         "Housekeeper-PerCommit-IsolateSkImage"
       ],
       "dimensions": [
-        "device_os:R16NW_G960FXXU2BRJ8",
+        "device_os:QP1A.190711.020",
         "device_type:starlte",
         "os:Android",
         "pool:Skia"

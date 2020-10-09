@@ -330,6 +330,11 @@
         "Build-Debian10-EMCC-wasm-Release-PathKit"
       ]
     },
+    "Build-Debian10-EMCC-wasm-Release-WasmGMTests": {
+      "tasks": [
+        "Build-Debian10-EMCC-wasm-Release-WasmGMTests"
+      ]
+    },
     "Build-Debian10-GCC-x86-Debug-Docker": {
       "tasks": [
         "Build-Debian10-GCC-x86-Debug-Docker"
@@ -8474,6 +8479,56 @@
       "max_attempts": 2,
       "outputs": [
         "build"
+      ],
+      "service_account": "skia-external-compile-tasks@skia-swarming-bots.iam.gserviceaccount.com"
+    },
+    "Build-Debian10-EMCC-wasm-Release-WasmGMTests": {
+      "caches": [
+        {
+          "name": "docker",
+          "path": "cache/docker"
+        }
+      ],
+      "cipd_packages": [
+        {
+          "name": "infra/tools/luci-auth/${platform}",
+          "path": "cipd_bin_packages",
+          "version": "git_revision:08768c6d238082f3c552dcabef6aaf4c6792d91a"
+        }
+      ],
+      "command": [
+        "./compile_wasm_gm_tests",
+        "--project_id",
+        "skia-swarming-bots",
+        "--task_id",
+        "<(TASK_ID)",
+        "--task_name",
+        "Build-Debian10-EMCC-wasm-Release-WasmGMTests",
+        "--out_path",
+        "./wasm_out",
+        "--skia_path",
+        "./skia",
+        "--work_path",
+        "./cache/docker/wasm_gm",
+        "--alsologtostderr"
+      ],
+      "dependencies": [
+        "Housekeeper-PerCommit-BuildTaskDrivers"
+      ],
+      "dimensions": [
+        "docker_installed:true",
+        "cpu:x86-64-Haswell_GCE",
+        "gpu:none",
+        "machine_type:n1-standard-16",
+        "os:Debian-10.3",
+        "pool:Skia"
+      ],
+      "execution_timeout_ns": 1200000000000,
+      "io_timeout_ns": 1200000000000,
+      "isolate": "compile.isolate",
+      "max_attempts": 1,
+      "outputs": [
+        "wasm_out"
       ],
       "service_account": "skia-external-compile-tasks@skia-swarming-bots.iam.gserviceaccount.com"
     },

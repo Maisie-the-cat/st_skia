@@ -2795,6 +2795,11 @@
         "Upload-Test-Ubuntu18-Clang-Golo-GPU-QuadroP400-x86_64-Release-All-Vulkan"
       ]
     },
+    "Test-Ubuntu18-EMCC-Golo-GPU-QuadroP400-wasm-Release-All-WasmGMTests_WebGL2": {
+      "tasks": [
+        "Test-Ubuntu18-EMCC-Golo-GPU-QuadroP400-wasm-Release-All-WasmGMTests_WebGL2"
+      ]
+    },
     "Test-Win10-Clang-AlphaR2-GPU-RadeonR9M470X-x86_64-Debug-All": {
       "tasks": [
         "Upload-Test-Win10-Clang-AlphaR2-GPU-RadeonR9M470X-x86_64-Debug-All"
@@ -45391,6 +45396,90 @@
       "outputs": [
         "test"
       ]
+    },
+    "Test-Ubuntu18-EMCC-Golo-GPU-QuadroP400-wasm-Release-All-WasmGMTests_WebGL2": {
+      "cipd_packages": [
+        {
+          "name": "infra/tools/luci-auth/${platform}",
+          "path": "cipd_bin_packages",
+          "version": "git_revision:ad5333b7045827af72359e889d75c5fd6cb764a8"
+        },
+        {
+          "name": "skia/bots/node",
+          "path": "node",
+          "version": "version:3"
+        },
+        {
+          "name": "skia/tools/goldctl/${platform}",
+          "path": "cipd_bin_packages",
+          "version": "git_revision:ad5333b7045827af72359e889d75c5fd6cb764a8"
+        }
+      ],
+      "command": [
+        "./run_wasm_gm_tests",
+        "--project_id",
+        "skia-swarming-bots",
+        "--task_id",
+        "<(TASK_ID)",
+        "--task_name",
+        "Test-Ubuntu18-EMCC-Golo-GPU-QuadroP400-wasm-Release-All-WasmGMTests_WebGL2",
+        "--test_harness_path",
+        "./tools/run-wasm-gm-tests",
+        "--built_path",
+        "./wasm_out",
+        "--node_bin_path",
+        "./node/node/bin",
+        "--work_path",
+        "./wasm_gm/work",
+        "--gold_ctl_path",
+        "./cipd_bin_packages/goldctl",
+        "--git_commit",
+        "<(REVISION)",
+        "--changelist_id",
+        "<(ISSUE)",
+        "--patchset_order",
+        "<(PATCHSET)",
+        "--tryjob_id",
+        "<(BUILDBUCKET_BUILD_ID)",
+        "--webgl_version",
+        "2",
+        "--gold_key",
+        "browser:Chrome",
+        "--gold_key",
+        "alpha_type:Premul",
+        "--gold_key",
+        "arch:wasm",
+        "--gold_key",
+        "color_depth:8888",
+        "--gold_key",
+        "configuration:Release",
+        "--gold_key",
+        "cpu_or_gpu_value:QuadroP400",
+        "--gold_key",
+        "model:Golo",
+        "--gold_key",
+        "os:Ubuntu18",
+        "--alsologtostderr"
+      ],
+      "dependencies": [
+        "Build-Debian10-EMCC-wasm-Release-WasmGMTests",
+        "Housekeeper-PerCommit-BuildTaskDrivers"
+      ],
+      "dimensions": [
+        "gpu:10de:1cb3-430.14",
+        "os:Ubuntu-18.04",
+        "pool:Skia"
+      ],
+      "env_prefixes": {
+        "PATH": [
+          "node/node/bin"
+        ]
+      },
+      "execution_timeout_ns": 3600000000000,
+      "io_timeout_ns": 3600000000000,
+      "isolate": "wasm_gm_tests.isolate",
+      "max_attempts": 1,
+      "service_account": "skia-external-gm-uploader@skia-swarming-bots.iam.gserviceaccount.com"
     },
     "Test-Win10-Clang-AlphaR2-GPU-RadeonR9M470X-x86_64-Debug-All": {
       "caches": [

@@ -8533,8 +8533,8 @@
         "os:Debian-10.3",
         "pool:Skia"
       ],
-      "execution_timeout_ns": 1200000000000,
-      "io_timeout_ns": 1200000000000,
+      "execution_timeout_ns": 3600000000000,
+      "io_timeout_ns": 3600000000000,
       "isolate": "compile.isolate",
       "max_attempts": 1,
       "outputs": [

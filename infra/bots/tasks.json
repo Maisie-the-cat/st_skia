@@ -43960,7 +43960,7 @@
       ],
       "dimensions": [
         "cpu:x86-64-E5-2697_v2",
-        "os:Mac-10.15.1",
+        "os:Mac-10.15.7",
         "pool:Skia"
       ],
       "env_prefixes": {

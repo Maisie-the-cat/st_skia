@@ -33812,7 +33812,7 @@
         "Housekeeper-PerCommit-BundleRecipes"
       ],
       "dimensions": [
-        "gpu:10de:1401-27.21.14.5671",
+        "gpu:10de:1401-30.0.15.1215",
         "os:Windows-10-19044",
         "pool:Skia"
       ],
@@ -33909,7 +33909,7 @@
         "Housekeeper-PerCommit-BundleRecipes"
       ],
       "dimensions": [
-        "gpu:10de:1401-27.21.14.5671",
+        "gpu:10de:1401-30.0.15.1215",
         "os:Windows-10-19044",
         "pool:Skia"
       ],
@@ -34006,7 +34006,7 @@
         "Housekeeper-PerCommit-BundleRecipes"
       ],
       "dimensions": [
-        "gpu:10de:1401-27.21.14.5671",
+        "gpu:10de:1401-30.0.15.1215",
         "os:Windows-10-19044",
         "pool:Skia"
       ],
@@ -62444,7 +62444,7 @@
         "Housekeeper-PerCommit-BundleRecipes"
       ],
       "dimensions": [
-        "gpu:10de:1401-27.21.14.5671",
+        "gpu:10de:1401-30.0.15.1215",
         "os:Windows-10-19044",
         "pool:Skia"
       ],
@@ -62541,7 +62541,7 @@
         "Housekeeper-PerCommit-BundleRecipes"
       ],
       "dimensions": [
-        "gpu:10de:1401-27.21.14.5671",
+        "gpu:10de:1401-30.0.15.1215",
         "os:Windows-10-19044",
         "pool:Skia"
       ],
@@ -62638,7 +62638,7 @@
         "Housekeeper-PerCommit-BundleRecipes"
       ],
       "dimensions": [
-        "gpu:10de:1401-27.21.14.5671",
+        "gpu:10de:1401-30.0.15.1215",
         "os:Windows-10-19044",
         "pool:Skia"
       ],
@@ -62735,7 +62735,7 @@
         "Housekeeper-PerCommit-BundleRecipes"
       ],
       "dimensions": [
-        "gpu:10de:1401-27.21.14.5671",
+        "gpu:10de:1401-30.0.15.1215",
         "os:Windows-10-19044",
         "pool:Skia"
       ],
@@ -62832,7 +62832,7 @@
         "Housekeeper-PerCommit-BundleRecipes"
       ],
       "dimensions": [
-        "gpu:10de:1401-27.21.14.5671",
+        "gpu:10de:1401-30.0.15.1215",
         "os:Windows-10-19044",
         "pool:Skia"
       ],
@@ -62929,7 +62929,7 @@
         "Housekeeper-PerCommit-BundleRecipes"
       ],
       "dimensions": [
-        "gpu:10de:1401-27.21.14.5671",
+        "gpu:10de:1401-30.0.15.1215",
         "os:Windows-10-19044",
         "pool:Skia"
       ],
